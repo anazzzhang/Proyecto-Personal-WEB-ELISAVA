@@ -17,9 +17,15 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
 
-# Decisión de la autora (2026-11-27): no destacar ciertos nombres en la web.
-# Los hashtags que coinciden no se exportan; el resto del archivo no cambia.
-SILENCIADOS = re.compile(r"jungkook|jung ?kook|jeonjungkook|^jk$|정국|bts|방탄|bangtan|taehyung|jimin|army", re.I)
+# Decisiones de la autora:
+# 2026-11-27: que algunos nombres no destaquen tanto.
+# 2026-11-30: «no hace falta silenciar tanto»: #bts y #jungkook vuelven a la nube de hashtags;
+#             solo se quitan las variantes repetidas del mismo nombre.
+SILENCIADOS = re.compile(r"jeonjungkook|^jk$|정국|방탄|bangtan|taehyung|jimin|army", re.I)
+# Para los discos del tocadiscos se mantiene la selección ya aprobada.
+DISCOS_EXCLUIDOS = re.compile(r"jung ?kook|bts|jimin|^jin$|^v$|suga|agust d|^rm$|j-hope", re.I)
+# 2026-11-30: quitar la palabra «kawaii» de los nombres de las daylists.
+PALABRAS_FUERA = re.compile(r"\s*\bkawaii\b\s*", re.I)
 DISENO = re.compile(r"design|typograph|font|illustrat|poster|editorial|visualculture|branding|layout", re.I)
 
 
@@ -82,7 +88,7 @@ def spotify(path, log_path):
         alb = collections.Counter(); meta = {}
         for r in rs:
             name = r.get("master_metadata_album_album_name")
-            if not name or SILENCIADOS.search(r["_a"]):
+            if not name or DISCOS_EXCLUIDOS.search(r["_a"]):
                 continue
             k = (name, r["_a"]); alb[k] += r["ms_played"]
             meta.setdefault(k, collections.Counter())[(r["master_metadata_track_name"], r.get("spotify_track_uri"))] += r["ms_played"]
@@ -124,14 +130,15 @@ def spotify(path, log_path):
         d = json.load(open(f, encoding="utf8"))
         seen = []
         for x in sorted(d, key=lambda x: x["context_time"]):
-            t = x["message_playlist_title"]
-            if t not in seen:
+            t = re.sub(r"\s{2,}", " ", PALABRAS_FUERA.sub(" ", x["message_playlist_title"])).strip()
+            if t and t not in seen:
                 seen.append(t)
         daylists = seen
         desc = collections.Counter()
         for x in d:
             for m in re.findall(r">([^<]+)</a>", x["message_playlist_description"]):
-                desc[m.strip()] += 1
+                if not PALABRAS_FUERA.search(m):
+                    desc[m.strip()] += 1
         daylist_tags = [{"tag": t, "n": n} for t, n in desc.most_common(36)]
         dl_range = [
             datetime.datetime.fromtimestamp(min(x["context_time"] for x in d) / 1000, TZ).date().isoformat(),

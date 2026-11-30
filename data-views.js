@@ -19,11 +19,9 @@
   const bind = (key, html) => document.querySelectorAll(`[data-bind="${key}"]`).forEach(n => { n.innerHTML = html; });
   const SVG = 'http://www.w3.org/2000/svg';
   const sv = (tag, attrs = {}, parent) => { const n = document.createElementNS(SVG, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
-  /* Nombres silenciados por decisión de la autora: se mantienen en los datos (no se altera el ranking)
-     pero se muestran desenfocados y se anuncian como «nombre silenciado». */
-  const SIL = /jung ?kook|jungkook|정국|^jk$/i;
-  const an = name => SIL.test(name) ? `<span class="silenced" aria-hidden="true">${esc(name)}</span><span class="sr-only">nombre silenciado</span>` : esc(name);
-  const at = name => SIL.test(name) ? 'nombre silenciado' : name;
+  /* 2026-11-30: la autora pide no silenciar tanto: los nombres de artistas se muestran con normalidad. */
+  const an = name => esc(name);
+  const at = name => name;
   const monthRange = (from, to) => { const out = []; let [y, m] = from.split('-').map(Number); const [ty, tm] = to.split('-').map(Number); while (y < ty || (y === ty && m <= tm)) { out.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m > 12) { m = 1; y++; } } return out; };
 
   /* Tooltip único */
@@ -124,7 +122,7 @@
     // Etiquetas directas en el pico de las 4 franjas mayores.
     if (W >= 600) riverSeries.forEach((s, i) => {
       let jm = 0; stack.forEach((c, j) => { if (c[i][1] - c[i][0] > stack[jm][i][1] - stack[jm][i][0]) jm = j; });
-      if (y(stack[jm][i][0]) - y(stack[jm][i][1]) < 16 || SIL.test(s.name)) return;
+      if (y(stack[jm][i][0]) - y(stack[jm][i][1]) < 16) return;
       const yy = (y(stack[jm][i][0]) + y(stack[jm][i][1])) / 2;
       const t = sv('text', { x: Math.min(W - 70, Math.max(m.l + 40, x(jm))), y: yy + 4, class: 'band-label', 'text-anchor': 'middle' }, svg); t.textContent = s.name;
     });

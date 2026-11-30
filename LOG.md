@@ -1,3 +1,17 @@
+## 2026-11-30 (6) — Fuera «kawaii» y menos silencio (v0.8.3)
+
+### Petición de la autora
+- Quitar la palabra «kawaii».
+- «No hace falta que silencies tanto» BTS y Jungkook: no quiere que sea demasiado.
+
+### Cambios
+- `herramientas/procesar_datos.py`: `PALABRAS_FUERA` quita «kawaii» de los nombres de las daylists y de la nube de palabras.
+- Los nombres de artistas vuelven a verse con normalidad en todos los gráficos (sin desenfoque).
+- La nube de hashtags vuelve a incluir #jungkook y #bts. Solo se quitan las variantes repetidas del mismo nombre (#jeonjungkook, #jk, en coreano, etc.).
+- Se mantiene «El número uno» y «Lo que sigue ahí», y los discos del tocadiscos no cambian.
+
+---
+
 ## 2026-11-30 (5) — Opacidad, hashtags y mapa de calor (v0.8.2)
 
 ### Petición de la autora

@@ -1428,11 +1428,11 @@ window.ECHOES_DATA = {
    "hallyu korean pop wednesday night",
    "cutesy 165 bpm wednesday night",
    "party animal fierce thursday night",
-   "studying kawaii thursday late night",
+   "studying thursday late night",
    "laid back vibes friday early morning",
    "global joyride friday night",
    "hardcore metal hallyu saturday night",
-   "kawaii dance covers sunday morning",
+   "dance covers sunday morning",
    "city pop japanese jazz sunday afternoon",
    "velvety vanilla girl sunday night",
    "upbeat pop monday night",
@@ -1456,17 +1456,17 @@ window.ECHOES_DATA = {
    "coffee house socal saturday late night",
    "soul soothing slow r&b saturday late night",
    "hallyu beat drop sunday morning",
-   "city pop kawaii sunday afternoon",
+   "city pop sunday afternoon",
    "indie pop velvety sunday night",
    "cuddly slow beat sunday late night",
    "cuddly hazy sunday late night",
    "candy pop hallyu monday night",
    "falsetto socal monday late night",
-   "lovecore kawaii tuesday morning",
+   "lovecore tuesday morning",
    "whimsical hazy tuesday night",
    "soft voices bossa pop tuesday late night",
    "lovecore lo-fi indie wednesday morning",
-   "kawaii hallyu wednesday night",
+   "hallyu wednesday night",
    "party animal fierce friday night",
    "hallyu joyride friday night",
    "latin flow pop urbano saturday morning",
@@ -1687,10 +1687,6 @@ window.ECHOES_DATA = {
     "n": 12
    },
    {
-    "tag": "kawaii",
-    "n": 12
-   },
-   {
     "tag": "unwinding",
     "n": 12
    },
@@ -1716,6 +1712,10 @@ window.ECHOES_DATA = {
    },
    {
     "tag": "pop urbano",
+    "n": 10
+   },
+   {
+    "tag": "kitsch",
     "n": 10
    }
   ]
@@ -2333,6 +2333,8 @@ window.ECHOES_DATA = {
   "liked": 1257,
   "topHashtags": [
    "graphicdesign",
+   "jungkook",
+   "bts",
    "typography",
    "fyp",
    "radiimedia",
@@ -2359,9 +2361,7 @@ window.ECHOES_DATA = {
    "reels",
    "ทำเล็บ",
    "ต่อเล็บ",
-   "buildergel",
-   "illustrator",
-   "trending"
+   "buildergel"
   ],
   "designSaved": 50,
   "viewWindow": [
