@@ -1,3 +1,26 @@
+## 2026-11-30 (3) — Música real en el tocadiscos (v0.8)
+
+### Petición de la autora
+Que el tocadiscos suene con música real.
+
+### Trabajo realizado
+- `herramientas/procesar_datos.py`: cada disco guarda el `spotify_track_uri` de su canción más escuchada (dato de la propia exportación).
+- `deck.js`: reproductor oficial de Spotify (Embed iFrame API). Al poner un disco se carga su canción; bajar el brazo la reproduce y subirlo la pausa. Si se pausa o se reproduce desde el propio reproductor, el brazo se mueve para seguirlo.
+- El script de Spotify solo se carga cuando alguien se acerca al tocadiscos (cursor, foco o toque), para no cargar cookies de Spotify a quien no lo usa.
+- El crujido baja de volumen a los 2,5 s para quedar de fondo bajo la música.
+- Reproductor en gris; recupera el color mientras suena o al pasar el cursor.
+- Ajuste de maquetación: el tocadiscos queda alineado arriba y la portada tiene una altura mínima de 820 px para que el reproductor y la caja de discos quepan sin tapar «Empieza el recorrido».
+
+### Limitaciones
+- Sin sesión de Spotify en el navegador suenan fragmentos de 30 s; con sesión, la canción completa.
+- Algunos navegadores (sobre todo Safari) pueden pedir pulsar play en el reproductor la primera vez.
+- No se ha podido probar la reproducción desde el entorno de trabajo (sin acceso a Spotify); el resto del tocadiscos sí. Si Spotify no carga, la web sigue funcionando con el crujido.
+
+### Pendiente
+- Ana prueba la reproducción en su navegador y en el móvil.
+
+---
+
 ## 2026-11-30 (2) — Se revierten los números en monoespaciada (v0.7.1)
 
 - Ana ha visto los números de los gráficos en DM Mono y no le acaba de convencer.

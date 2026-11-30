@@ -84,10 +84,11 @@ def spotify(path, log_path):
             name = r.get("master_metadata_album_album_name")
             if not name or SILENCIADOS.search(r["_a"]):
                 continue
-            k = (name, r["_a"]); alb[k] += r["ms_played"]; meta.setdefault(k, []).append(r["master_metadata_track_name"])
+            k = (name, r["_a"]); alb[k] += r["ms_played"]
+            meta.setdefault(k, collections.Counter())[(r["master_metadata_track_name"], r.get("spotify_track_uri"))] += r["ms_played"]
         for (name, artist), ms in alb.most_common(2):
-            top_track = collections.Counter(meta[(name, artist)]).most_common(1)[0][0]
-            albums.append({"year": y, "album": name, "artist": artist, "hours": hours(ms), "track": top_track})
+            (top_track, uri), _ = meta[(name, artist)].most_common(1)[0]
+            albums.append({"year": y, "album": name, "artist": artist, "hours": hours(ms), "track": top_track, "uri": uri})
 
     total = collections.Counter(); first = {}; last = {}
     for r in rows:

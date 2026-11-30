@@ -255,84 +255,96 @@ window.ECHOES_DATA = {
     "album": "DIMENSION : DILEMMA",
     "artist": "ENHYPEN",
     "hours": 6.5,
-    "track": "Tamed-Dashed"
+    "track": "Tamed-Dashed",
+    "uri": "spotify:track:1zoyteFQmeUUqyOl2Xznpy"
    },
    {
     "year": 2021,
     "album": "BORDER : CARNIVAL",
     "artist": "ENHYPEN",
     "hours": 6.3,
-    "track": "FEVER"
+    "track": "FEVER",
+    "uri": "spotify:track:0UzymivvUH5s8z4PeWZJaK"
    },
    {
     "year": 2022,
     "album": "AM",
     "artist": "Arctic Monkeys",
     "hours": 9.0,
-    "track": "Why'd You Only Call Me When You're High?"
+    "track": "Why'd You Only Call Me When You're High?",
+    "uri": "spotify:track:086myS9r57YsLbJpU0TgK9"
    },
    {
     "year": 2022,
     "album": "FEARLESS",
     "artist": "LE SSERAFIM",
     "hours": 6.5,
-    "track": "FEARLESS"
+    "track": "Sour Grapes",
+    "uri": "spotify:track:6wBpO4Xc4YgShnENGSFA1M"
    },
    {
     "year": 2023,
     "album": "The Name Chapter: TEMPTATION",
     "artist": "TOMORROW X TOGETHER",
     "hours": 13.7,
-    "track": "Devil by the Window"
+    "track": "Devil by the Window",
+    "uri": "spotify:track:53H3sGmqiXWO4MwuZAJfyn"
    },
    {
     "year": 2023,
     "album": "SEVENTEEN 10th Mini Album 'FML'",
     "artist": "SEVENTEEN",
     "hours": 8.9,
-    "track": "Super"
+    "track": "Super",
+    "uri": "spotify:track:3AOf6YEpxQ894FmrwI9k96"
    },
    {
     "year": 2024,
     "album": "HIT ME HARD AND SOFT",
     "artist": "Billie Eilish",
     "hours": 34.3,
-    "track": "CHIHIRO"
+    "track": "CHIHIRO",
+    "uri": "spotify:track:7BRD7x5pt8Lqa1eGYC4dzj"
    },
    {
     "year": 2024,
     "album": "SOS",
     "artist": "SZA",
     "hours": 5.6,
-    "track": "Nobody Gets Me"
+    "track": "Nobody Gets Me",
+    "uri": "spotify:track:5Y35SjAfXjjG0sFQ3KOxmm"
    },
    {
     "year": 2025,
     "album": "LUX",
     "artist": "ROSALÍA",
     "hours": 30.4,
-    "track": "Dios Es Un Stalker"
+    "track": "Dios Es Un Stalker",
+    "uri": "spotify:track:6FdOGTRYvLCJ79d55YtGgZ"
    },
    {
     "year": 2025,
     "album": "DeBÍ TiRAR MáS FOToS",
     "artist": "Bad Bunny",
     "hours": 27.6,
-    "track": "BAILE INoLVIDABLE"
+    "track": "BAILE INoLVIDABLE",
+    "uri": "spotify:track:2lTm559tuIvatlT1u0JYG2"
    },
    {
     "year": 2026,
     "album": "SO CLOSE TO WHAT??? (deluxe)",
     "artist": "Tate McRae",
     "hours": 46.2,
-    "track": "ANYTHING BUT LOVE"
+    "track": "ANYTHING BUT LOVE",
+    "uri": "spotify:track:66tlRqExpkn4kRyuxelzs5"
    },
    {
     "year": 2026,
     "album": "DeBÍ TiRAR MáS FOToS",
     "artist": "Bad Bunny",
     "hours": 29.0,
-    "track": "NUEVAYoL"
+    "track": "BAILE INoLVIDABLE",
+    "uri": "spotify:track:2lTm559tuIvatlT1u0JYG2"
    }
   ],
   "allTime": [

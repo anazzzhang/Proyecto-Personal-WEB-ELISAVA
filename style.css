@@ -424,3 +424,18 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 @media(min-width:801px){.hero .vertical-note{white-space:nowrap}}
 .v-label{padding:5% 4%}
 .vinyl.on-platter .v-label{padding:4.5% 4% 5.5%}
+
+/* reproductor de Spotify bajo el tocadiscos */
+.deck-embed{margin-top:10px;display:none}
+.has-embed .deck-embed{display:block}
+.deck-embed iframe{display:block;border:0;border-radius:12px;filter:grayscale(1) contrast(1.05);transition:filter .4s}
+.is-playing .deck-embed iframe,.deck-embed:hover iframe{filter:none}
+.deck-embed-note{font:8px/1.5 var(--mono);color:var(--muted);letter-spacing:.04em;margin:6px 0 0}
+.deck .crate{margin-top:14px}
+@media(min-width:801px){
+  .hero{min-height:max(calc(100svh - 72px),780px)}
+  .deck{top:3vh;transform:none;width:min(27vw,470px)}
+  .deck-now{min-height:0;margin-top:10px}
+}
+.deck-embed-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:801px){.deck{top:calc(4vh + 34px)}.hero{min-height:max(calc(100svh - 72px),820px)}}
