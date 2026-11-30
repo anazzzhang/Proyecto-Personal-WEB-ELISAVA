@@ -53,7 +53,19 @@
     h.classList.add('focus-head');
     return { h, units, ems: [...h.querySelectorAll('em')] };
   });
-  headData.forEach(d => d.ems.forEach(em => em.classList.add('sweep')));
+  // Color real del texto de cada titular (las secciones oscuras/claras no siempre siguen el tema).
+  const inkOf = em => getComputedStyle(em.closest('h2')).color;
+  const isLight = rgb => { const m = rgb.match(/\d+/g) || [0, 0, 0]; return (m[0] * .299 + m[1] * .587 + m[2] * .114) > 140; };
+  const paintInk = () => headData.forEach(d => d.ems.forEach(em => {
+    em.classList.remove('sweep');                 // medir sin el color transparente
+    const ink = inkOf(em);
+    em.style.setProperty('--sw-ink', ink);
+    // brillo blanco; sobre texto claro, un blanco puro con halo; sobre texto oscuro, el blanco destaca como reflejo
+    em.style.setProperty('--sw-hi', isLight(ink) ? '#ffffff' : '#ffffff');
+    em.classList.add('sweep');
+  }));
+  paintInk();
+  new MutationObserver(paintInk).observe(root, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
   /* ------------------------------------------------ 3. bandas tipográficas */
   const bands = [...document.querySelectorAll('.kinetic')];

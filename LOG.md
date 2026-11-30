@@ -1,3 +1,15 @@
+## 2026-11-30 (12) — Texto del cierre visible y brillo blanco (v1.0.1)
+
+### Petición de la autora
+- En el cierre («Not who I was. Not yet who I will be.») las cursivas casi no se veían, ni en modo claro ni en oscuro.
+- El brillo debe ser blanco, no amarillo.
+
+### Causa y cambios
+- El barrido de luz pintaba la cursiva con `--ink`, el color del texto del tema. En secciones que invierten el color (el cierre es oscuro en modo claro y claro en modo oscuro) eso daba texto oscuro sobre fondo oscuro. Ahora `scroll.js` lee el color real de cada titular y lo usa en el barrido (`--sw-ink`); se recalcula al cambiar de tema.
+- Todos los brillos pasan de cálidos a blancos: barrido de las cursivas, halo, números de sección, luz del calendario, haz y ganador de la ruleta, barrido de la ficha y brillo por velocidad del scroll.
+
+---
+
 ## 2026-11-30 (11) — Scroll con luz y tipografía (v1.0)
 
 ### Petición de la autora
