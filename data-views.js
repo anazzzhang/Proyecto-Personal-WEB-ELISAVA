@@ -174,8 +174,8 @@
   /* --- FIG 02.1C · Mapa de calor hora × año --- */
   register($('#heat-chart'), node => {
     node.innerHTML = '';
-    const W = node.clientWidth, rows = sp.hourMatrix, m = { t: 26, r: 4, b: 26, l: 40 };
-    const cw = (W - m.l - m.r) / 24, ch = Math.max(24, Math.min(38, cw * 1.25)), H = m.t + rows.length * ch + m.b;
+    const W = node.clientWidth, rows = sp.hourMatrix, m = { t: 28, r: 4, b: 30, l: 48 };
+    const cw = (W - m.l - m.r) / 24, ch = Math.max(26, Math.min(64, cw * 1.1)), H = m.t + rows.length * ch + m.b;
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, node);
     const maxS = Math.max(...rows.flatMap(r => r.share));
     sv('rect', { x: m.l - 3, y: m.t - 4, width: cw * 5 + 6, height: rows.length * ch + 8, class: 'heat-night' }, svg);

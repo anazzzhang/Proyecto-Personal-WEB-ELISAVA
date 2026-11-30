@@ -1,3 +1,18 @@
+## 2026-11-30 (5) — Opacidad, hashtags y mapa de calor (v0.8.2)
+
+### Petición de la autora
+1. Subir al 100 % la opacidad de los textos con transparencia y del texto del recuadro que aparece al hacer hover (tooltip).
+2. En los hashtags, que la segunda fila tenga todas las etiquetas igual de grandes.
+3. Mapa de calor «A qué hora escucho» más grande y separado de la tarjeta del «5», para que no parezcan la misma cosa.
+
+### Cambios (`style.css`, `data-views.js`)
+- Todos los textos que usaban `opacity` < 1 pasan a 1: tooltip, etiquetas del algoritmo (también sin desenfoque), textos de Ecos y de las daylists, nota del tocadiscos, años vacíos de la caja de discos, tableros numerados (sin desenfoque) y elementos atenuados de Reconstrucción. Donde hacía falta jerarquía, se usa el color gris sólido (`--muted`).
+- Se mantienen a propósito los desenfoques que se revelan con hover (canciones olvidadas, nombres silenciados), porque son una interacción y no una transparencia.
+- Hashtags: los seis primeros comparten el tamaño grande y quedan centrados verticalmente.
+- El mapa de calor ocupa todo el ancho y las celdas pueden crecer hasta 64 px de alto. La tarjeta «El número uno» pasa a un bloque propio, alineado a la derecha y con 14vh de separación.
+
+---
+
 ## 2026-11-30 (4) — Corrección: el tocadiscos no sonaba (v0.8.1)
 
 ### Problema

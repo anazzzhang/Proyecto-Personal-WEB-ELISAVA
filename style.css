@@ -441,3 +441,26 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 @media(min-width:801px){.deck{top:calc(4vh + 34px)}.hero{min-height:max(calc(100svh - 72px),820px)}}
 .deck-embed.needs-tap iframe{filter:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink);animation:tapPulse 1.2s ease-in-out infinite}
 @keyframes tapPulse{50%{box-shadow:0 0 0 2px var(--bg),0 0 0 8px var(--ink)}}
+
+/* ===================================================================
+   v0.8.2 — Textos al 100 % de opacidad (petición de la autora)
+   La diferencia de jerarquía se mantiene con color sólido, nunca con transparencia.
+   =================================================================== */
+.daylist .micro-label,.daylist-foot,.board i,.echo .section-top,.echo .micro-label,.echo-heading>p:last-child,
+.echo-top i,.echo-card p,.dl-tag sup,.ending-copy i,.deck-now em,.crate-slot:not(:has(.vinyl)) .slot-year{opacity:1}
+.tag-cloud-algo li{opacity:1;filter:none}
+.recon-card li.faded{opacity:1;filter:none;color:var(--muted)}
+.recon-card li.faded em{color:var(--muted)}
+@media(hover:hover){.brow-num{filter:none}}
+/* tooltip: todo el texto opaco */
+.tip span,.tip span.tip-muted{opacity:1}
+.tip span.tip-muted{color:var(--bg)}
+
+/* Hashtags: los seis primeros (primeras filas) con el mismo tamaño grande */
+.tag-cloud{align-items:center}
+.tag-cloud li:nth-child(-n+6){font-size:clamp(22px,2.8vw,40px);border-color:var(--ink)}
+
+/* Mapa de calor a ancho completo y tarjeta «El número uno» separada */
+.data-split{display:block}
+.data-split .heat{margin-top:12vh}
+.data-split .constant{margin:14vh 0 0 auto;width:min(560px,100%)}
