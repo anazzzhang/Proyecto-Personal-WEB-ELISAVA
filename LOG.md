@@ -1,3 +1,24 @@
+## 2026-11-30 (9) — Calendario de discos y Ruleta de la memoria (v0.9)
+
+### Petición de la autora
+Más piezas interactivas: un calendario del mes más reciente con el álbum más escuchado de cada día (referencia: calendario de objetos), y una ruleta con portadas que gire y, al parar al azar, cuente datos curiosos del álbum ganador (referencia: disco de View-Master). Jugar con la luz.
+
+### Trabajo realizado
+- `herramientas/procesar_datos.py`:
+  - `spotify.calendar`: para los últimos 6 meses con datos, el álbum más escuchado de cada día, con su canción más escuchada y los minutos del álbum y del día.
+  - `spotify.wheel`: los 12 álbumes más escuchados (uno por artista), con horas, reproducciones, canciones distintas, primera y última escucha, racha de días seguidos, mes de más escucha, hora y día de la semana habituales, % de madrugada y % de saltos.
+- `memory.js` (nuevo):
+  - **Calendario** (Fig. 02.1D, dentro de Spotify): empieza en octubre de 2026 y se puede ir hacia atrás hasta mayo. Portadas ligeramente giradas, en gris y en penumbra; una luz cálida sigue al cursor y devuelve el color y el brillo a lo que ilumina. Al pulsar un día se ve el disco, el artista, la canción y los minutos, con enlace a Spotify. En pantallas táctiles las portadas se ven iluminadas por defecto. Arriba, un resumen calculado: cuántos discos distintos ganaron algún día y cuál ganó más días.
+  - **Ruleta de la memoria** (sección 03.2): disco de doce ventanas al estilo de un View-Master. Se gira con el botón (velocidad y sentido al azar) o arrastrándolo con impulso; frena con fricción y encaja en una ventana. Un haz de luz cae desde el puntero: la ventana que está debajo se ilumina y recupera el color mientras gira. La ganadora brilla y aparece su ficha con un barrido de luz: un dato curioso elegido al azar en grande, cuatro cifras y cuatro datos más.
+- Portadas: se piden a Spotify (oEmbed) desde el navegador de quien visita y se guardan en su `localStorage`; no se suben al repositorio. Si Spotify no responde, cada disco se dibuja como una etiqueta monocroma con sus iniciales.
+
+### Pruebas
+- Con respuestas de Spotify simuladas (el entorno no llega a Spotify): las portadas cargan, la luz ilumina solo la zona del cursor, la selección de día funciona, la ruleta gira con el botón y arrastrándola y siempre encaja en un ganador. Escritorio (claro y oscuro) y móvil, sin errores.
+- Corregido durante la prueba: imágenes con `loading="lazy"` que no cargaban al no estar aún en el DOM; radio de la ruleta (las ventanas se solapaban); etiqueta central demasiado grande en móvil.
+- Pendiente: que Ana confirme que las portadas reales cargan en su navegador.
+
+---
+
 ## 2026-11-30 (8) — Fragmentos legibles al abrirlos (v0.8.5)
 
 ### Problema

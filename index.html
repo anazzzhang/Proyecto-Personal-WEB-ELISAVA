@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=0.8.5">
-  <script src="./data/echoes-data.js?v=0.8.5" defer></script>
-  <script src="./script.js?v=0.8.5" defer></script>
-  <script src="./data-views.js?v=0.8.5" defer></script>
-  <script src="./deck.js?v=0.8.5" defer></script>
+  <link rel="stylesheet" href="./style.css?v=0.9">
+  <script src="./data/echoes-data.js?v=0.9" defer></script>
+  <script src="./script.js?v=0.9" defer></script>
+  <script src="./data-views.js?v=0.9" defer></script>
+  <script src="./deck.js?v=0.9" defer></script>
+  <script src="./memory.js?v=0.9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -197,6 +198,25 @@
         <div class="daylist-tags" id="daylist-tags" role="group" aria-label="Filtrar por palabra"></div>
         <div class="daylist-foot"><button class="daylist-btn" id="daylist-btn" type="button">OTRA VERSIÓN DE MÍ ↻</button><span id="daylist-count" data-bind="sp-daylists"></span></div>
       </div>
+
+      <!-- Calendario: el álbum de cada día (memory.js) -->
+      <div class="cal-block reveal" id="cal-block">
+        <div class="chart-head"><p class="micro-label">FIG. 02.1D — UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">MUEVE LA LUZ POR EL CALENDARIO · PULSA UN DÍA</span></div>
+        <div class="cal" id="cal">
+          <div class="cal-top">
+            <button class="cal-nav" id="cal-prev" type="button" aria-label="Mes anterior">‹</button>
+            <span class="cal-year" id="cal-year"></span>
+            <button class="cal-nav" id="cal-next" type="button" aria-label="Mes siguiente">›</button>
+          </div>
+          <h3 class="cal-month" id="cal-month"></h3>
+          <p class="cal-summary" id="cal-summary"></p>
+          <div class="cal-week" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="cal-grid" id="cal-grid" role="grid"></div>
+          <div class="cal-light" aria-hidden="true"></div>
+        </div>
+        <div class="cal-detail" id="cal-detail" aria-live="polite"></div>
+        <p class="data-note">Cada día muestra el álbum que más sonó. Portadas cargadas desde Spotify.</p>
+      </div>
     </section>
 
     <!-- 02.2 PINTEREST -->
@@ -253,6 +273,21 @@
         <div class="recon-years" id="recon-years"></div>
       </div>
       <div class="recon-grid reveal" id="recon-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 03.2 RULETA DE LA MEMORIA (memory.js) -->
+    <section class="wheel-sec section-pad" id="wheel" aria-labelledby="wheel-title">
+      <div class="section-top"><span>03.2 / LA RULETA DE LA MEMORIA</span><span>SPIN TO REMEMBER</span></div>
+      <div class="data-heading reveal"><p class="micro-label">DOCE DISCOS, UNA VUELTA</p><h2 id="wheel-title">Gira la rueda.<br><em>Recupera un disco.</em></h2><p>Mis doce álbumes más escuchados, uno por artista. Gíralo con el botón o arrastrándolo: la luz cae sobre el que gana y el archivo cuenta lo que recuerda de él.</p></div>
+      <div class="wheel-wrap reveal">
+        <div class="wheel-stage" id="wheel-stage">
+          <div class="wheel-beam" aria-hidden="true"></div>
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div class="wheel" id="wheel-disc" role="img" aria-label="Ruleta con doce álbumes"></div>
+          <button class="wheel-spin" id="wheel-spin" type="button"><span>GIRAR</span></button>
+        </div>
+        <article class="wheel-card" id="wheel-card" aria-live="polite"></article>
+      </div>
     </section>
 
     <!-- 03 ECOS -->

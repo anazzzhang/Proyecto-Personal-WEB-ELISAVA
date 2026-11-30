@@ -96,6 +96,74 @@ def spotify(path, log_path):
             (top_track, uri), _ = meta[(name, artist)].most_common(1)[0]
             albums.append({"year": y, "album": name, "artist": artist, "hours": hours(ms), "track": top_track, "uri": uri})
 
+    # ---- Calendario: álbum más escuchado de cada día en los últimos 6 meses con datos.
+    by_day = collections.defaultdict(lambda: collections.Counter())
+    day_tracks = collections.defaultdict(lambda: collections.Counter())
+    day_ms = collections.Counter()
+    for r in rows:
+        alb = r.get("master_metadata_album_album_name")
+        if not alb:
+            continue
+        d = r["_t"].date().isoformat()
+        by_day[d][(alb, r["_a"])] += r["ms_played"]
+        day_tracks[(d, alb, r["_a"])][(r["master_metadata_track_name"], r.get("spotify_track_uri"))] += r["ms_played"]
+        day_ms[d] += r["ms_played"]
+    months_all = sorted({d[:7] for d in by_day})
+    cal_months = months_all[-6:]
+    calendar = {}
+    for mth in cal_months:
+        days = {}
+        for d in sorted(k for k in by_day if k.startswith(mth)):
+            (alb, art), ms = by_day[d].most_common(1)[0]
+            (trk, uri), _ = day_tracks[(d, alb, art)].most_common(1)[0]
+            days[d[8:]] = {"album": alb, "artist": art, "track": trk, "uri": uri,
+                           "albumMin": round(ms / 60000), "dayMin": round(day_ms[d] / 60000)}
+        calendar[mth] = days
+
+    # ---- Ruleta: los 12 álbumes más escuchados (uno por artista) con datos curiosos.
+    alb_rows = collections.defaultdict(list)
+    for r in rows:
+        alb = r.get("master_metadata_album_album_name")
+        if alb:
+            alb_rows[(alb, r["_a"])].append(r)
+    ranked = sorted(alb_rows.items(), key=lambda kv: -sum(r["ms_played"] for r in kv[1]))
+    wheel, per_artist = [], collections.Counter()
+    for (alb, art), rs in ranked:
+        if per_artist[art] >= 1:
+            continue
+        per_artist[art] += 1
+        ms = sum(r["ms_played"] for r in rs)
+        trk = collections.Counter()
+        for r in rs:
+            trk[(r["master_metadata_track_name"], r.get("spotify_track_uri"))] += r["ms_played"]
+        (top_t, top_uri), top_ms = trk.most_common(1)[0]
+        dates = sorted({r["_t"].date() for r in rs})
+        streak = best = 1
+        for a, b in zip(dates, dates[1:]):
+            streak = streak + 1 if (b - a).days == 1 else 1
+            best = max(best, streak)
+        mon = collections.Counter(r["_t"].strftime("%Y-%m") for r in rs for _ in [0])
+        mon_ms = collections.Counter()
+        for r in rs:
+            mon_ms[r["_t"].strftime("%Y-%m")] += r["ms_played"]
+        peak_m, peak_ms = mon_ms.most_common(1)[0]
+        hour = collections.Counter(r["_t"].hour for r in rs).most_common(1)[0][0]
+        wday = collections.Counter(r["_t"].weekday() for r in rs).most_common(1)[0][0]
+        skipped = sum(1 for r in rs if r.get("skipped"))
+        wheel.append({
+            "album": alb, "artist": art, "uri": top_uri, "track": top_t,
+            "hours": hours(ms), "plays": len(rs), "tracks": len(trk),
+            "trackPlays": sum(1 for r in rs if r["master_metadata_track_name"] == top_t),
+            "first": rs[0]["ts"][:10], "last": rs[-1]["ts"][:10],
+            "days": len(dates), "streak": best,
+            "peakMonth": peak_m, "peakHours": hours(peak_ms),
+            "topHour": hour, "topWeekday": wday,
+            "night": round(sum(1 for r in rs if r["_t"].hour < 5) / len(rs), 3),
+            "skip": round(skipped / len(rs), 3),
+        })
+        if len(wheel) == 12:
+            break
+
     total = collections.Counter(); first = {}; last = {}
     for r in rows:
         total[r["_a"]] += r["ms_played"]; first.setdefault(r["_a"], r["ts"][:10]); last[r["_a"]] = r["ts"][:10]
@@ -151,6 +219,8 @@ def spotify(path, log_path):
         "firstTrack": {"name": rows[0]["master_metadata_track_name"], "artist": rows[0]["_a"], "date": rows[0]["ts"][:10]},
         "years": years,
         "albums": albums,
+        "calendar": calendar,
+        "wheel": wheel,
         "allTime": [{"name": a, "hours": hours(v), "first": first[a], "last": last[a]} for a, v in total.most_common(10)],
         "forgotten": [{"name": k[0], "artist": k[1], "hours": hours(ms), "first": a, "last": b} for ms, k, a, b in forgotten],
         "hourCurve": [hour_curve.get(h, 0) for h in range(24)],
