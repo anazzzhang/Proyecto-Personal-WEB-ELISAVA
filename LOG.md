@@ -1,3 +1,30 @@
+## 2026-11-30 — Tocadiscos en la portada y números en monoespaciada (v0.7)
+
+### Petición de la autora
+1. En los gráficos, los números (solo los números) en tipografía monoespaciada.
+2. Sustituir el círculo decorativo de la portada por un tocadiscos: discos que se arrastran al plato y un brazo que hace play/stop, con álbumes escuchados a lo largo de los años.
+
+### Trabajo realizado
+- `data-views.js`: función `monoize` que envuelve solo las secuencias de dígitos en `.num` (DM Mono) dentro de gráficos, cifras, tooltips, reconstrucción y ecos; un `MutationObserver` lo aplica también a lo que se redibuja.
+- `herramientas/procesar_datos.py`: nuevo `spotify.albums` (los dos álbumes más escuchados por año, sin artistas silenciados).
+- `deck.js` (nuevo) y marcado en `index.html`: tocadiscos con plato, brazo y caja de seis discos (uno por año: ENHYPEN 2021, Arctic Monkeys 2022, TXT 2023, Billie Eilish 2024, ROSALÍA 2025, Tate McRae 2026).
+  - Los discos se arrastran al plato (o se pulsan / Intro). Sacarlo del plato lo devuelve a la caja.
+  - El brazo se arrastra sobre el disco para reproducir y fuera para parar; también responde a clic, Intro y espacio.
+  - El plato gira a 33⅓ rpm con inercia al arrancar y frenar; menos movimiento si el sistema pide reducirlo.
+  - Sonido: crujido de vinilo sintetizado (Web Audio) con botón ON/OFF que se recuerda. No hay música: la exportación no contiene audio y no se usan portadas por derechos de imagen; cada etiqueta es un patrón monocromo con año y título.
+  - El sello «PERSONAL /// DATA DIARY» pasa a ser una pegatina del tocadiscos y gira mientras suena.
+- Se elimina el círculo `.hero:after`.
+
+### Pruebas
+- Chrome sin interfaz a 1440 px (claro y oscuro) y 390 px: arrastrar disco al plato, bajar brazo (estado `is-playing`), clic en el brazo para parar. Sin errores de JavaScript.
+- Corregido: etiqueta del disco sin título (padding en % calculado sobre el ancho del disco), años cortados en la caja, nota vertical que se solapaba con la caja.
+
+### Pendiente
+- Probar el arrastre en móvil real (táctil) y con lector de pantalla.
+- Decidir si se quiere audio real (por ejemplo, un fragmento embebido de Spotify) en lugar del crujido.
+
+---
+
 ## 2026-11-27 (3) — Silenciar nombres y reducir el peso de un grupo (v0.6.1)
 
 ### Petición de la autora

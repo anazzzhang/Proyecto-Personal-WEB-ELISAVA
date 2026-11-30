@@ -75,6 +75,20 @@ def spotify(path, log_path):
             "skipShare": round(sum(1 for r in rs if r.get("skipped")) / len(rs), 3),
         })
 
+    # Un disco por año para el tocadiscos de la portada: el álbum más escuchado,
+    # sin los artistas silenciados por decisión de la autora.
+    albums = []
+    for y, rs in sorted(by_year.items()):
+        alb = collections.Counter(); meta = {}
+        for r in rs:
+            name = r.get("master_metadata_album_album_name")
+            if not name or SILENCIADOS.search(r["_a"]):
+                continue
+            k = (name, r["_a"]); alb[k] += r["ms_played"]; meta.setdefault(k, []).append(r["master_metadata_track_name"])
+        for (name, artist), ms in alb.most_common(2):
+            top_track = collections.Counter(meta[(name, artist)]).most_common(1)[0][0]
+            albums.append({"year": y, "album": name, "artist": artist, "hours": hours(ms), "track": top_track})
+
     total = collections.Counter(); first = {}; last = {}
     for r in rows:
         total[r["_a"]] += r["ms_played"]; first.setdefault(r["_a"], r["ts"][:10]); last[r["_a"]] = r["ts"][:10]
@@ -128,6 +142,7 @@ def spotify(path, log_path):
         "totalPlays": len(rows),
         "firstTrack": {"name": rows[0]["master_metadata_track_name"], "artist": rows[0]["_a"], "date": rows[0]["ts"][:10]},
         "years": years,
+        "albums": albums,
         "allTime": [{"name": a, "hours": hours(v), "first": first[a], "last": last[a]} for a, v in total.most_common(10)],
         "forgotten": [{"name": k[0], "artist": k[1], "hours": hours(ms), "first": a, "last": b} for ms, k, a, b in forgotten],
         "hourCurve": [hour_curve.get(h, 0) for h in range(24)],

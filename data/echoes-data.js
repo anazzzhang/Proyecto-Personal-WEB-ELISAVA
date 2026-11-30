@@ -1,6 +1,6 @@
 /* Generado por herramientas/procesar_datos.py — datos agregados, sin exportaciones en bruto. */
 window.ECHOES_DATA = {
- "generated": "2026-11-27",
+ "generated": "2026-11-30",
  "spotify": {
   "range": [
    "2021-08-27",
@@ -247,6 +247,92 @@ window.ECHOES_DATA = {
     },
     "nightShare": 0.301,
     "skipShare": 0.158
+   }
+  ],
+  "albums": [
+   {
+    "year": 2021,
+    "album": "DIMENSION : DILEMMA",
+    "artist": "ENHYPEN",
+    "hours": 6.5,
+    "track": "Tamed-Dashed"
+   },
+   {
+    "year": 2021,
+    "album": "BORDER : CARNIVAL",
+    "artist": "ENHYPEN",
+    "hours": 6.3,
+    "track": "FEVER"
+   },
+   {
+    "year": 2022,
+    "album": "AM",
+    "artist": "Arctic Monkeys",
+    "hours": 9.0,
+    "track": "Why'd You Only Call Me When You're High?"
+   },
+   {
+    "year": 2022,
+    "album": "FEARLESS",
+    "artist": "LE SSERAFIM",
+    "hours": 6.5,
+    "track": "FEARLESS"
+   },
+   {
+    "year": 2023,
+    "album": "The Name Chapter: TEMPTATION",
+    "artist": "TOMORROW X TOGETHER",
+    "hours": 13.7,
+    "track": "Devil by the Window"
+   },
+   {
+    "year": 2023,
+    "album": "SEVENTEEN 10th Mini Album 'FML'",
+    "artist": "SEVENTEEN",
+    "hours": 8.9,
+    "track": "Super"
+   },
+   {
+    "year": 2024,
+    "album": "HIT ME HARD AND SOFT",
+    "artist": "Billie Eilish",
+    "hours": 34.3,
+    "track": "CHIHIRO"
+   },
+   {
+    "year": 2024,
+    "album": "SOS",
+    "artist": "SZA",
+    "hours": 5.6,
+    "track": "Nobody Gets Me"
+   },
+   {
+    "year": 2025,
+    "album": "LUX",
+    "artist": "ROSALÍA",
+    "hours": 30.4,
+    "track": "Dios Es Un Stalker"
+   },
+   {
+    "year": 2025,
+    "album": "DeBÍ TiRAR MáS FOToS",
+    "artist": "Bad Bunny",
+    "hours": 27.6,
+    "track": "BAILE INoLVIDABLE"
+   },
+   {
+    "year": 2026,
+    "album": "SO CLOSE TO WHAT??? (deluxe)",
+    "artist": "Tate McRae",
+    "hours": 46.2,
+    "track": "ANYTHING BUT LOVE"
+   },
+   {
+    "year": 2026,
+    "album": "DeBÍ TiRAR MáS FOToS",
+    "artist": "Bad Bunny",
+    "hours": 29.0,
+    "track": "NUEVAYoL"
    }
   ],
   "allTime": [

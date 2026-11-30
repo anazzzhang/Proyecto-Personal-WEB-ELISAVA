@@ -13,6 +13,7 @@
   <script src="./data/echoes-data.js" defer></script>
   <script src="./script.js" defer></script>
   <script src="./data-views.js" defer></script>
+  <script src="./deck.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -41,8 +42,29 @@
       <div class="hero-title-wrap">
         <p class="hero-kicker">¿QUÉ QUEDA DE NOSOTROS EN INTERNET?</p>
         <h1 class="hero-title"><span><button class="word-trigger word-trigger-display" type="button" data-note="Los ecos de versiones anteriores de mí siguen apareciendo en el presente.">ECHOES</button></span><span class="title-middle"><i>OF WHO</i><b>01—∞</b></span><span>I WAS<span class="title-star">*</span></span></h1>
-        <div class="hero-stamp" aria-hidden="true"><span>PERSONAL</span><strong>///</strong><span>DATA<br>DIARY</span></div>
       </div>
+        <div class="deck" id="deck" aria-label="Tocadiscos: arrastra un disco al plato y baja el brazo para que suene">
+          <div class="plinth">
+            <div class="platter" id="platter"><span class="mat"></span><span class="spindle"></span></div>
+            <svg class="arm-layer" viewBox="0 0 100 100" aria-hidden="false">
+              <circle class="arm-base" cx="86" cy="14" r="6"></circle>
+              <circle class="arm-rest" cx="86" cy="74" r="2.2"></circle>
+              <g class="arm" id="tonearm" role="button" tabindex="0" aria-label="Brazo del tocadiscos: reproducir o parar" aria-pressed="false">
+                <line class="arm-hit" x1="86" y1="14" x2="86" y2="72"></line>
+                <line class="arm-tube" x1="86" y1="14" x2="86" y2="64"></line>
+                <path class="arm-head" d="M86 64 L83 70 L85.5 74 L88.5 73 L89 66 Z"></path>
+                <circle class="arm-pivot" cx="86" cy="14" r="3"></circle>
+                <rect class="arm-weight" x="83.5" y="4" width="5" height="6" rx="1"></rect>
+              </g>
+            </svg>
+            <span class="deck-rpm">33⅓ RPM</span>
+            <button class="deck-sound" id="deck-sound" type="button" aria-pressed="true">CRUJIDO · ON</button>
+            <div class="hero-stamp" aria-hidden="true"><span>PERSONAL</span><strong>///</strong><span>DATA<br>DIARY</span></div>
+          </div>
+          <p class="deck-now" id="deck-now" aria-live="polite"></p>
+          <div class="crate" id="crate" role="list" aria-label="Discos por año"></div>
+        </div>
+
       <div class="hero-foot">
         <p>Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.</p>
         <a class="scroll-link" href="#question"><span>EMPIEZA EL RECORRIDO</span><b>↓</b></a>

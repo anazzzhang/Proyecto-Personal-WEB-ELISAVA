@@ -32,6 +32,7 @@ El objetivo de esta entrega es hacer visible un proceso que se pueda seguir y re
 - `.github/workflows/pages.yml`: workflow para publicar el sitio con GitHub Pages.
 - `herramientas/procesar_datos.py`: convierte las exportaciones de Spotify, Pinterest e Instagram en `data/echoes-data.js` (solo agregados). Las exportaciones en bruto no se suben.
 - `data-views.js`: dibuja las secciones de datos reales.
+- `deck.js`: tocadiscos interactivo de la portada.
 
 ## Regenerar los datos
 
