@@ -152,7 +152,8 @@
     disc.appendChild(s);
     return s;
   });
-  disc.insertAdjacentHTML('beforeend', `<div class="wheel-label"><span>DISC 1</span><b>ECHOES</b><span>OF WHO I WAS</span><i>ANA ZHANG · 2021—2026</i></div>`);
+  const yrs = D.spotify.years.map(y => y.year);
+  disc.insertAdjacentHTML('beforeend', `<div class="wheel-label"><i>${yrs[0]}—${yrs[yrs.length - 1]}</i></div>`);
 
   let angle = 0, vel = 0, spinning = false, raf = 0, last = 0, dragging = false, winner = -1;
   const norm = a => ((a % 360) + 360) % 360;

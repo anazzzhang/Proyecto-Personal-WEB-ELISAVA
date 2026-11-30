@@ -593,3 +593,5 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 .wheel-sec{background:#121212;color:#f2f0ea;--inverse:#121212;--inverse-ink:#f2f0ea}
 .wheel-sec .section-top{border-color:rgba(242,240,234,.25)}
 @media(max-width:800px){.wheel-label{padding-top:34%}.wheel-label b{font-size:16px}.wheel-label span,.wheel-label i{font-size:6px;letter-spacing:.18em}.wheel-spin{width:16%;font-size:8px}}
+.wheel-label{padding-top:24%}.wheel-label i{font:500 11px var(--mono);letter-spacing:.24em;color:#2b2b2b}
+@media(max-width:800px){.wheel-label{padding-top:30%}.wheel-label i{font-size:8px}}

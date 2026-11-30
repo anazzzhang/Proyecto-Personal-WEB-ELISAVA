@@ -1,3 +1,10 @@
+## 2026-11-30 (10) — Ruleta: solo el año en el centro (v0.9.1)
+
+- Ana confirma que las portadas reales cargan en la ruleta.
+- Petición: quitar «ECHOES», «OF WHO I WAS» y su nombre del centro de la ruleta, y dejar solo el año. El centro muestra ahora el rango de años del archivo (2021—2026), calculado a partir de los datos.
+
+---
+
 ## 2026-11-30 (9) — Calendario de discos y Ruleta de la memoria (v0.9)
 
 ### Petición de la autora
