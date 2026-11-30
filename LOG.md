@@ -1,3 +1,19 @@
+## 2026-11-30 (7) — Notas de las palabras en cursiva legibles y sin caché (v0.8.4)
+
+### Petición de la autora
+- Los nombres de la leyenda del río seguían saliendo desenfocados en su navegador.
+- Las notas que aparecen al pasar por las palabras en cursiva deben ser legibles: al lado si allí no hay texto, y si no, arriba como siempre, pero al 100 % de opacidad.
+
+### Causas y cambios
+- El desenfoque ya no existía en el código: el navegador servía una versión anterior desde la caché. `index.html` añade `?v=0.8.4` a CSS y JS para forzar la descarga de la versión nueva (actualizar el número en cada versión).
+- La nota se veía semitransparente porque el `:after` hereda la `opacity:.62` del hover de la palabra. Ahora el hover mantiene el brillo pero con opacidad 1.
+- `script.js`: `placeNote()` mide la palabra y prueba, por orden, derecha, izquierda, arriba y abajo. Elige la primera posición que cabe en pantalla y no toca ninguna línea de texto ni elementos visuales (tocadiscos, gráficos, tarjetas). Si ninguna está libre, va arriba (o abajo si arriba no cabe).
+
+### Pruebas
+- Las 10 palabras con nota, en escritorio: 6 van al lado y 4 arriba porque no hay hueco libre. Sin errores.
+
+---
+
 ## 2026-11-30 (6) — Fuera «kawaii» y menos silencio (v0.8.3)
 
 ### Petición de la autora

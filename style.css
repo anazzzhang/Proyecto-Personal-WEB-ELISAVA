@@ -464,3 +464,14 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 .data-split{display:block}
 .data-split .heat{margin-top:12vh}
 .data-split .constant{margin:14vh 0 0 auto;width:min(560px,100%)}
+
+/* v0.8.4 — Notas de las palabras en cursiva: siempre al 100 % y colocadas donde no tapan texto */
+.word-trigger:hover,.word-trigger:focus-visible,.word-trigger.is-open{opacity:1}
+.word-trigger:after{opacity:0}
+.word-trigger:hover:after,.word-trigger:focus-visible:after,.word-trigger.is-open:after{opacity:1}
+.word-trigger[data-pos="right"]:after,.word-trigger[data-pos="left"]:after{bottom:auto;top:calc(50% - var(--note-h,80px) / 2);transform:none!important}
+.word-trigger[data-pos="right"]:after{left:calc(100% + 16px)}
+.word-trigger[data-pos="left"]:after{left:auto;right:calc(100% + 16px)}
+.word-trigger[data-pos="bottom"]:after{bottom:auto;top:calc(100% + 14px)}
+.word-trigger[data-pos="top"]:after,.word-trigger[data-pos="bottom"]:after{left:0;transform:none!important}
+.word-trigger:after{z-index:40;box-shadow:5px 5px 0 var(--muted)}

@@ -72,7 +72,53 @@ if ('IntersectionObserver' in window && navSections.length) {
 }
 
 /* Inline word interactions: hover/focus on desktop, tap on touch screens. */
+/* v0.8.4 — La nota se coloca al lado si allí no hay texto; si no, arriba (o abajo si no cabe). */
+const NOTE_W = 260, NOTE_GAP = 16;
+function noteSize(word) {
+  const w = Math.min(NOTE_W, window.innerWidth * 0.75);
+  const charsPerLine = Math.max(10, Math.floor((w - 30) / 6.1));
+  const lines = Math.ceil((word.dataset.note || '').length / charsPerLine);
+  return { w, h: lines * 15.5 + 28 };
+}
+function textRectsNear(word) {
+  const scope = word.closest('section') || document.body;
+  const rects = [];
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => (!n.nodeValue.trim() || word.contains(n)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+  });
+  const range = document.createRange();
+  while (walker.nextNode()) {
+    range.selectNodeContents(walker.currentNode);
+    for (const r of range.getClientRects()) if (r.width && r.height) rects.push(r);
+  }
+  // Elementos visuales que tampoco se deben tapar (tocadiscos, gráficos, imágenes, tarjetas).
+  scope.querySelectorAll('.deck, svg, img, iframe, canvas, .orbit-mark, .fragment-card, .platform-card').forEach(el => {
+    if (!el.contains(word) && !word.contains(el)) { const r = el.getBoundingClientRect(); if (r.width && r.height) rects.push(r); }
+  });
+  return rects;
+}
+function placeNote(word) {
+  const r = word.getBoundingClientRect();
+  const { w, h } = noteSize(word);
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const midY = r.top + r.height / 2 - h / 2;
+  const candidates = [
+    ['right', { left: r.right + NOTE_GAP, top: midY, right: r.right + NOTE_GAP + w, bottom: midY + h }],
+    ['left', { left: r.left - NOTE_GAP - w, top: midY, right: r.left - NOTE_GAP, bottom: midY + h }],
+    ['top', { left: r.left, top: r.top - 14 - h, right: r.left + w, bottom: r.top - 14 }],
+    ['bottom', { left: r.left, top: r.bottom + 14, right: r.left + w, bottom: r.bottom + 14 + h }],
+  ];
+  const texts = textRectsNear(word);
+  const hits = c => texts.some(t => !(t.right < c.left - 6 || t.left > c.right + 6 || t.bottom < c.top - 6 || t.top > c.bottom + 6));
+  const fits = c => c.left >= 12 && c.right <= vw - 12 && c.top >= 76 && c.bottom <= vh - 12;
+  let pos = 'top';
+  for (const [name, c] of candidates) { if (fits(c) && !hits(c)) { pos = name; break; } }
+  if (pos === 'top' && r.top - NOTE_GAP - h < 76) pos = 'bottom';
+  word.dataset.pos = pos;
+  word.style.setProperty('--note-h', h + 'px');
+}
 document.querySelectorAll('.word-trigger').forEach(word => {
+  ['pointerenter', 'focus'].forEach(ev => word.addEventListener(ev, () => placeNote(word)));
   word.setAttribute('aria-label', word.textContent.trim() + '. ' + word.dataset.note);
   word.setAttribute('aria-expanded', 'false');
   word.addEventListener('click', event => {
@@ -83,6 +129,7 @@ document.querySelectorAll('.word-trigger').forEach(word => {
       openWord.setAttribute('aria-expanded', 'false');
     });
     if (willOpen) {
+      placeNote(word);
       word.classList.add('is-open');
       word.setAttribute('aria-expanded', 'true');
     }
