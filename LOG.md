@@ -1,3 +1,25 @@
+## 2026-11-30 (11) — Scroll con luz y tipografía (v1.0)
+
+### Petición de la autora
+Un scroll más visual e interactivo, jugando otra vez con la luz y con la tipografía.
+
+### Trabajo realizado (`scroll.js` nuevo, estilos al final de `style.css`)
+1. **Titulares que se enfocan:** cada titular se divide en palabras; al entrar en pantalla, cada palabra pasa de desenfocada y tenue a nítida, una detrás de otra, como un recuerdo que vuelve. Los botones con nota y los contadores se tratan como una sola pieza. En reposo el texto queda al 100 % y sin filtro, para no interferir con las notas.
+2. **Barrido de luz:** la parte en cursiva de cada titular recibe un destello cálido que la cruza una vez con el scroll, con un halo que crece y se apaga.
+3. **Bandas tipográficas** entre capítulos (antes de Spotify, de Reconstrucción y de Reflexión): «ESCUCHAR · GUARDAR · MIRAR», «RECONSTRUIR · CONECTAR · RECORDAR», «OLVIDAR · VOLVER · SER», en letras huecas que se desplazan con el scroll y se inclinan con la velocidad. Las letras solo se rellenan bajo el foco del cursor; en móvil, el foco recorre la banda solo con el scroll. Debajo, una línea en Playfair cursiva se mueve en sentido contrario.
+4. **Números de sección gigantes** (02, 02.1, 03…) en contorno, al fondo de cada sección, con parallax hacia abajo; se encienden solo donde está el cursor.
+5. **Brillo por velocidad:** al hacer scroll rápido aparece un brillo suave arriba y abajo de la pantalla, que desaparece al parar.
+- Todo se desactiva con «reducir movimiento».
+
+### Problemas y soluciones
+- El foco de las bandas y de los números no aparecía: los fondos `background-attachment: fixed` dejan de funcionar dentro de elementos con `transform`. Se calcula la posición de la luz en coordenadas del propio elemento desde JavaScript.
+- El número de sección invadía la sección anterior por el parallax: ahora solo se desplaza hacia abajo.
+
+### Pruebas
+- Escritorio (claro y oscuro) y móvil, sin errores. Notas de las palabras en cursiva comprobadas dentro de titulares con barrido.
+
+---
+
 ## 2026-11-30 (10) — Ruleta: solo el año en el centro (v0.9.1)
 
 - Ana confirma que las portadas reales cargan en la ruleta.

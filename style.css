@@ -595,3 +595,43 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 @media(max-width:800px){.wheel-label{padding-top:34%}.wheel-label b{font-size:16px}.wheel-label span,.wheel-label i{font-size:6px;letter-spacing:.18em}.wheel-spin{width:16%;font-size:8px}}
 .wheel-label{padding-top:24%}.wheel-label i{font:500 11px var(--mono);letter-spacing:.24em;color:#2b2b2b}
 @media(max-width:800px){.wheel-label{padding-top:30%}.wheel-label i{font-size:8px}}
+
+/* ===================================================================
+   v1.0 — Scroll con luz y tipografía (scroll.js)
+   =================================================================== */
+:root{--glow:#fff3d1;--glow-shadow:rgba(255,236,190,.55)}
+[data-theme="light"]{--glow:#b08d3e;--glow-shadow:rgba(176,141,62,.35)}
+
+/* 1. titulares que se enfocan */
+.focus-head .fw{display:inline-block;--f:1;filter:blur(calc((1 - var(--f)) * 12px));opacity:calc(.1 + var(--f) * .9);transform:translate3d(0,calc((1 - var(--f)) * .28em),0) scale(calc(.96 + var(--f) * .04));transform-origin:50% 80%;will-change:filter,opacity,transform}
+.focus-head .fw.fw-in{filter:none;opacity:1;transform:none;will-change:auto}
+.focus-head em{display:inline}
+
+/* 2. barrido de luz sobre la cursiva */
+.focus-head em.sweep,.focus-head em.sweep .word-trigger{--sw:1;--gl:0;color:transparent;background-image:linear-gradient(100deg,var(--ink) 0 40%,var(--glow) 48%,#fff 50%,var(--glow) 52%,var(--ink) 60% 100%);background-size:300% 100%;background-position:calc(100% - var(--sw) * 100%) 0;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 calc(var(--gl) * 22px) var(--glow-shadow))}
+.focus-head em.sweep .word-trigger{border-bottom-color:var(--ink)}
+.echo .focus-head em.sweep,.echo .focus-head em.sweep .word-trigger,.wheel-sec .focus-head em.sweep{background-image:linear-gradient(100deg,var(--inverse-ink) 0 40%,#fff3d1 48%,#fff 50%,#fff3d1 52%,var(--inverse-ink) 60% 100%)}
+.daylist .focus-head em.sweep{background-image:linear-gradient(100deg,var(--inverse-ink) 0 40%,#fff3d1 50%,var(--inverse-ink) 60% 100%)}
+
+/* 3. bandas tipográficas */
+.kinetic{position:relative;overflow:hidden;padding:7vh 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);--t:.5;--skew:0;background:var(--bg)}
+.k-row{white-space:nowrap;will-change:transform}
+.k-row span{display:inline-block}
+.k-a{font:800 clamp(64px,12vw,200px)/.95 var(--display);letter-spacing:-.07em;text-transform:uppercase;transform:translate3d(calc(-10% - var(--t) * 30%),0,0) skewX(calc(var(--skew) * -8deg))}
+.k-a span{color:transparent;-webkit-text-stroke:1px var(--ink);background-image:radial-gradient(circle min(18vw,280px) at var(--lx,-999px) var(--ly,-999px),var(--ink) 0 55%,transparent 72%);-webkit-background-clip:text;background-clip:text}
+.k-a i{font-style:normal;-webkit-text-stroke:0;color:var(--muted)}
+.k-b{font:500 clamp(22px,3vw,44px)/1.2 var(--serif);font-style:italic;letter-spacing:-.02em;color:var(--muted);margin-top:1.5vh;transform:translate3d(calc(-40% + var(--t) * 25%),0,0)}
+.kinetic:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,transparent 12%,transparent 88%,var(--bg) 100%)}
+/* sin cursor (táctil): el foco recorre la banda con el scroll */
+
+/* 4. números de sección gigantes */
+.ghost-host{position:relative;isolation:isolate}
+.ghost-num{position:absolute;right:4vw;top:4vh;z-index:-1;pointer-events:none;user-select:none;font:800 clamp(120px,22vw,380px)/.8 var(--display);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px var(--line);transform:translate3d(0,var(--par,0),0);background-image:radial-gradient(circle 300px at var(--lx,-999px) var(--ly,-999px),var(--glow) 0 20%,var(--glow-shadow) 45%,transparent 75%);-webkit-background-clip:text;background-clip:text;opacity:1}
+.echo .ghost-num,.wheel-sec .ghost-num,.daylist .ghost-num{-webkit-text-stroke-color:rgba(242,240,234,.16)}
+
+/* luz que responde a la velocidad del scroll: un brillo suave en los bordes de la pantalla */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:linear-gradient(180deg,rgba(255,240,205,calc(var(--scroll-v,0) * .10)),transparent 18%,transparent 82%,rgba(255,240,205,calc(var(--scroll-v,0) * .10)));transition:background .2s}
+[data-theme="light"] body:after{background:linear-gradient(180deg,rgba(150,120,60,calc(var(--scroll-v,0) * .08)),transparent 18%,transparent 82%,rgba(150,120,60,calc(var(--scroll-v,0) * .08)))}
+
+@media(max-width:800px){.ghost-num{font-size:34vw;right:2vw}.kinetic{padding:4vh 0}}
+.scroll-static .focus-head em.sweep{color:inherit;background:none;filter:none}

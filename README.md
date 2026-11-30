@@ -34,6 +34,7 @@ El objetivo de esta entrega es hacer visible un proceso que se pueda seguir y re
 - `data-views.js`: dibuja las secciones de datos reales.
 - `deck.js`: tocadiscos interactivo de la portada.
 - `memory.js`: calendario de discos y ruleta de la memoria.
+- `scroll.js`: efectos de scroll con luz y tipografía.
 
 ## Regenerar los datos
 
