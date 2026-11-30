@@ -1,3 +1,26 @@
+## 2026-11-30 (4) — Corrección: el tocadiscos no sonaba (v0.8.1)
+
+### Problema
+Ana prueba la v0.8 y no suena nada.
+
+### Causas probables (documentadas en el foro de Spotify for Developers)
+- `play()` justo después de `loadUri()` falla si la canción aún no ha cargado («no list was loaded»).
+- Si se espera a que cargue, el `play()` ya no está dentro del gesto del usuario y el navegador puede bloquearlo como reproducción automática.
+- Además, el reproductor solo se cargaba al acercar el cursor, así que el primer gesto llegaba antes de que estuviera listo.
+
+### Cambios
+- Precarga del reproductor al acercarse al tocadiscos o, como tarde, 1,5 s después de cargar la página.
+- Se espera al evento `ready` de cada canción antes de reproducir; un disco nuevo usa `play()` y la reanudación usa `resume()`.
+- Si a los 2,5 s el navegador no ha dejado sonar, la web lo dice («Pulsa ▶ en el reproductor») y resalta el reproductor; a partir de ese clic el brazo y el reproductor se sincronizan.
+- El audio del crujido se desbloquea en el primer `pointerdown` sobre el tocadiscos.
+- Modo diagnóstico: añadir `?debug` a la URL muestra en la consola qué hace el reproductor.
+
+### Pruebas
+- Con una API de Spotify simulada (el entorno de trabajo no llega a Spotify): reproducir, parar, cambiar de disco y caso de bloqueo por el navegador. Sin errores.
+- Pendiente: confirmación de Ana en su navegador.
+
+---
+
 ## 2026-11-30 (3) — Música real en el tocadiscos (v0.8)
 
 ### Petición de la autora

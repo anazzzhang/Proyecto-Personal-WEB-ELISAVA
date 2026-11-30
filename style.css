@@ -439,3 +439,5 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 }
 .deck-embed-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:801px){.deck{top:calc(4vh + 34px)}.hero{min-height:max(calc(100svh - 72px),820px)}}
+.deck-embed.needs-tap iframe{filter:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink);animation:tapPulse 1.2s ease-in-out infinite}
+@keyframes tapPulse{50%{box-shadow:0 0 0 2px var(--bg),0 0 0 8px var(--ink)}}

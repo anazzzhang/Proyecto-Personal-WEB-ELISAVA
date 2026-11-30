@@ -184,6 +184,9 @@
     try { localStorage.setItem('echoes-crackle', soundOn ? 'on' : 'off'); } catch (e) {}
     soundOn && playing ? startSound() : stopSound();
   });
+  deck.addEventListener('pointerdown', () => {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+  }, { passive: true });
   function startSound() {
     if (!soundOn) return;
     try {
@@ -210,46 +213,76 @@
   }
 
   /* ---------------------------------------------------------- Spotify */
+  // Notas (foro de Spotify for Developers): play() justo después de loadUri() falla si la canción
+  // no ha cargado («no list was loaded»), y un play() fuera del gesto del usuario puede ser bloqueado
+  // como autoplay. Por eso: el reproductor se precarga, se espera al evento 'ready' de cada canción
+  // y, si el navegador bloquea el sonido, se pide pulsar ▶ en el reproductor una sola vez.
+  const embedBox = document.getElementById('deck-embed');
   const embedSlot = document.getElementById('deck-embed-slot');
-  let api = null, ctrl = null, ctrlUri = null, wantPlay = false, apiRequested = false, spPaused = true;
+  const DEBUG = /[?&]debug/.test(location.search);
+  const log = (...a) => { if (DEBUG) console.info('[deck]', ...a); };
+  let ctrl = null, ctrlUri = null, fresh = true, spReady = false, spPaused = true, spPos = 0, wantPlay = false, apiRequested = false, watchdog;
   function requestApi() {
     if (apiRequested) return; apiRequested = true;
+    log('cargando iFrame API');
     window.onSpotifyIframeApiReady = IFrameAPI => {
-      api = IFrameAPI;
+      log('API lista');
       const r = current ? records[current.dataset.i] : records[records.length - 1];
-      api.createController(embedSlot, { uri: r.uri, width: '100%', height: 80 }, c => {
+      IFrameAPI.createController(embedSlot, { uri: r.uri, width: '100%', height: 80 }, c => {
         ctrl = c; ctrlUri = r.uri;
         deck.classList.add('has-embed');
+        const ifr = embedBox.querySelector('iframe');
+        if (ifr && !/autoplay/.test(ifr.getAttribute('allow') || '')) ifr.setAttribute('allow', 'autoplay; encrypted-media; clipboard-write');
+        c.addListener('ready', () => {
+          spReady = true; log('ready', ctrlUri);
+          if (current && records[current.dataset.i].uri !== ctrlUri) spotifyLoad(records[current.dataset.i]);
+          else if (wantPlay) spotifyPlay();
+        });
         c.addListener('playback_update', e => {
-          const paused = e.data.isPaused;
+          const paused = e.data.isPaused; spPos = e.data.position || 0;
           if (paused === spPaused) return;
-          spPaused = paused;
+          spPaused = paused; log('playback_update', paused ? 'pausa' : 'suena', spPos);
+          if (!paused) { clearTimeout(watchdog); embedBox.classList.remove('needs-tap'); }
           // Si se pausa o reproduce desde el propio reproductor, el brazo le sigue.
-          if (paused && playing && e.data.position > 0) setArm(0);
+          if (paused && playing && spPos > 0) setArm(0);
           else if (!paused && !playing && current) setArm(PLAY_AT);
         });
-        if (current && records[current.dataset.i].uri !== ctrlUri) spotifyLoad(records[current.dataset.i]);
-        if (wantPlay) spotifyPlay();
       });
     };
     const sc = document.createElement('script');
     sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true;
-    sc.onerror = () => deck.classList.add('no-embed');
+    sc.onerror = () => { deck.classList.add('no-embed'); log('no se pudo cargar Spotify'); };
     document.head.appendChild(sc);
   }
+  // Precarga: en cuanto alguien se acerca al tocadiscos o, como tarde, a los 1,5 s de cargar la página.
   ['pointerenter', 'focusin', 'touchstart'].forEach(ev => deck.addEventListener(ev, requestApi, { once: true, passive: true }));
+  setTimeout(requestApi, 1500);
+
   function spotifyLoad(r) {
     if (!ctrl || !r.uri || r.uri === ctrlUri) return;
-    ctrlUri = r.uri; spPaused = true;
+    ctrlUri = r.uri; spReady = false; spPaused = true; spPos = 0; fresh = true;
+    log('loadUri', r.uri);
     ctrl.loadUri(r.uri);
   }
   function spotifyPlay() {
     wantPlay = true;
     if (!ctrl) { requestApi(); return; }
-    ctrl.play();
+    if (!spReady) { log('esperando ready'); return; }
+    wantPlay = false;
+    log(fresh ? 'play' : 'resume');
+    fresh ? ctrl.play() : ctrl.resume();
+    fresh = false;
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => {
+      if (playing && spPaused) {
+        embedBox.classList.add('needs-tap');
+        now.innerHTML = '<b>PULSA ▶ EN EL REPRODUCTOR</b><em>EL NAVEGADOR PIDE UN CLIC DIRECTO LA PRIMERA VEZ</em>';
+        log('bloqueado por el navegador: se pide clic en el reproductor');
+      }
+    }, 2500);
   }
   function spotifyPause() {
-    wantPlay = false;
+    wantPlay = false; clearTimeout(watchdog); embedBox.classList.remove('needs-tap');
     if (ctrl && !spPaused) ctrl.pause();
   }
 
