@@ -390,25 +390,4 @@
   ].filter(Boolean);
   cards.forEach(([p, n, t], i) => echo.appendChild(el('article', 'echo-card', `<span class="echo-top">${p}<i>0${i + 1}</i></span><strong>${n}</strong><p>${t}</p>`)));
 
-  /* ============================================ NÚMEROS EN MONOESPACIADA (solo dígitos) */
-  const NUM = /\d+(?:[.,]\d+)*/g;
-  const monoize = root => {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: n => (!/\d/.test(n.nodeValue) || n.parentNode.closest('.num, .silenced, .sr-only, script, style')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
-    });
-    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(t => {
-      const inSvg = t.parentNode instanceof SVGElement;
-      const frag = document.createDocumentFragment(); let last = 0; const s = t.nodeValue;
-      s.replace(NUM, (m, i) => {
-        if (i > last) frag.appendChild(document.createTextNode(s.slice(last, i)));
-        const w = inSvg ? document.createElementNS(SVG, 'tspan') : document.createElement('span');
-        w.setAttribute('class', 'num'); w.textContent = m; frag.appendChild(w); last = i + m.length;
-      });
-      if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
-      t.parentNode.replaceChild(frag, t);
-    });
-  };
-  const monoTargets = document.querySelectorAll('.chart, #year-strip, #year-detail, #recon-grid, #recon-years, #echo-grid, .ledger, #tip, .constant-name, #forgotten-list, .daylist-tags, .tag-cloud');
-  monoTargets.forEach(n => { monoize(n); new MutationObserver(() => monoize(n)).observe(n, { childList: true, subtree: true }); });
 })();

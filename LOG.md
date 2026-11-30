@@ -1,3 +1,11 @@
+## 2026-11-30 (2) — Se revierten los números en monoespaciada (v0.7.1)
+
+- Ana ha visto los números de los gráficos en DM Mono y no le acaba de convencer.
+- Se elimina `monoize` de `data-views.js` y las reglas `.num` / `.count` de `style.css`. Las cifras vuelven a Manrope y Playfair, como en la v0.6. Los ejes y etiquetas pequeñas de los gráficos siguen en DM Mono, como antes.
+- El tocadiscos no cambia.
+
+---
+
 ## 2026-11-30 — Tocadiscos en la portada y números en monoespaciada (v0.7)
 
 ### Petición de la autora

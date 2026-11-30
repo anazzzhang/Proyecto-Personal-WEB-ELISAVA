@@ -409,10 +409,6 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 }
 @media(prefers-reduced-motion:reduce){.is-playing .plinth .hero-stamp{animation:none}}
 
-/* Números de los gráficos en monoespaciada (solo los dígitos, envueltos por data-views.js) */
-.num{font-family:var(--mono)!important;font-style:normal;font-weight:400;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-svg .num{font-family:var(--mono)}
-.count{font-family:var(--mono);font-weight:400;letter-spacing:-.07em}
 /* ajustes v0.7 */
 .has-disc .platter .spindle{display:none}
 .v-label{justify-content:space-between;padding:16% 10%}
