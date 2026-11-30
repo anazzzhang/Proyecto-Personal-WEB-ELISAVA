@@ -475,3 +475,12 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 .word-trigger[data-pos="bottom"]:after{bottom:auto;top:calc(100% + 14px)}
 .word-trigger[data-pos="top"]:after,.word-trigger[data-pos="bottom"]:after{left:0;transform:none!important}
 .word-trigger:after{z-index:40;box-shadow:5px 5px 0 var(--muted)}
+
+/* v0.8.5 — Fragmentos: al abrir, el título sube y el texto queda limpio debajo */
+.fragment-reveal{z-index:3}
+.fragment-card[aria-expanded="true"]{justify-content:flex-start}
+.fragment-card[aria-expanded="true"]>strong{margin-top:22px;animation:fragTitleUp .4s cubic-bezier(.2,.8,.2,1) both}
+.fragment-card[aria-expanded="true"] .fragment-graphic{opacity:0;transition:opacity .25s}
+@keyframes fragTitleUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.fragment-card[aria-expanded="true"]>strong{animation:none}}
+@media(max-width:520px){.fragment-card[aria-expanded="true"]>strong{font-size:40px;margin-top:16px}}

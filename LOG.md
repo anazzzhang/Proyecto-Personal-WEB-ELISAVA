@@ -1,3 +1,16 @@
+## 2026-11-30 (8) — Fragmentos legibles al abrirlos (v0.8.5)
+
+### Problema
+Al pulsar un fragmento del archivo, el panel blanco con el texto subía por debajo del título (el título tenía `z-index` 2), así que las letras del título tapaban la frase y no se podía leer.
+
+### Cambios
+- El panel con el texto queda por encima de todo (`z-index` 3).
+- Al abrir, el título sube a la parte de arriba de la tarjeta, justo debajo de «FRAGMENT 00X», con una pequeña animación. El gráfico decorativo se apaga para que no compita.
+- En móvil, el título abierto baja a 40 px para que no toque el panel.
+- Recursos con `?v=0.8.5`.
+
+---
+
 ## 2026-11-30 (7) — Notas de las palabras en cursiva legibles y sin caché (v0.8.4)
 
 ### Petición de la autora
