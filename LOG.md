@@ -17,7 +17,7 @@ Ana prueba la v0.8 y no suena nada.
 
 ### Pruebas
 - Con una API de Spotify simulada (el entorno de trabajo no llega a Spotify): reproducir, parar, cambiar de disco y caso de bloqueo por el navegador. Sin errores.
-- Pendiente: confirmación de Ana en su navegador.
+- Confirmado por Ana (2026-11-30, 10:48): la música suena en su navegador.
 
 ---
 
