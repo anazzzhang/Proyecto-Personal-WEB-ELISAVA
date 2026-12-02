@@ -608,7 +608,7 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 .focus-head em{display:inline}
 
 /* 2. barrido de luz sobre la cursiva */
-.focus-head em.sweep,.focus-head em.sweep .word-trigger{--sw:1;--gl:0;color:transparent;background-image:linear-gradient(100deg,var(--sw-ink,var(--ink)) 0 40%,var(--sw-hi,#fff) 48%,#fff 50%,var(--sw-hi,#fff) 52%,var(--sw-ink,var(--ink)) 60% 100%);background-size:300% 100%;background-position:calc(100% - var(--sw) * 100%) 0;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 calc(var(--gl) * 22px) var(--glow-shadow))}
+.focus-head em.sweep,.focus-head em.sweep .word-trigger{--sw:1;--gl:0;color:transparent;background-image:linear-gradient(100deg,var(--sw-ink,var(--ink)) 0 40%,var(--sw-hi,#fff) 48%,var(--sw-hi,#fff) 50%,var(--sw-hi,#fff) 52%,var(--sw-ink,var(--ink)) 60% 100%);background-size:300% 100%;background-position:calc(100% - var(--sw) * 100%) 0;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 calc(var(--gl) * 22px) var(--glow-shadow))}
 .focus-head em.sweep .word-trigger{border-bottom-color:var(--sw-ink,var(--ink))}
 .echo .focus-head em.sweep,.echo .focus-head em.sweep .word-trigger,.wheel-sec .focus-head em.sweep{background-image:linear-gradient(100deg,var(--inverse-ink) 0 40%,#ffffff 48%,#fff 50%,#ffffff 52%,var(--inverse-ink) 60% 100%)}
 .daylist .focus-head em.sweep{background-image:linear-gradient(100deg,var(--inverse-ink) 0 40%,#ffffff 50%,var(--inverse-ink) 60% 100%)}
@@ -638,3 +638,63 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;back
 
 /* v1.0.1 — el barrido usa el color real del texto de cada sección; brillo blanco */
 .echo .focus-head em.sweep,.echo .focus-head em.sweep .word-trigger,.wheel-sec .focus-head em.sweep,.daylist .focus-head em.sweep{background-image:linear-gradient(100deg,var(--sw-ink) 0 40%,#fff 50%,var(--sw-ink) 60% 100%)}
+
+/* ===================================================================
+   v1.1 — Más poética y elegante: tono, movimiento suave y acabado
+   =================================================================== */
+:root{--ease-soft:cubic-bezier(.16,1,.3,1)}
+
+/* — Movimiento más lento y sutil — */
+.reveal{transition:opacity 1.6s var(--ease-soft),transform 1.6s var(--ease-soft);transform:translateY(18px)}
+.reveal.is-visible{transform:none}
+.focus-head .fw{filter:blur(calc((1 - var(--f)) * 6px));opacity:calc(.25 + var(--f) * .75);transform:translate3d(0,calc((1 - var(--f)) * .14em),0);transition:filter .5s ease-out,opacity .5s ease-out,transform .5s ease-out}
+.focus-head em.sweep,.focus-head em.sweep .word-trigger{filter:drop-shadow(0 0 calc(var(--gl) * 12px) var(--glow-shadow))}
+.k-a{transform:translate3d(calc(-10% - var(--t) * 18%),0,0) skewX(calc(var(--skew) * -3deg));transition:transform .6s var(--ease-soft)}
+.k-b{transform:translate3d(calc(-40% + var(--t) * 14%),0,0);transition:transform .6s var(--ease-soft)}
+.yd-artists li i{animation-duration:1.6s;animation-timing-function:var(--ease-soft)}
+.recon-card{animation-duration:1s;animation-timing-function:var(--ease-soft)}
+.daylist-title.is-in{animation:dlInSoft 1.4s var(--ease-soft) both}
+@keyframes dlInSoft{from{opacity:0;filter:blur(4px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+.tip{transition:opacity .3s ease}
+.band,.cell,.bdot,.bar{transition-duration:.45s}
+body:after{background:linear-gradient(180deg,rgba(255,255,255,calc(var(--scroll-v,0) * .05)),transparent 16%,transparent 84%,rgba(255,255,255,calc(var(--scroll-v,0) * .05)))}
+[data-theme="light"] body:after{background:none}
+.fragment-card,.platform-card,.echo-card,.wheel-card,.recon-card{transition-duration:.7s;transition-timing-function:var(--ease-soft)}
+
+/* — Versos entre capítulos — */
+.k-verse{position:relative;z-index:2;max-width:none;white-space:nowrap;margin:0 auto 5vh;text-align:center;font:400 clamp(18px,1.9vw,26px)/1.5 var(--serif);font-style:italic;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.k-verse:before{content:"";display:block;width:1px;height:46px;margin:0 auto 22px;background:linear-gradient(var(--line),var(--ink))}
+
+/* — Acabado tipográfico — */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,.cal-month,.wc-curious,.question-algo p:last-child,.daylist-title{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+p{hanging-punctuation:first}
+::selection{background:var(--ink);color:var(--bg)}
+.micro-label,.chart-hint,.section-top,.data-note{letter-spacing:.16em}
+.chart-read,.data-heading>p:last-child,.cal-summary,.night-copy,.constant-copy{font-size:15px;line-height:1.85}
+
+/* — Líneas más finas y tranquilas — */
+.chart-head,.forgotten-head,.boards-head{border-bottom-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.year-strip,.night-bars,.following-bars,.ledger{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.constant,.recon-card,.cal,.cal-detail{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.grid{opacity:.35}
+
+/* — Botones más refinados — */
+.seg,.daylist-btn,.wc-again,.deck-sound,.cal-nav,.legend-item,.dl-tag,.cd-link,.wc-actions a,.platform-foot a{transition:background .5s var(--ease-soft),color .5s var(--ease-soft),border-color .5s var(--ease-soft),letter-spacing .5s var(--ease-soft)}
+.seg{border-color:color-mix(in srgb,var(--ink) 50%,transparent)}
+.seg button{padding:9px 14px;letter-spacing:.16em}
+.daylist-btn,.wc-again{padding:13px 20px;letter-spacing:.18em;border-color:color-mix(in srgb,currentColor 60%,transparent)}
+.daylist-btn:hover,.wc-again:hover{letter-spacing:.22em}
+.cd-link,.wc-actions a,.platform-foot a{border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .6s var(--ease-soft)}
+.cd-link,.wc-actions a,.platform-foot a{background-size:100% 1px}
+.cd-link:hover,.wc-actions a:hover,.platform-foot a:hover{background-size:0 1px;background-position:100% 100%}
+.wheel-spin{letter-spacing:.2em;transition:transform .6s var(--ease-soft),box-shadow .6s var(--ease-soft)}
+.wheel-spin:hover{transform:translate(-50%,-50%) scale(1.04);box-shadow:0 0 0 6px #efece2,0 0 0 7px rgba(0,0,0,.2),0 0 40px rgba(255,255,255,.35)}
+
+/* — Grano fino de película sobre toda la página — */
+html:after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+@media(prefers-reduced-motion:reduce){html:after{animation:none}.k-a,.k-b{transition:none}}
+@media(max-width:600px){.k-verse{white-space:normal;max-width:30ch}}

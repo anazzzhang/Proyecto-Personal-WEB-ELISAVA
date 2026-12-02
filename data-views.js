@@ -58,7 +58,7 @@
     const io = new IntersectionObserver((entries, o) => entries.forEach(e => {
       if (!e.isIntersecting) return; o.unobserve(e.target);
       const n = e.target, target = counts[n.dataset.count], t0 = performance.now();
-      const step = t => { const k = Math.min(1, (t - t0) / 1400); n.textContent = nf.format(Math.round(target * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+      const step = t => { const k = Math.min(1, (t - t0) / 2400); n.textContent = nf.format(Math.round(target * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }), { threshold: .6 });
     countEls.forEach(n => io.observe(n));
@@ -187,13 +187,13 @@
     });
     [0, 6, 12, 18, 23].forEach(h => { sv('text', { x: m.l + h * cw + cw / 2, y: H - 8, 'text-anchor': 'middle', class: 'axis-t' }, svg).textContent = String(h).padStart(2, '0') + 'h'; });
   });
-  bind('sp-night', `En ${firstYear.year}, ${Math.round(firstYear.nightShare * 100)} de cada 100 canciones sonaban de madrugada; en ${lastYear.year}, ${Math.round(lastYear.nightShare * 100)}.`);
+  bind('sp-night', `En ${firstYear.year}, ${Math.round(firstYear.nightShare * 100)} de cada 100 canciones sonaban de madrugada. En ${lastYear.year}, ya eran ${Math.round(lastYear.nightShare * 100)}.`);
 
   /* --- El número uno (calculado) --- */
   const ones = sp.years.map(y => y.topArtists[0].name);
   const distinct = new Set(ones).size;
   bind('sp-constant', String(distinct));
-  bind('sp-constant-copy', `números uno distintos en ${sp.years.length} años. El artista que más escucho cambia casi cada año: ninguna versión de mí dura mucho en lo más alto.`);
+  bind('sp-constant-copy', `números uno distintos en ${sp.years.length} años. Casi cada año cambia la voz que más escucho; ninguna se queda mucho tiempo en lo más alto.`);
 
   /* --- Canciones olvidadas --- */
   const fl = $('#forgotten-list');
@@ -382,7 +382,7 @@
   const lastYr = String(lastYear.year);
   const longest = pt.boards.filter(b => !b.numbered && b.last.startsWith(lastYr)).sort((a, b) => a.first.localeCompare(b.first))[0];
   const cards = [
-    ['SPOTIFY', `${stay0} de ${y0.topArtists.length}`, `artistas de mi top de ${y0.year} siguen sonando en ${lastYear.year}. El resto se quedó en esa versión de mí.`],
+    ['SPOTIFY', `${stay0} de ${y0.topArtists.length}`, `artistas de mi top de ${y0.year} siguen sonando en ${lastYear.year}. Los demás se quedaron en aquella versión de mí.`],
     longest && ['PINTEREST', esc(longest.name), `es el único tablero con nombre que me acompaña desde ${longest.first.slice(0, 4)}: ${nf.format(longest.pins)} imágenes guardadas hasta ${fmtDate(longest.last)}.`],
     ['INSTAGRAM', nf.format(ig.designSaved), `de mis ${nf.format(ig.saved)} guardados llevan etiquetas de diseño, tipografía o ilustración. Lo que estudio también es lo que guardo.`],
   ].filter(Boolean);

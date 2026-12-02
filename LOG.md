@@ -1,3 +1,19 @@
+## 2026-12-02 — Más poética y elegante (v1.1, rama `poetica`, pendiente de aprobación)
+
+### Petición de la autora
+Una web «más poética y elegante». Elige: textos y tono, movimiento más suave y detalles de acabado. Prefiere revisarlo primero en una rama.
+
+### Trabajo realizado
+- **Textos:** se reescriben los textos de las secciones de datos, los gráficos, el calendario, la ruleta y Ecos con un tono ligeramente poético (lista completa en `documentacion/textos-v1.1.md`). Se añaden tres versos cortos entre capítulos. No cambia ningún dato y no se tocan los textos originales de Ana.
+- **Movimiento:** apariciones más lentas (1,6 s con curva suave), desenfoque de los titulares a la mitad (6 px), halo del barrido más discreto, bandas tipográficas más lentas y menos inclinadas, contadores más pausados, transiciones de 0,45–1 s en gráficos y tarjetas. El brillo por velocidad baja a la mitad y se quita en modo claro.
+- **Acabado:** grano fino de película sobre toda la página; tipografía con suavizado, titulares equilibrados (`text-wrap: balance`) y párrafos sin viudas (`pretty`); líneas de gráficos y tarjetas más finas; botones con más aire y subrayados que se deslizan; selección de texto en los colores del tema; etiquetas «FIG.» sustituidas por títulos con numeración discreta.
+- En modo claro, el brillo del barrido se mezcla con el color del texto para que las letras no desaparezcan al pasar.
+
+### Pendiente
+- Revisión de Ana (textos y sensación general). Fusionar en `main` cuando lo apruebe.
+
+---
+
 ## 2026-11-30 (12) — Texto del cierre visible y brillo blanco (v1.0.1)
 
 ### Petición de la autora

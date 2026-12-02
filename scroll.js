@@ -61,7 +61,7 @@
     const ink = inkOf(em);
     em.style.setProperty('--sw-ink', ink);
     // brillo blanco; sobre texto claro, un blanco puro con halo; sobre texto oscuro, el blanco destaca como reflejo
-    em.style.setProperty('--sw-hi', isLight(ink) ? '#ffffff' : '#ffffff');
+    em.style.setProperty('--sw-hi', isLight(ink) ? '#ffffff' : `color-mix(in srgb, ${ink} 40%, #ffffff)`);
     em.classList.add('sweep');
   }));
   paintInk();
@@ -93,7 +93,7 @@
   function frame() {
     raf = 0;
     const vh = innerHeight, y = scrollY;
-    vel += ((y - lastY) - vel) * 0.25; lastY = y;
+    vel += ((y - lastY) - vel) * 0.12; lastY = y;
     root.style.setProperty('--scroll-v', clamp(Math.abs(vel) / 60).toFixed(3));
 
     visible.forEach(el => {
@@ -104,7 +104,7 @@
         const p = clamp((vh * 0.95 - r.top) / (vh * 0.55));
         const n = d.units.length;
         d.units.forEach((u, i) => {
-          const f = clamp(p * 1.7 - (i / Math.max(1, n)) * 0.7);
+          const f = clamp(p * 1.5 - (i / Math.max(1, n)) * 0.5);
           u.style.setProperty('--f', f.toFixed(3));
           u.classList.toggle('fw-in', f >= 0.995);
         });
@@ -116,7 +116,7 @@
       if (el.classList.contains('kinetic')) {
         const t = (vh - r.top) / (vh + r.height);            // 0 → 1 mientras cruza la pantalla
         el.style.setProperty('--t', t.toFixed(4));
-        el.style.setProperty('--skew', clamp(vel / 40, -1, 1).toFixed(3));
+        el.style.setProperty('--skew', clamp(vel / 60, -1, 1).toFixed(3));
         // sin cursor, el foco recorre la banda de izquierda a derecha con el scroll
         el.querySelectorAll('.k-a span').forEach(s => lightLocal(s, innerWidth * (0.1 + 0.8 * clamp(t)), r.top + r.height * 0.35));
         return;

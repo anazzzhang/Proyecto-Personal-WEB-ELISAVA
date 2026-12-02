@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=1.0.1">
-  <script src="./data/echoes-data.js?v=1.0.1" defer></script>
-  <script src="./script.js?v=1.0.1" defer></script>
-  <script src="./data-views.js?v=1.0.1" defer></script>
-  <script src="./deck.js?v=1.0.1" defer></script>
-  <script src="./memory.js?v=1.0.1" defer></script>
-  <script src="./scroll.js?v=1.0.1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.1">
+  <script src="./data/echoes-data.js?v=1.1" defer></script>
+  <script src="./script.js?v=1.1" defer></script>
+  <script src="./data-views.js?v=1.1" defer></script>
+  <script src="./deck.js?v=1.1" defer></script>
+  <script src="./memory.js?v=1.1" defer></script>
+  <script src="./scroll.js?v=1.1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -152,9 +152,10 @@
     </section>
 
 
-    <div class="kinetic" aria-hidden="true" data-label="archivo">
-      <div class="k-row k-a"><span>ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> </span></div>
-      <div class="k-row k-b"><span>what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — </span></div>
+    <div class="kinetic" data-label="archivo">
+      <p class="k-verse">Lo que escuché, lo que guardé, lo que miré:<br>tres maneras de quedarme.</p>
+      <div class="k-row k-a" aria-hidden="true"><span>ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> </span></div>
+      <div class="k-row k-b" aria-hidden="true"><span>what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — </span></div>
     </div>
 
     <!-- 02.1 SPOTIFY — datos reales (data/echoes-data.js) -->
@@ -163,27 +164,27 @@
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE ESCUCHABA Y SENTÍA</p>
         <h2 id="sound-title"><span class="count" data-count="sp-hours">0</span> horas<br><em>de mí sonando.</em></h2>
-        <p>La primera canción que conserva el archivo es <strong data-bind="sp-first"></strong>. Desde entonces, <span data-bind="sp-plays"></span> reproducciones dibujan una banda sonora que cambia de idioma, de ritmo y de hora.</p>
+        <p>El archivo empieza con <strong data-bind="sp-first"></strong>. Después llegaron <span data-bind="sp-plays"></span> reproducciones: una banda sonora que fue cambiando de idioma, de ritmo y de hora.</p>
       </div>
 
       <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">FIG. 02.1A — EL RÍO DE MIS ARTISTAS</p><div class="seg" role="group" aria-label="Unidad"><button type="button" data-mode="hours" aria-pressed="true">HORAS AL MES</button><button type="button" data-mode="share" aria-pressed="false">% DE CADA MES</button></div></figcaption>
-        <p class="chart-hint chart-hint-row">PASA EL CURSOR · PULSA UN NOMBRE PARA AISLARLO</p>
+        <figcaption class="chart-head"><p class="micro-label">02.1A · UN RÍO DE VOCES</p><div class="seg" role="group" aria-label="Unidad"><button type="button" data-mode="hours" aria-pressed="true">HORAS AL MES</button><button type="button" data-mode="share" aria-pressed="false">% DE CADA MES</button></div></figcaption>
+        <p class="chart-hint chart-hint-row">ACERCA EL CURSOR · PULSA UN NOMBRE PARA DEJARLO SOLO</p>
         <div class="legend" id="river-legend" role="group" aria-label="Artistas"></div>
         <div class="chart" id="river-chart" role="img" aria-label="Horas mensuales de escucha de mis ocho artistas más escuchados entre 2021 y 2026"></div>
-        <p class="chart-read">Cada franja es un artista. Algunas aparecen de golpe y se apagan; otras atraviesan los cinco años. Lo que no está aquí (miles de horas más) se reparte entre más de dos mil artistas.</p>
+        <p class="chart-read">Cada franja es una voz que me acompañó. Algunas llegan de golpe y se apagan pronto; otras atraviesan los cinco años sin hacer ruido. Fuera del dibujo quedan miles de horas más, repartidas entre más de dos mil artistas.</p>
       </figure>
 
-      <div class="chart-head chart-head-solo reveal"><p class="micro-label">FIG. 02.1B — CADA AÑO, UNA VERSIÓN · PULSA UN AÑO</p></div>
+      <div class="chart-head chart-head-solo reveal"><p class="micro-label">02.1B · SEIS AÑOS, SEIS VERSIONES DE MÍ · PULSA UN AÑO</p></div>
       <div class="year-strip reveal" role="tablist" aria-label="Años de escucha" id="year-strip"></div>
       <div class="year-detail reveal" id="year-detail" aria-live="polite"></div>
       <p class="data-note">* <span data-bind="sp-partial"></span></p>
 
       <div class="data-split">
         <figure class="chart-block heat reveal">
-          <figcaption class="chart-head"><p class="micro-label">FIG. 02.1C — A QUÉ HORA ESCUCHO</p><span class="chart-hint">% DE LAS ESCUCHAS DE CADA AÑO</span></figcaption>
+          <figcaption class="chart-head"><p class="micro-label">02.1C · LA HORA DE MI MÚSICA</p><span class="chart-hint">% DE LAS ESCUCHAS DE CADA AÑO</span></figcaption>
           <div class="chart" id="heat-chart" role="img" aria-label="Porcentaje de escuchas por hora del día y año"></div>
-          <p class="night-copy">La música se ha ido desplazando hacia la noche. <span data-bind="sp-night"></span></p>
+          <p class="night-copy">Poco a poco, la música se fue a la noche. <span data-bind="sp-night"></span></p>
         </figure>
         <div class="constant reveal">
           <p class="micro-label">EL NÚMERO UNO</p>
@@ -193,9 +194,9 @@
       </div>
 
       <div class="forgotten reveal">
-        <div class="forgotten-head"><p class="micro-label">CANCIONES QUE DEJÉ DE ESCUCHAR</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
+        <div class="forgotten-head"><p class="micro-label">CANCIONES QUE SE QUEDARON ATRÁS</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
         <ol class="forgotten-list" id="forgotten-list"></ol>
-        <p class="data-note">Canciones muy repetidas que no han vuelto a sonar desde antes de junio de 2024. Pasa el cursor o toca una para recuperarla.</p>
+        <p class="data-note">Sonaron muchas veces y, desde antes de junio de 2024, no han vuelto a sonar. Acerca el cursor o tócalas para traerlas de vuelta.</p>
       </div>
 
       <div class="daylist reveal">
@@ -207,7 +208,7 @@
 
       <!-- Calendario: el álbum de cada día (memory.js) -->
       <div class="cal-block reveal" id="cal-block">
-        <div class="chart-head"><p class="micro-label">FIG. 02.1D — UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">MUEVE LA LUZ POR EL CALENDARIO · PULSA UN DÍA</span></div>
+        <div class="chart-head"><p class="micro-label">02.1D · UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">LLEVA LA LUZ POR LOS DÍAS · PULSA UNO</span></div>
         <div class="cal" id="cal">
           <div class="cal-top">
             <button class="cal-nav" id="cal-prev" type="button" aria-label="Mes anterior">‹</button>
@@ -221,7 +222,7 @@
           <div class="cal-light" aria-hidden="true"></div>
         </div>
         <div class="cal-detail" id="cal-detail" aria-live="polite"></div>
-        <p class="data-note">Cada día muestra el álbum que más sonó. Portadas cargadas desde Spotify.</p>
+        <p class="data-note">Cada día guarda el disco que más sonó. Las portadas llegan desde Spotify.</p>
       </div>
     </section>
 
@@ -231,19 +232,19 @@
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE ME INSPIRABA E IMAGINABA</p>
         <h2 id="images-title"><span class="count" data-count="pt-pins">0</span> imágenes<br><em>que quise conservar.</em></h2>
-        <p>Pinterest no guarda las imágenes en mi exportación, solo sus huellas: el tablero, la fecha, el gesto de guardar. Lo que queda es la forma de mi archivo.</p>
+        <p>Mi exportación no guarda las imágenes, solo su rastro: un tablero, una fecha, el gesto de guardar. Lo que queda no es lo que vi, sino la forma de mi mirada.</p>
       </div>
       <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">FIG. 02.2A — PINES GUARDADOS CADA MES</p><span class="chart-hint">PASA EL CURSOR POR UNA BARRA</span></figcaption>
+        <figcaption class="chart-head"><p class="micro-label">02.2A · LO QUE GUARDÉ, MES A MES</p><span class="chart-hint">ACERCA EL CURSOR A UN MES</span></figcaption>
         <div class="chart" id="pins-chart" role="img" aria-label="Pines guardados por mes entre 2021 y 2026"></div>
       </figure>
       <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">FIG. 02.2B — LA VIDA DE CADA TABLERO</p><div class="boards-legend"><span><i class="lg-num"></i>TABLEROS CON NÚMEROS</span><span><i class="lg-name"></i>TABLEROS CON NOMBRE</span></div></figcaption>
+        <figcaption class="chart-head"><p class="micro-label">02.2B · LA VIDA DE CADA TABLERO</p><div class="boards-legend"><span><i class="lg-num"></i>TABLEROS CON NÚMEROS</span><span><i class="lg-name"></i>TABLEROS CON NOMBRE</span></div></figcaption>
         <p class="chart-hint mobile-only">← DESLIZA PARA VER TODOS LOS AÑOS →</p>
         <div class="chart chart-scroll" id="boards-chart" role="img" aria-label="Actividad de cada tablero de Pinterest a lo largo del tiempo"></div>
-        <p class="chart-read">Cada fila es un tablero; cada punto, un mes en el que guardé algo en él. El tamaño indica cuántas imágenes. Hay tableros que duran una semana y otros que me acompañan años.</p>
+        <p class="chart-read">Cada fila es un tablero; cada punto, un mes en que volví a él, más grande cuantas más imágenes guardé. Hay tableros que duran una semana y otros que me acompañan durante años.</p>
       </figure>
-      <p class="boards-copy reveal">Entre 2021 y 2023 mis tableros no tenían nombre: <b>1111, 2222, 4444, ZZZZ</b>. A partir de 2024 empiezan a llamarse <b>REVISTA</b>, <b>LLIBRES</b>, <b>SELFPUBLISHING</b>, <b>PORTFOLIO</b>, <b>TFG</b>. Guardar dejó de ser solo acumular y empezó a ser trabajar.</p>
+      <p class="boards-copy reveal">Entre 2021 y 2023 mis tableros no tenían nombre: <b>1111, 2222, 4444, ZZZZ</b>. Desde 2024 se llaman <b>REVISTA</b>, <b>LLIBRES</b>, <b>SELFPUBLISHING</b>, <b>PORTFOLIO</b>, <b>TFG</b>. Guardar dejó de ser acumular y empezó a ser construir.</p>
       <p class="data-note">Interpretación personal a partir de los nombres y fechas de los tableros.</p>
     </section>
 
@@ -253,14 +254,14 @@
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE CONSUMÍA Y LO QUE EL ALGORITMO INTERPRETABA DE MÍ</p>
         <h2 id="feed-title">Publico poco.<br><em>Miro mucho.</em></h2>
-        <p>Mi perfil casi no dice nada. Lo que Instagram guarda de mí no es lo que publico, sino lo que miro, lo que guardo y lo que me gusta.</p>
+        <p>Mi perfil casi no habla. Lo que Instagram recuerda de mí no es lo que publico, sino lo que miro, lo que guardo y lo que me gusta.</p>
       </div>
       <div class="ledger reveal">
         <div class="ledger-col"><p class="micro-label">LO QUE YO MUESTRO</p><dl id="ledger-me"></dl></div>
         <div class="ledger-col ledger-them"><p class="micro-label">LO QUE INSTAGRAM REGISTRA</p><dl id="ledger-them"></dl></div>
       </div>
       <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">FIG. 02.3A — MOSTRAR FRENTE A CONSUMIR · CADA MES</p><span class="chart-hint">CADA FILA TIENE SU PROPIA ESCALA</span></figcaption>
+        <figcaption class="chart-head"><p class="micro-label">02.3A · LO QUE MUESTRO, LO QUE MIRO</p><span class="chart-hint">CADA FILA TIENE SU PROPIA ESCALA</span></figcaption>
         <div class="chart" id="ig-chart" role="img" aria-label="Me gusta, guardados e historias por mes"></div>
       </figure>
       <div class="tags reveal">
@@ -270,15 +271,16 @@
       <div class="question-algo reveal"><p class="micro-label">LA PREGUNTA</p><p>¿La imagen que el algoritmo tiene de mí coincide realmente con quién soy?</p></div>
     </section>
 
-    <div class="kinetic" aria-hidden="true" data-label="reconstruccion">
-      <div class="k-row k-a"><span>RECONSTRUIR <i>·</i> CONECTAR <i>·</i> RECORDAR <i>·</i> RECONSTRUIR <i>·</i> CONECTAR <i>·</i> RECORDAR <i>·</i> RECONSTRUIR <i>·</i> CONECTAR <i>·</i> RECORDAR <i>·</i> </span></div>
-      <div class="k-row k-b"><span>connecting the pieces — connecting the pieces — connecting the pieces — connecting the pieces — connecting the pieces — connecting the pieces — </span></div>
+    <div class="kinetic" data-label="reconstruccion">
+      <p class="k-verse">Ningún archivo recuerda entero.<br>Por eso hay que unir las piezas.</p>
+      <div class="k-row k-a" aria-hidden="true"><span>RECONSTRUIR <i>·</i> CONECTAR <i>·</i> RECORDAR <i>·</i> RECONSTRUIR <i>·</i> CONECTAR <i>·</i> RECORDAR <i>·</i> RECONSTRUIR <i>·</i> CONECTAR <i>·</i> RECORDAR <i>·</i> </span></div>
+      <div class="k-row k-b" aria-hidden="true"><span>connecting the pieces — connecting the pieces — connecting the pieces — connecting the pieces — connecting the pieces — connecting the pieces — </span></div>
     </div>
 
     <!-- 03 RECONSTRUCCIÓN -->
     <section class="recon section-pad" id="reconstruction" aria-labelledby="recon-title">
       <div class="section-top"><span>03 / RECONSTRUCTION</span><span>CONNECTING THE PIECES</span></div>
-      <div class="data-heading reveal"><p class="micro-label">VERSIONES DE MÍ</p><h2 id="recon-title">Elige un año.<br><em>Conoce a quien era.</em></h2><p>Las tres plataformas, cruzadas en un mismo año. Mueve la línea del tiempo y mira qué se queda y qué se va.</p></div>
+      <div class="data-heading reveal"><p class="micro-label">VERSIONES DE MÍ</p><h2 id="recon-title">Elige un año.<br><em>Conoce a quien era.</em></h2><p>Tres archivos, un mismo año. Mueve la línea del tiempo y mira qué se queda conmigo y qué se va.</p></div>
       <div class="recon-control reveal">
         <input type="range" id="recon-range" min="0" max="5" step="1" value="0" aria-label="Año">
         <div class="recon-years" id="recon-years"></div>
@@ -289,7 +291,7 @@
     <!-- 03.2 RULETA DE LA MEMORIA (memory.js) -->
     <section class="wheel-sec section-pad" id="wheel" aria-labelledby="wheel-title">
       <div class="section-top"><span>03.2 / LA RULETA DE LA MEMORIA</span><span>SPIN TO REMEMBER</span></div>
-      <div class="data-heading reveal"><p class="micro-label">DOCE DISCOS, UNA VUELTA</p><h2 id="wheel-title">Gira la rueda.<br><em>Recupera un disco.</em></h2><p>Mis doce álbumes más escuchados, uno por artista. Gíralo con el botón o arrastrándolo: la luz cae sobre el que gana y el archivo cuenta lo que recuerda de él.</p></div>
+      <div class="data-heading reveal"><p class="micro-label">DOCE DISCOS, UNA VUELTA</p><h2 id="wheel-title">Gira la rueda.<br><em>Recupera un disco.</em></h2><p>Mis doce discos más escuchados, uno por artista. Haz girar la rueda, con el botón o con la mano: donde caiga la luz, el archivo contará lo que recuerda.</p></div>
       <div class="wheel-wrap reveal">
         <div class="wheel-stage" id="wheel-stage">
           <div class="wheel-beam" aria-hidden="true"></div>
@@ -304,15 +306,16 @@
     <!-- 03 ECOS -->
     <section class="echo section-pad" id="echo" aria-labelledby="echo-title">
       <div class="section-top"><span>03 / ECOS</span><span>WHAT STAYS</span></div>
-      <div class="echo-heading reveal"><p class="micro-label">HALLAZGO 001</p><h2 id="echo-title">Lo que sigue<br><em>ahí.</em></h2><p>Las plataformas no se hablan entre sí, pero en las tres hay algo que no se ha ido. Casi todo cambia; algunos rastros resisten.</p></div>
+      <div class="echo-heading reveal"><p class="micro-label">HALLAZGO 001</p><h2 id="echo-title">Lo que sigue<br><em>ahí.</em></h2><p>Las plataformas no se hablan entre sí y, aun así, en las tres hay algo que no se ha ido. Casi todo cambia; algunos rastros resisten.</p></div>
       <div class="echo-grid" id="echo-grid"></div>
     </section>
 
     <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 
-    <div class="kinetic" aria-hidden="true" data-label="reflexion">
-      <div class="k-row k-a"><span>OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> </span></div>
-      <div class="k-row k-b"><span>who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — </span></div>
+    <div class="kinetic" data-label="reflexion">
+      <p class="k-verse">Olvidar también es una forma<br>de seguir siendo.</p>
+      <div class="k-row k-a" aria-hidden="true"><span>OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> </span></div>
+      <div class="k-row k-b" aria-hidden="true"><span>who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — </span></div>
     </div>
 
     <section class="archive section-pad" id="archive">

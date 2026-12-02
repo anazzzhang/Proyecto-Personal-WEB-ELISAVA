@@ -97,7 +97,7 @@
     const top = Object.entries(wins).sort((a, b) => b[1] - a[1])[0];
     const lastDay = Math.max(...Object.keys(days).map(Number));
     $('#cal-summary').innerHTML = top
-      ? `${Object.keys(wins).length} discos distintos fueron el más escuchado de algún día. El que más días ganó: <b>«${esc(top[0].split('||')[0])}»</b>, ${top[1]} ${top[1] === 1 ? 'día' : 'días'}.${lastDay < nDays && mi === months.length - 1 ? ` <span>La exportación termina el ${lastDay}.</span>` : ''}`
+      ? `${Object.keys(wins).length} discos se turnaron los días de este mes. El que más se quedó: <b>«${esc(top[0].split('||')[0])}»</b>, ${top[1]} ${top[1] === 1 ? 'día' : 'días'}.${lastDay < nDays && mi === months.length - 1 ? ` <span>La exportación termina el ${lastDay}.</span>` : ''}`
       : '';
     grid.innerHTML = '';
     for (let i = 0; i < offset; i++) grid.appendChild(Object.assign(document.createElement('span'), { className: 'cal-pad' }));
@@ -117,7 +117,7 @@
       }
       grid.appendChild(cell);
     }
-    detail.innerHTML = '<p class="cal-hint">Pulsa un día para ver qué sonaba.</p>';
+    detail.innerHTML = '<p class="cal-hint">Pulsa un día para saber qué sonaba.</p>';
   }
   function select(cell, ym, key, it) {
     grid.querySelectorAll('.cal-day.on').forEach(c => c.classList.remove('on'));
@@ -226,14 +226,14 @@
 
   function showCard(a) {
     const facts = [
-      `La primera vez que sonó fue el ${fmtDate(a.first)}; la última, el ${fmtDate(a.last)}.`,
-      `Su canción es «${esc(a.track)}»: sonó ${nf.format(a.trackPlays)} veces.`,
-      `Lo escuché ${a.streak} días seguidos en mi racha más larga.`,
-      `Mi mes de obsesión fue ${monthName(a.peakMonth)}, con ${nf1.format(a.peakHours)} h.`,
-      `Casi siempre sonaba hacia las ${String(a.topHour).padStart(2, '0')}:00, y sobre todo los ${WDAYS[a.topWeekday]}.`,
+      `Sonó por primera vez el ${fmtDate(a.first)}. La última, el ${fmtDate(a.last)}.`,
+      `Su canción es «${esc(a.track)}»: volví a ella ${nf.format(a.trackPlays)} veces.`,
+      `Durante ${a.streak} días seguidos, no dejó de sonar.`,
+      `Su mes fue ${monthName(a.peakMonth)}: ${nf1.format(a.peakHours)} horas de escucha.`,
+      `Solía llegar hacia las ${String(a.topHour).padStart(2, '0')}:00, sobre todo los ${WDAYS[a.topWeekday]}.`,
       a.night >= .08 ? `El ${Math.round(a.night * 100)} % de las veces sonó de madrugada, entre las 00 y las 05.` : null,
       a.skip >= .05 ? `Lo salté el ${Math.round(a.skip * 100)} % de las veces: lo quería, pero no siempre.` : null,
-      `Ha sonado ${a.days} días distintos.`,
+      `Me acompañó ${a.days} días distintos.`,
     ].filter(Boolean);
     const curious = facts[Math.floor(Math.random() * facts.length)];
     card.innerHTML = `
@@ -252,6 +252,6 @@
     card.querySelector('.wc-again').addEventListener('click', () => spinBtn.click());
     requestAnimationFrame(() => card.classList.add('on'));
   }
-  card.innerHTML = '<span class="wc-top">ESPERANDO UNA VUELTA</span><p class="wc-curious">La luz caerá sobre un disco. Lo que sepa el archivo de él aparecerá aquí.</p>';
+  card.innerHTML = '<span class="wc-top">ESPERANDO UNA VUELTA</span><p class="wc-curious">La luz caerá sobre un disco. Lo que el archivo recuerde de él aparecerá aquí.</p>';
   paint();
 })();
