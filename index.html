@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=1.1">
-  <script src="./data/echoes-data.js?v=1.1" defer></script>
-  <script src="./script.js?v=1.1" defer></script>
-  <script src="./data-views.js?v=1.1" defer></script>
-  <script src="./deck.js?v=1.1" defer></script>
-  <script src="./memory.js?v=1.1" defer></script>
-  <script src="./scroll.js?v=1.1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.2">
+  <script src="./data/echoes-data.js?v=1.2" defer></script>
+  <script src="./script.js?v=1.2" defer></script>
+  <script src="./data-views.js?v=1.2" defer></script>
+  <script src="./covers.js?v=1.2" defer></script>
+  <script src="./deck.js?v=1.2" defer></script>
+  <script src="./memory.js?v=1.2" defer></script>
+  <script src="./scroll.js?v=1.2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -45,29 +46,11 @@
         <p class="hero-kicker">¿QUÉ QUEDA DE NOSOTROS EN INTERNET?</p>
         <h1 class="hero-title"><span><button class="word-trigger word-trigger-display" type="button" data-note="Los ecos de versiones anteriores de mí siguen apareciendo en el presente.">ECHOES</button></span><span class="title-middle"><i>OF WHO</i><b>01—∞</b></span><span>I WAS<span class="title-star">*</span></span></h1>
       </div>
-        <div class="deck" id="deck" aria-label="Tocadiscos: arrastra un disco al plato y baja el brazo para que suene">
-          <div class="plinth">
-            <div class="platter" id="platter"><span class="mat"></span><span class="spindle"></span></div>
-            <svg class="arm-layer" viewBox="0 0 100 100" aria-hidden="false">
-              <circle class="arm-base" cx="86" cy="14" r="6"></circle>
-              <circle class="arm-rest" cx="86" cy="74" r="2.2"></circle>
-              <g class="arm" id="tonearm" role="button" tabindex="0" aria-label="Brazo del tocadiscos: reproducir o parar" aria-pressed="false">
-                <line class="arm-hit" x1="86" y1="14" x2="86" y2="72"></line>
-                <line class="arm-tube" x1="86" y1="14" x2="86" y2="64"></line>
-                <path class="arm-head" d="M86 64 L83 70 L85.5 74 L88.5 73 L89 66 Z"></path>
-                <circle class="arm-pivot" cx="86" cy="14" r="3"></circle>
-                <rect class="arm-weight" x="83.5" y="4" width="5" height="6" rx="1"></rect>
-              </g>
-            </svg>
-            <span class="deck-rpm">33⅓ RPM</span>
-            <button class="deck-sound" id="deck-sound" type="button" aria-pressed="true">CRUJIDO · ON</button>
-            <div class="hero-stamp" aria-hidden="true"><span>PERSONAL</span><strong>///</strong><span>DATA<br>DIARY</span></div>
-          </div>
-          <p class="deck-now" id="deck-now" aria-live="polite"></p>
-          <div class="deck-embed" id="deck-embed"><div id="deck-embed-slot"></div><p class="deck-embed-note">VÍA SPOTIFY · 30 S SIN SESIÓN · COMPLETAS CON SESIÓN</p></div>
-          <div class="crate" id="crate" role="list" aria-label="Discos por año"></div>
-        </div>
-
+        <a class="hero-record" id="hero-record" href="#listening" aria-label="Ir a la sala de escucha">
+          <span class="hr-disc"><span class="hr-grooves"></span><span class="hr-sheen"></span><span class="hr-label"><b>33⅓</b><i>SIDE A · 2021—2026</i></span><span class="hr-hole"></span></span>
+          <span class="hero-stamp hr-stamp" aria-hidden="true"><span>PERSONAL</span><strong>///</strong><span>DATA<br>DIARY</span></span>
+          <span class="hr-cta">PON UN DISCO ↓</span>
+        </a>
       <div class="hero-foot">
         <p>Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.</p>
         <a class="scroll-link" href="#question"><span>EMPIEZA EL RECORRIDO</span><b>↓</b></a>
@@ -165,6 +148,51 @@
         <p class="micro-label">LO QUE ESCUCHABA Y SENTÍA</p>
         <h2 id="sound-title"><span class="count" data-count="sp-hours">0</span> horas<br><em>de mí sonando.</em></h2>
         <p>El archivo empieza con <strong data-bind="sp-first"></strong>. Después llegaron <span data-bind="sp-plays"></span> reproducciones: una banda sonora que fue cambiando de idioma, de ritmo y de hora.</p>
+      </div>
+
+
+      <!-- 02.1 SALA DE ESCUCHA — tocadiscos (deck.js) -->
+      <div class="listen reveal" id="listening">
+        <div class="chart-head"><p class="micro-label">02.1 · SALA DE ESCUCHA</p><span class="chart-hint">SACA UN DISCO DE LA CAJA · BAJA EL BRAZO</span></div>
+        <div class="listen-grid">
+          <div class="tt" id="deck" aria-label="Tocadiscos: arrastra un disco al plato y baja el brazo para que suene">
+            <div class="tt-plinth">
+              <span class="tt-brand">ECHOES<i>MODEL 33 · DIRECT DRIVE</i></span>
+              <div class="tt-platter" id="platter">
+                <span class="tt-strobe" id="tt-strobe"></span>
+                <span class="tt-spin" id="tt-spin"><span class="tt-mat"></span></span>
+                <span class="tt-spindle"></span>
+              </div>
+              <span class="tt-lamp" aria-hidden="true"></span>
+              <svg class="arm-layer" viewBox="0 0 142 100" aria-hidden="false">
+                <circle class="arm-base" cx="112" cy="18" r="9"></circle>
+                <circle class="arm-base2" cx="112" cy="18" r="6"></circle>
+                <rect class="arm-rest" x="117" y="72" width="8" height="5" rx="1.2"></rect>
+                <rect class="arm-cue" x="124" y="40" width="3.2" height="12" rx="1"></rect>
+                <g class="arm" id="tonearm" role="button" tabindex="0" aria-label="Brazo del tocadiscos: reproducir o parar" aria-pressed="false">
+                  <path class="arm-hit" d="M112 18 L112 62 C112 70 109 74 107 80"></path>
+                  <path class="arm-tube" d="M112 18 L112 62 C112 70 109 74 107 80"></path>
+                  <rect class="arm-head" x="103.6" y="79" width="6.4" height="9" rx="1" transform="rotate(14 107 83)"></rect>
+                  <line class="arm-finger" x1="109" y1="84" x2="113" y2="86"></line>
+                  <rect class="arm-weight" x="108.5" y="4" width="7" height="8" rx="1.5"></rect>
+                  <circle class="arm-pivot" cx="112" cy="18" r="3.6"></circle>
+                </g>
+              </svg>
+              <button class="tt-start" id="tt-start" type="button" aria-pressed="false"><span>START</span><span>STOP</span></button>
+              <label class="tt-pitch"><span>PITCH</span><input type="range" id="tt-pitch" min="-8" max="8" step="0.1" value="0" aria-label="Pitch: velocidad del plato"><b id="tt-pitch-v">0.0</b></label>
+              <button class="deck-sound" id="deck-sound" type="button" aria-pressed="true">CRUJIDO · ON</button>
+            </div>
+          </div>
+          <div class="listen-side">
+            <div class="vu" aria-hidden="true">
+              <svg viewBox="0 0 200 110"><path class="vu-arc" d="M30 92 A80 80 0 0 1 170 92"></path><path class="vu-hot" d="M146 50 A80 80 0 0 1 170 92"></path><g class="vu-ticks" id="vu-ticks"></g><text x="100" y="80" class="vu-label">VU</text><line class="vu-needle" id="vu-needle" x1="100" y1="104" x2="100" y2="26"></line><circle cx="100" cy="104" r="5" class="vu-hub"></circle></svg>
+              <span class="vu-peak" id="vu-peak">PEAK</span>
+            </div>
+            <p class="deck-now" id="deck-now" aria-live="polite"></p>
+            <div class="deck-embed" id="deck-embed"><div id="deck-embed-slot"></div><p class="deck-embed-note">VÍA SPOTIFY · 30 S SIN SESIÓN · COMPLETAS CON SESIÓN</p></div>
+          </div>
+        </div>
+        <div class="crate" id="crate" role="list" aria-label="Discos por año: uno por cada año"></div>
       </div>
 
       <figure class="chart-block reveal">

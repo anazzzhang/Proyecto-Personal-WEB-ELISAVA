@@ -20,41 +20,8 @@
   const initials = s => s.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   const trackUrl = uri => uri ? `https://open.spotify.com/track/${uri.split(':').pop()}` : null;
 
-  /* ------------------------------------------------------------ portadas (oEmbed de Spotify) */
-  const CACHE_KEY = 'echoes-covers-v1';
-  let cache = {};
-  try { cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) {}
-  const saveCache = () => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (e) {} };
-  const pending = new Map(); const queue = []; let active = 0; let coversDown = false;
-  function cover(uri) {
-    if (!uri) return Promise.resolve(null);
-    if (cache[uri] !== undefined) return Promise.resolve(cache[uri]);
-    if (coversDown) return Promise.resolve(null);
-    if (pending.has(uri)) return pending.get(uri);
-    const p = new Promise(res => queue.push({ uri, res }));
-    pending.set(uri, p); pump(); return p;
-  }
-  function pump() {
-    while (active < 4 && queue.length) {
-      const { uri, res } = queue.shift(); active++;
-      fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(trackUrl(uri))}`)
-        .then(r => r.ok ? r.json() : Promise.reject(r.status))
-        .then(j => { cache[uri] = j.thumbnail_url || null; saveCache(); res(cache[uri]); })
-        .catch(() => { coversDown = true; res(null); })
-        .finally(() => { active--; pump(); });
-    }
-  }
-  // Pinta una portada (o la etiqueta de respaldo) dentro de un contenedor.
-  function paintCover(box, item) {
-    box.innerHTML = `<span class="cv-fallback"><b>${esc(initials(item.album))}</b><i>${esc(item.album)}</i></span>`;
-    cover(item.uri).then(url => {
-      if (!url) return;
-      const img = new Image();
-      img.alt = ''; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
-      img.onload = () => { box.innerHTML = ''; box.appendChild(img); box.classList.add('has-img'); };
-      img.src = url;
-    });
-  }
+  /* portadas: covers.js (compartido con el tocadiscos) */
+  const paintCover = (box, item) => window.EchoesCovers ? window.EchoesCovers.paint(box, item) : null;
 
   /* ------------------------------------------------------------ luz que sigue al cursor */
   function lightField(container, items, radius) {

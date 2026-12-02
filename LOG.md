@@ -1,3 +1,29 @@
+## 2026-12-02 (2) — Sala de escucha: tocadiscos vintage (v1.2) y publicación de la v1.1
+
+### Petición de la autora
+Aprueba la v1.1. Pide un tocadiscos «más chulo, vintage, innovador», que encaje con la web, cambiándolo de sitio si hace falta. «Ejecuta todo».
+
+### Decisiones
+- El tocadiscos se traslada a una **Sala de escucha** al principio de la sección de Spotify (02.1): así la música acompaña mientras se recorren los gráficos y el tocadiscos tiene espacio.
+- En la portada, su lugar lo ocupa un **disco gigante** que asoma por la derecha, gira despacio (más rápido cuando suena música), tiene un reflejo de luz que sigue al cursor y lleva el sello «PERSONAL /// DATA DIARY» como pegatina. Al pulsarlo se baja a la sala.
+- Materiales en gris (aluminio cepillado, goma, cromo, vinilo) para no romper la paleta. La luz es blanca.
+- Nombre del aparato inventado («ECHOES · MODEL 33») para no imitar ninguna marca real.
+
+### Tocadiscos (`deck.js` reescrito, `covers.js` nuevo, estilos v1.2)
+- Vista cenital: plinto de aluminio cepillado, plato con anillo de puntos de estroboscopio, alfombrilla de goma, eje, brazo en S con contrapeso, reposabrazos, palanca de elevación, botón START/STOP, deslizador de pitch y botón del crujido.
+- **Estroboscopio:** al sonar, una lámpara blanca ilumina el borde del plato; a 33⅓ exactas los puntos parecen quietos y, si se mueve el pitch, derivan en proporción, como en un tocadiscos real. Doble clic en el pitch lo devuelve a 0.
+- **Vúmetro** analógico con aguja con inercia y piloto PEAK; se ilumina mientras suena. La aguja es una animación, no mide la música: el audio de Spotify no se puede analizar desde la página.
+- **Caja de fundas:** seis fundas con la portada del disco de cada año (en gris; color al pasar el cursor) de las que asoma el vinilo. Se arrastra el disco al plato (aparece un disco fantasma bajo el cursor) o se pulsa. La funda vacía indica «EN EL PLATO». El disco del plato se puede sacar arrastrándolo fuera cuando está parado.
+- La etiqueta del disco es su portada, en gris parado y a color mientras suena.
+- Se mantienen el reproductor de Spotify (con precarga, espera a `ready` y aviso si el navegador bloquea el sonido) y el crujido. El reproductor se precarga cuando la sala se acerca a la pantalla.
+- `covers.js` centraliza la carga de portadas para el tocadiscos, el calendario y la ruleta.
+
+### Pruebas
+- Con Spotify y portadas simulados: arrastrar una funda al plato, bajar el brazo (suena 2024 «CHIHIRO»), parar con START/STOP, sin errores. Escritorio en claro y oscuro, y móvil.
+- Corregido: la etiqueta del disco de la portada salía ovalada (`padding` en % calculado sobre el ancho del disco); textos de la portada que quedaban sobre el vinilo negro (ahora con `mix-blend-mode: difference`).
+
+---
+
 ## 2026-12-02 — Más poética y elegante (v1.1, rama `poetica`, pendiente de aprobación)
 
 ### Petición de la autora
@@ -9,8 +35,8 @@ Una web «más poética y elegante». Elige: textos y tono, movimiento más suav
 - **Acabado:** grano fino de película sobre toda la página; tipografía con suavizado, titulares equilibrados (`text-wrap: balance`) y párrafos sin viudas (`pretty`); líneas de gráficos y tarjetas más finas; botones con más aire y subrayados que se deslizan; selección de texto en los colores del tema; etiquetas «FIG.» sustituidas por títulos con numeración discreta.
 - En modo claro, el brillo del barrido se mezcla con el color del texto para que las letras no desaparezcan al pasar.
 
-### Pendiente
-- Revisión de Ana (textos y sensación general). Fusionar en `main` cuando lo apruebe.
+### Estado
+- Aprobado por Ana el 2026-12-02 («lo veo bien») y publicado junto con la v1.2.
 
 ---
 

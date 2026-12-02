@@ -1,178 +1,226 @@
-/* Tocadiscos de la portada — ECHOES OF WHO I WAS
-   Un disco por año: el álbum que más escuché (data/echoes-data.js → spotify.albums).
-   Arrastra un disco al plato (o púlsalo) y baja el brazo para que gire; súbelo para parar.
-   Música real: reproductor oficial de Spotify (Embed iFrame API) con la canción más escuchada de cada disco.
-   Se carga solo cuando alguien se acerca al tocadiscos, para no meter cookies de Spotify a quien no lo usa.
-   Sin sesión de Spotify suenan fragmentos de 30 s; con sesión, canciones completas. */
+/* Sala de escucha — tocadiscos vintage (v1.2) — ECHOES OF WHO I WAS
+   - Un disco por año: el álbum que más escuché (data/echoes-data.js → spotify.albums).
+   - Caja de fundas con portada (covers.js). Saca un disco arrastrándolo al plato o pulsándolo.
+   - Brazo en S: bájalo sobre el disco para reproducir, súbelo para parar. START/STOP hace lo mismo.
+   - Estroboscopio: los puntos del borde parecen quietos a 33⅓ exactas; con el pitch, derivan.
+   - Música real: reproductor oficial de Spotify (Embed iFrame API), canción más escuchada del disco.
+     Notas (foro de Spotify for Developers): play() justo después de loadUri() falla si la canción no ha
+     cargado, y un play() fuera del gesto del usuario puede bloquearse; por eso se precarga, se espera a
+     'ready' y, si el navegador bloquea el sonido, se pide pulsar ▶ en el reproductor una vez.
+   - Crujido de vinilo sintetizado (Web Audio) con botón ON/OFF.
+   - El disco gigante de la portada gira más rápido mientras suena. */
 (() => {
   const D = window.ECHOES_DATA;
   const deck = document.getElementById('deck');
   if (!D || !deck) return;
-
-  const platter = document.getElementById('platter');
-  const crate = document.getElementById('crate');
-  const arm = document.getElementById('tonearm');
-  const armSvg = arm.ownerSVGElement;
-  const now = document.getElementById('deck-now');
-  const soundBtn = document.getElementById('deck-sound');
+  const C = window.EchoesCovers;
+  const $ = id => document.getElementById(id);
+  const platter = $('platter'), spin = $('tt-spin'), strobe = $('tt-strobe'), crate = $('crate');
+  const arm = $('tonearm'), armSvg = arm.ownerSVGElement, now = $('deck-now');
+  const startBtn = $('tt-start'), pitch = $('tt-pitch'), pitchV = $('tt-pitch-v'), soundBtn = $('deck-sound');
+  const needle = $('vu-needle'), peak = $('vu-peak'), heroRec = $('hero-record');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nf1 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Un disco por año (el primero de cada año en los datos).
   const seen = new Set();
   const records = D.spotify.albums.filter(a => !seen.has(a.year) && seen.add(a.year));
-  const PATTERNS = ['p-rings', 'p-solid', 'p-stripes', 'p-dots', 'p-half', 'p-cross'];
 
-  /* ---------------------------------------------------------- discos */
-  const slots = [];
-  const makeDisc = (r, i) => {
-    const d = document.createElement('div');
-    d.className = 'vinyl';
-    d.setAttribute('role', 'listitem');
-    d.tabIndex = 0;
-    d.dataset.i = i;
-    d.setAttribute('aria-label', `${r.year}: ${r.album}, de ${r.artist}. Pulsa Intro para ponerlo en el plato.`);
-    d.innerHTML = `<span class="v-grooves"></span><span class="v-label ${PATTERNS[i % PATTERNS.length]}"><b>${r.year}</b><i>${esc(r.album)}</i></span><span class="v-hole"></span>`;
-    return d;
-  };
-  records.forEach((r, i) => {
-    const slot = document.createElement('div');
-    slot.className = 'crate-slot';
-    slot.innerHTML = `<span class="slot-year">${r.year}</span>`;
-    const disc = makeDisc(r, i);
-    slot.prepend(disc);
-    crate.appendChild(slot);
-    slots.push(slot);
-    bindDrag(disc);
-    disc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(disc); } });
+  /* ---------------------------------------------------------- vúmetro: marcas */
+  const ticks = $('vu-ticks');
+  if (ticks) for (let i = 0; i <= 10; i++) {
+    const a = (-60 + i * 12) * Math.PI / 180, r1 = 80, r2 = i % 5 === 0 ? 68 : 73;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', 100 + r1 * Math.sin(a)); l.setAttribute('y1', 104 - r1 * Math.cos(a));
+    l.setAttribute('x2', 100 + r2 * Math.sin(a)); l.setAttribute('y2', 104 - r2 * Math.cos(a));
+    if (i >= 8) l.setAttribute('class', 'hot');
+    ticks.appendChild(l);
+  }
+
+  /* ---------------------------------------------------------- disco del plato */
+  const vinyl = document.createElement('div');
+  vinyl.className = 'tt-record';
+  vinyl.innerHTML = '<span class="v-grooves"></span><span class="v-label"><span class="v-art"></span><b></b></span><span class="v-hole"></span>';
+  const vArt = vinyl.querySelector('.v-art'), vYear = vinyl.querySelector('.v-label b');
+
+  /* ---------------------------------------------------------- caja de fundas */
+  const sleeves = records.map((r, i) => {
+    const s = document.createElement('button');
+    s.type = 'button'; s.className = 'sleeve'; s.dataset.i = i;
+    s.setAttribute('role', 'listitem');
+    s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Ponerlo en el plato.`);
+    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-cover"></span><span class="sl-meta"><b>${r.year}</b><i>${esc(r.artist)}</i></span>`;
+    C && C.paint(s.querySelector('.sl-cover'), r);
+    crate.appendChild(s);
+    bindDrag(s, i);
+    return s;
   });
 
-  let current = null;          // disco en el plato
-  function load(disc) {
-    if (current === disc) return;
-    const wasPlaying = playing;
-    if (wasPlaying) setArm(0);
-    if (current) { slots[current.dataset.i].prepend(current); current.classList.remove('on-platter'); current.style.transform = ''; }
-    current = disc;
-    platter.appendChild(disc);
-    disc.classList.add('on-platter');
-    disc.style.transform = '';
-    rot = 0;
+  let current = -1;
+  function load(i) {
+    if (i === current) return;
+    if (playing) setArm(0);
+    current = i;
+    sleeves.forEach((s, k) => s.classList.toggle('out', k === i));
+    const r = records[i];
+    vYear.textContent = r.year;
+    if (C) C.paint(vArt, r, `<span class="v-fallback">${esc(r.album)}</span>`);
+    if (!vinyl.isConnected) spin.appendChild(vinyl);
+    vinyl.classList.remove('drop'); void vinyl.offsetWidth; vinyl.classList.add('drop');
     deck.classList.add('has-disc');
-    spotifyLoad(records[disc.dataset.i]);
+    spotifyLoad(r);
     describe();
   }
-
+  function unload() {
+    if (current < 0) return;
+    if (playing) setArm(0);
+    sleeves[current].classList.remove('out');
+    current = -1; vinyl.remove(); deck.classList.remove('has-disc'); describe();
+  }
   function describe() {
-    if (!current) { now.innerHTML = '<span>ARRASTRA UN DISCO AL PLATO</span>'; return; }
-    const r = records[current.dataset.i];
+    if (current < 0) { now.innerHTML = '<b>EL PLATO ESTÁ VACÍO</b><em>SACA UN DISCO DE LA CAJA</em>'; return; }
+    const r = records[current];
     now.innerHTML = playing
-      ? `<span class="now-dot"></span><b>SUENA · ${r.year}</b> «${esc(r.track)}» — ${esc(r.artist)}<em>del álbum «${esc(r.album)}» · ${nf1.format(r.hours)} h ese año</em>`
-      : `<b>${r.year}</b> «${esc(r.album)}» — ${esc(r.artist)}<em>BAJA EL BRAZO PARA ESCUCHAR</em>`;
+      ? `<span class="now-dot"></span><b>SUENA · ${r.year}</b> «${esc(r.track)}» — ${esc(r.artist)}<em>DEL ÁLBUM «${esc(r.album)}» · ${nf1.format(r.hours)} H ESE AÑO</em>`
+      : `<b>${r.year}</b> «${esc(r.album)}» — ${esc(r.artist)}<em>BAJA EL BRAZO O PULSA START</em>`;
   }
 
-  /* ---------------------------------------------------------- arrastrar */
-  function bindDrag(disc) {
-    let sx, sy, moved = false, ghostRect;
-    disc.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return;
-      if (disc === current && playing) return;   // no se arranca un disco que suena
-      e.preventDefault();
-      disc.setPointerCapture(e.pointerId);
-      sx = e.clientX; sy = e.clientY; moved = false;
-      ghostRect = disc.getBoundingClientRect();
-      disc.classList.add('dragging');
-    });
-    disc.addEventListener('pointermove', e => {
-      if (!disc.classList.contains('dragging')) return;
-      const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
-      disc.style.transform = `translate(${dx}px,${dy}px)${disc === current ? '' : ' scale(1.08)'}`;
-      platter.classList.toggle('drop-hint', overPlatter(e) && disc !== current);
-    });
-    const end = e => {
-      if (!disc.classList.contains('dragging')) return;
-      disc.classList.remove('dragging');
-      platter.classList.remove('drop-hint');
-      if (!moved) { disc.style.transform = ''; if (disc !== current) load(disc); return; }
-      if (disc !== current && overPlatter(e)) { load(disc); return; }
-      if (disc === current && !overPlatter(e)) {          // sacar el disco del plato
-        current = null; deck.classList.remove('has-disc');
-        slots[disc.dataset.i].prepend(disc); disc.classList.remove('on-platter'); describe();
-      }
-      disc.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1)';
-      disc.style.transform = '';
-      setTimeout(() => { disc.style.transition = ''; }, 360);
-    };
-    disc.addEventListener('pointerup', end);
-    disc.addEventListener('pointercancel', end);
-  }
-  function overPlatter(e) {
+  /* ---------------------------------------------------------- arrastrar fundas (con disco fantasma) */
+  function overPlatter(x, y) {
     const r = platter.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    return Math.hypot(e.clientX - cx, e.clientY - cy) < r.width / 2;
+    return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width / 2;
   }
+  function bindDrag(s, i) {
+    let ghost = null, sx = 0, sy = 0, moved = false, down = false;
+    s.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || i === current) return;
+      e.preventDefault(); s.setPointerCapture(e.pointerId);
+      sx = e.clientX; sy = e.clientY; moved = false; down = true;
+    });
+    s.addEventListener('pointermove', e => {
+      if (!down) return;
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) {
+        moved = true;
+        const d = s.querySelector('.sl-disc').getBoundingClientRect();
+        ghost = document.createElement('div');
+        ghost.className = 'tt-ghost';
+        ghost.style.width = ghost.style.height = Math.max(d.width, 120) + 'px';
+        ghost.innerHTML = '<span class="v-grooves"></span><span class="v-label"><span class="v-art"></span></span>';
+        const art = s.querySelector('.sl-cover img'); if (art) ghost.querySelector('.v-art').appendChild(art.cloneNode());
+        document.body.appendChild(ghost);
+        s.classList.add('lifting');
+      }
+      if (ghost) {
+        ghost.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%) rotate(${(e.clientX - sx) / 6}deg)`;
+        platter.classList.toggle('drop-hint', overPlatter(e.clientX, e.clientY));
+      }
+    });
+    const finish = (e, cancelled) => {
+      if (!down) return; down = false;
+      platter.classList.remove('drop-hint'); s.classList.remove('lifting');
+      if (ghost) { ghost.remove(); ghost = null; }
+      if (!cancelled && (!moved || overPlatter(e.clientX, e.clientY))) load(i);
+    };
+    s.addEventListener('pointerup', e => finish(e, false));
+    s.addEventListener('pointercancel', e => finish(e, true));
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(i); } });
+  }
+  // Sacar el disco del plato arrastrándolo fuera (solo parado)
+  vinyl.addEventListener('pointerdown', e => {
+    if (playing) return;
+    e.preventDefault(); vinyl.setPointerCapture(e.pointerId);
+    const sx = e.clientX, sy = e.clientY;
+    const move = ev => { vinyl.style.translate = `${ev.clientX - sx}px ${ev.clientY - sy}px`; };
+    const up = ev => {
+      vinyl.removeEventListener('pointermove', move); vinyl.removeEventListener('pointerup', up);
+      vinyl.style.translate = '';
+      if (!overPlatter(ev.clientX, ev.clientY)) unload();
+    };
+    vinyl.addEventListener('pointermove', move); vinyl.addEventListener('pointerup', up);
+  });
 
   /* ---------------------------------------------------------- brazo */
-  const PIVOT = { x: 86, y: 14 }, PLAY_MIN = 14, PLAY_MAX = 30, PLAY_AT = 22;
+  const PIVOT = { x: 112, y: 18 }, PLAY_MIN = 27, PLAY_AT = 31, PLAY_MAX = 42;
   let angle = 0, playing = false;
   function setArm(a, fromDrag) {
     angle = Math.max(0, Math.min(PLAY_MAX, a));
     arm.setAttribute('transform', `rotate(${angle} ${PIVOT.x} ${PIVOT.y})`);
-    const should = angle >= PLAY_MIN && !!current;
+    const should = angle >= PLAY_MIN && current >= 0;
     if (should !== playing) {
       playing = should;
       arm.setAttribute('aria-pressed', String(playing));
+      startBtn.setAttribute('aria-pressed', String(playing));
       deck.classList.toggle('is-playing', playing);
+      heroRec && heroRec.classList.toggle('is-playing', playing);
       playing ? startSound() : stopSound();
       playing ? spotifyPlay() : spotifyPause();
       describe();
     }
-    if (!fromDrag && angle >= PLAY_MIN && !current) { flashHint(); setTimeout(() => setArm(0), 250); }
+    if (!fromDrag && angle >= PLAY_MIN && current < 0) { hint(); setTimeout(() => setArm(0), 260); }
   }
-  function flashHint() {
-    now.innerHTML = '<b>PRIMERO PON UN DISCO</b><em>ARRÁSTRALO DESDE LA CAJA</em>';
-    deck.classList.add('nudge'); setTimeout(() => deck.classList.remove('nudge'), 600);
+  function hint() {
+    now.innerHTML = '<b>PRIMERO, UN DISCO</b><em>ARRÁSTRALO DESDE LA CAJA O PÚLSALO</em>';
+    crate.classList.remove('nudge'); void crate.offsetWidth; crate.classList.add('nudge');
   }
-  const svgPoint = e => {
-    const r = armSvg.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100 };
-  };
+  const svgPoint = e => { const r = armSvg.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 142, y: (e.clientY - r.top) / r.height * 100 }; };
   let dragArm = false, armMoved = false;
   arm.addEventListener('pointerdown', e => { e.preventDefault(); dragArm = true; armMoved = false; arm.setPointerCapture(e.pointerId); deck.classList.add('arm-drag'); });
   arm.addEventListener('pointermove', e => {
     if (!dragArm) return;
-    const p = svgPoint(e);
-    // ángulo respecto a la vertical, sentido horario = hacia el plato
-    const a = Math.atan2(PIVOT.x - p.x, p.y - PIVOT.y) * 180 / Math.PI;
-    armMoved = true;
-    setArm(a, true);
+    const p = svgPoint(e); armMoved = true;
+    setArm(Math.atan2(PIVOT.x - p.x, p.y - PIVOT.y) * 180 / Math.PI, true);
   });
   const armEnd = () => {
     if (!dragArm) return;
     dragArm = false; deck.classList.remove('arm-drag');
     if (!armMoved) { toggle(); return; }
-    if (angle >= PLAY_MIN && !current) { flashHint(); setArm(0); }
+    if (angle >= PLAY_MIN && current < 0) { hint(); setArm(0); }
     else if (angle < PLAY_MIN) setArm(0);
   };
   arm.addEventListener('pointerup', armEnd);
   arm.addEventListener('pointercancel', armEnd);
   arm.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   function toggle() { setArm(playing || angle >= PLAY_MIN ? 0 : PLAY_AT); }
+  startBtn.addEventListener('click', toggle);
 
-  /* ---------------------------------------------------------- giro con inercia */
-  let rot = 0, omega = 0, last = performance.now();
+  /* ---------------------------------------------------------- pitch */
+  let pitchPct = 0;
+  pitch.addEventListener('input', () => { pitchPct = +pitch.value; pitchV.textContent = (pitchPct > 0 ? '+' : '') + pitchPct.toFixed(1); deck.classList.toggle('pitch-off', Math.abs(pitchPct) > .05); });
+  pitch.addEventListener('dblclick', () => { pitch.value = 0; pitch.dispatchEvent(new Event('input')); });
+
+  /* ---------------------------------------------------------- giro, estroboscopio y vúmetro */
+  let rot = 0, omega = 0, strobeRot = 0, last = performance.now(), vu = 0, vuT = 0, heroRot = 0, vuCur = 0;
   const RPM_DEG = 200; // 33⅓ rpm = 200 grados por segundo
   (function tick(t) {
     const dt = Math.min(.05, (t - last) / 1000); last = t;
-    const target = playing ? (reduce ? 40 : RPM_DEG) : 0;
-    omega += (target - omega) * Math.min(1, dt * (playing ? 2.2 : 1.4));
-    if (Math.abs(omega) < .5 && !playing) omega = 0;
+    const target = playing ? (reduce ? 40 : RPM_DEG * (1 + pitchPct / 100)) : 0;
+    omega += (target - omega) * Math.min(1, dt * (playing ? 1.6 : 0.9));
+    if (Math.abs(omega) < .3 && !playing) omega = 0;
     rot = (rot + omega * dt) % 360;
-    if (current && !current.classList.contains('dragging')) current.style.transform = `rotate(${rot}deg)`;
+    spin.style.transform = `rotate(${rot}deg)`;
+    // Estroboscopio: a velocidad exacta los puntos «se congelan»; si no, derivan en proporción.
+    const drift = playing ? (omega - RPM_DEG) * 0.35 : omega;
+    strobeRot = (strobeRot + drift * dt) % 360;
+    strobe.style.transform = `rotate(${strobeRot}deg)`;
+    // Vúmetro con la inercia de un medidor analógico
+    vuT -= dt;
+    if (vuT <= 0) { vuT = .08 + Math.random() * .12; vu = playing ? .45 + Math.random() * .5 : 0; }
+    vuCur += (vu - vuCur) * Math.min(1, dt * (playing ? 9 : 3));
+    needle.setAttribute('transform', `rotate(${-60 + vuCur * 120} 100 104)`);
+    peak.classList.toggle('on', vuCur > .86);
+    // Disco gigante de la portada
+    if (heroRec && !reduce) { heroRot = (heroRot + (playing ? 60 : 5) * dt) % 360; heroRec.style.setProperty('--hr', heroRot + 'deg'); }
     requestAnimationFrame(tick);
   })(last);
+
+  /* ---------------------------------------------------------- reflejo del disco de la portada */
+  if (heroRec) {
+    heroRec.addEventListener('pointermove', e => {
+      const r = heroRec.querySelector('.hr-disc').getBoundingClientRect();
+      const a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+      heroRec.style.setProperty('--sheen', a + 'deg');
+    });
+  }
 
   /* ---------------------------------------------------------- crujido sintetizado */
   let ctx, src, gain, soundOn = true;
@@ -194,14 +242,15 @@
       ctx.resume();
       const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
       for (let i = 0; i < len; i++) {
-        let v = (Math.random() * 2 - 1) * 0.015;                     // siseo
-        if (Math.random() < 0.0009) v += (Math.random() * 2 - 1) * 0.7; // chasquidos
+        let v = (Math.random() * 2 - 1) * 0.015;
+        if (Math.random() < 0.0009) v += (Math.random() * 2 - 1) * 0.7;
         ch[i] = v;
       }
       stopSound();
       src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
-      gain = ctx.createGain(); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(.18, ctx.currentTime + .6); gain.gain.linearRampToValueAtTime(.05, ctx.currentTime + 2.5);
+      gain = ctx.createGain(); gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(.18, ctx.currentTime + .6); gain.gain.linearRampToValueAtTime(.05, ctx.currentTime + 2.5);
       src.connect(lp).connect(gain).connect(ctx.destination); src.start();
     } catch (e) { /* sin audio: la interacción sigue funcionando */ }
   }
@@ -213,12 +262,8 @@
   }
 
   /* ---------------------------------------------------------- Spotify */
-  // Notas (foro de Spotify for Developers): play() justo después de loadUri() falla si la canción
-  // no ha cargado («no list was loaded»), y un play() fuera del gesto del usuario puede ser bloqueado
-  // como autoplay. Por eso: el reproductor se precarga, se espera al evento 'ready' de cada canción
-  // y, si el navegador bloquea el sonido, se pide pulsar ▶ en el reproductor una sola vez.
-  const embedBox = document.getElementById('deck-embed');
-  const embedSlot = document.getElementById('deck-embed-slot');
+  const listen = deck.closest('.listen');
+  const embedBox = $('deck-embed'), embedSlot = $('deck-embed-slot');
   const DEBUG = /[?&]debug/.test(location.search);
   const log = (...a) => { if (DEBUG) console.info('[deck]', ...a); };
   let ctrl = null, ctrlUri = null, fresh = true, spReady = false, spPaused = true, spPos = 0, wantPlay = false, apiRequested = false, watchdog;
@@ -226,16 +271,15 @@
     if (apiRequested) return; apiRequested = true;
     log('cargando iFrame API');
     window.onSpotifyIframeApiReady = IFrameAPI => {
-      log('API lista');
-      const r = current ? records[current.dataset.i] : records[records.length - 1];
+      const r = current >= 0 ? records[current] : records[records.length - 1];
       IFrameAPI.createController(embedSlot, { uri: r.uri, width: '100%', height: 80 }, c => {
         ctrl = c; ctrlUri = r.uri;
-        deck.classList.add('has-embed');
+        listen.classList.add('has-embed');
         const ifr = embedBox.querySelector('iframe');
         if (ifr && !/autoplay/.test(ifr.getAttribute('allow') || '')) ifr.setAttribute('allow', 'autoplay; encrypted-media; clipboard-write');
         c.addListener('ready', () => {
           spReady = true; log('ready', ctrlUri);
-          if (current && records[current.dataset.i].uri !== ctrlUri) spotifyLoad(records[current.dataset.i]);
+          if (current >= 0 && records[current].uri !== ctrlUri) spotifyLoad(records[current]);
           else if (wantPlay) spotifyPlay();
         });
         c.addListener('playback_update', e => {
@@ -243,9 +287,8 @@
           if (paused === spPaused) return;
           spPaused = paused; log('playback_update', paused ? 'pausa' : 'suena', spPos);
           if (!paused) { clearTimeout(watchdog); embedBox.classList.remove('needs-tap'); }
-          // Si se pausa o reproduce desde el propio reproductor, el brazo le sigue.
           if (paused && playing && spPos > 0) setArm(0);
-          else if (!paused && !playing && current) setArm(PLAY_AT);
+          else if (!paused && !playing && current >= 0) setArm(PLAY_AT);
         });
       });
     };
@@ -254,9 +297,13 @@
     sc.onerror = () => { deck.classList.add('no-embed'); log('no se pudo cargar Spotify'); };
     document.head.appendChild(sc);
   }
-  // Precarga: en cuanto alguien se acerca al tocadiscos o, como tarde, a los 1,5 s de cargar la página.
+  // Precarga cuando la sala de escucha se acerca a la pantalla (o al tocar el tocadiscos).
+  if ('IntersectionObserver' in window) {
+    const preIo = new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { requestApi(); o.disconnect(); } }, { rootMargin: '400px 0px' });
+    preIo.observe(listen);
+  }
   ['pointerenter', 'focusin', 'touchstart'].forEach(ev => deck.addEventListener(ev, requestApi, { once: true, passive: true }));
-  setTimeout(requestApi, 1500);
+  heroRec && heroRec.addEventListener('click', requestApi);
 
   function spotifyLoad(r) {
     if (!ctrl || !r.uri || r.uri === ctrlUri) return;
@@ -287,5 +334,5 @@
   }
 
   // Estado inicial: el disco más reciente en el plato, parado.
-  load(crate.querySelectorAll('.vinyl')[records.length - 1]);
+  load(records.length - 1);
 })();
