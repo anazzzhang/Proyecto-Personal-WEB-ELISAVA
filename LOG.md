@@ -1,3 +1,24 @@
+## 2026-12-02 (3) — Revisión general: orden y detalles (v1.3)
+
+### Petición de la autora
+«Cambia detalles que veas que se podrían mejorar, de la web entera. Organízalo mejor, como tú veas.»
+
+### Revisión realizada
+Capturas de la página completa en escritorio (oscuro) y móvil (claro), sección por sección.
+
+### Cambios
+- **Numeración coherente:** cada capítulo abre con su número y sus partes cuelgan de él. Ruleta 03.2 → 03.1; Ecos «03» → 03.2; «Who am I now?» «04» → 04.1. Antes había dos 03 y dos 04.
+- **Números gigantes duplicados:** el número de fondo ya no aparece en las secciones que ya tienen su propio número grande (Pregunta 01, 04.1).
+- **Orden de Spotify, de lo general a lo particular:** sala de escucha → río de cinco años (02.1A) → años (02.1B), con «El número uno» al lado porque habla de los números uno de cada año → un mes (02.1C, calendario) → horas (02.1D) → canciones que se quedaron atrás → daylists, que enlazan con el algoritmo de Instagram.
+- **Mapa del recorrido:** índice lateral fino (pantallas desde 1280 px) con todas las secciones; marca dónde estás, las anteriores y permite saltar. Los títulos se despliegan al pasar el cursor. Aparece al dejar la portada y se oculta en el cierre.
+- **Corrección:** las cursivas de los titulares se veían oscuras en secciones oscuras en modo oscuro. El color se medía mientras el tema todavía estaba en transición; ahora se vuelve a medir cuando termina.
+- **Detalles:** icono de pestaña (un vinilo), etiquetas para compartir el enlace (título y descripción), `preconnect` a Spotify para que el reproductor cargue antes, y `id` en la sección 04.1 para el índice.
+
+### Pruebas
+- Escritorio (claro y oscuro) y móvil, sin errores.
+
+---
+
 ## 2026-12-02 (2) — Sala de escucha: tocadiscos vintage (v1.2) y publicación de la v1.1
 
 ### Petición de la autora

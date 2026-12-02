@@ -5,18 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ECHOES OF WHO I WAS: un autorretrato digital sobre identidad, memoria y rastros digitales.">
   <meta name="theme-color" content="#f4f4f1">
+  <meta property="og:title" content="ECHOES OF WHO I WAS — A digital self-portrait">
+  <meta property="og:description" content="Un viaje por mis rastros digitales en Spotify, Pinterest e Instagram para descubrir quién fui. Ana Zhang · Elisava 2026.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23333'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23eee'/%3E%3Ccircle cx='16' cy='16' r='1' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://open.spotify.com">
   <title>ECHOES OF WHO I WAS — A digital self-portrait</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=1.2">
-  <script src="./data/echoes-data.js?v=1.2" defer></script>
-  <script src="./script.js?v=1.2" defer></script>
-  <script src="./data-views.js?v=1.2" defer></script>
-  <script src="./covers.js?v=1.2" defer></script>
-  <script src="./deck.js?v=1.2" defer></script>
-  <script src="./memory.js?v=1.2" defer></script>
-  <script src="./scroll.js?v=1.2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.3">
+  <script src="./data/echoes-data.js?v=1.3" defer></script>
+  <script src="./script.js?v=1.3" defer></script>
+  <script src="./data-views.js?v=1.3" defer></script>
+  <script src="./covers.js?v=1.3" defer></script>
+  <script src="./deck.js?v=1.3" defer></script>
+  <script src="./memory.js?v=1.3" defer></script>
+  <script src="./scroll.js?v=1.3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -208,35 +213,16 @@
       <div class="year-detail reveal" id="year-detail" aria-live="polite"></div>
       <p class="data-note">* <span data-bind="sp-partial"></span></p>
 
-      <div class="data-split">
-        <figure class="chart-block heat reveal">
-          <figcaption class="chart-head"><p class="micro-label">02.1C · LA HORA DE MI MÚSICA</p><span class="chart-hint">% DE LAS ESCUCHAS DE CADA AÑO</span></figcaption>
-          <div class="chart" id="heat-chart" role="img" aria-label="Porcentaje de escuchas por hora del día y año"></div>
-          <p class="night-copy">Poco a poco, la música se fue a la noche. <span data-bind="sp-night"></span></p>
-        </figure>
+      <div class="year-extra">
         <div class="constant reveal">
           <p class="micro-label">EL NÚMERO UNO</p>
           <p class="constant-name" data-bind="sp-constant"></p>
           <p class="constant-copy" data-bind="sp-constant-copy"></p>
         </div>
       </div>
-
-      <div class="forgotten reveal">
-        <div class="forgotten-head"><p class="micro-label">CANCIONES QUE SE QUEDARON ATRÁS</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
-        <ol class="forgotten-list" id="forgotten-list"></ol>
-        <p class="data-note">Sonaron muchas veces y, desde antes de junio de 2024, no han vuelto a sonar. Acerca el cursor o tócalas para traerlas de vuelta.</p>
-      </div>
-
-      <div class="daylist reveal">
-        <p class="micro-label">ASÍ ME NOMBRA EL ALGORITMO · DAYLISTS DE SPOTIFY</p>
-        <p class="daylist-title" id="daylist-title" aria-live="polite"></p>
-        <div class="daylist-tags" id="daylist-tags" role="group" aria-label="Filtrar por palabra"></div>
-        <div class="daylist-foot"><button class="daylist-btn" id="daylist-btn" type="button">OTRA VERSIÓN DE MÍ ↻</button><span id="daylist-count" data-bind="sp-daylists"></span></div>
-      </div>
-
       <!-- Calendario: el álbum de cada día (memory.js) -->
       <div class="cal-block reveal" id="cal-block">
-        <div class="chart-head"><p class="micro-label">02.1D · UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">LLEVA LA LUZ POR LOS DÍAS · PULSA UNO</span></div>
+        <div class="chart-head"><p class="micro-label">02.1C · UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">LLEVA LA LUZ POR LOS DÍAS · PULSA UNO</span></div>
         <div class="cal" id="cal">
           <div class="cal-top">
             <button class="cal-nav" id="cal-prev" type="button" aria-label="Mes anterior">‹</button>
@@ -251,6 +237,29 @@
         </div>
         <div class="cal-detail" id="cal-detail" aria-live="polite"></div>
         <p class="data-note">Cada día guarda el disco que más sonó. Las portadas llegan desde Spotify.</p>
+      </div>
+    
+
+      <div class="data-split">
+        <figure class="chart-block heat reveal">
+          <figcaption class="chart-head"><p class="micro-label">02.1D · LA HORA DE MI MÚSICA</p><span class="chart-hint">% DE LAS ESCUCHAS DE CADA AÑO</span></figcaption>
+          <div class="chart" id="heat-chart" role="img" aria-label="Porcentaje de escuchas por hora del día y año"></div>
+          <p class="night-copy">Poco a poco, la música se fue a la noche. <span data-bind="sp-night"></span></p>
+        </figure>
+
+      </div>
+
+      <div class="forgotten reveal">
+        <div class="forgotten-head"><p class="micro-label">CANCIONES QUE SE QUEDARON ATRÁS</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
+        <ol class="forgotten-list" id="forgotten-list"></ol>
+        <p class="data-note">Sonaron muchas veces y, desde antes de junio de 2024, no han vuelto a sonar. Acerca el cursor o tócalas para traerlas de vuelta.</p>
+      </div>
+
+      <div class="daylist reveal">
+        <p class="micro-label">ASÍ ME NOMBRA EL ALGORITMO · DAYLISTS DE SPOTIFY</p>
+        <p class="daylist-title" id="daylist-title" aria-live="polite"></p>
+        <div class="daylist-tags" id="daylist-tags" role="group" aria-label="Filtrar por palabra"></div>
+        <div class="daylist-foot"><button class="daylist-btn" id="daylist-btn" type="button">OTRA VERSIÓN DE MÍ ↻</button><span id="daylist-count" data-bind="sp-daylists"></span></div>
       </div>
     </section>
 
@@ -316,9 +325,9 @@
       <div class="recon-grid reveal" id="recon-grid" aria-live="polite"></div>
     </section>
 
-    <!-- 03.2 RULETA DE LA MEMORIA (memory.js) -->
+    <!-- 03.1 RULETA DE LA MEMORIA (memory.js) -->
     <section class="wheel-sec section-pad" id="wheel" aria-labelledby="wheel-title">
-      <div class="section-top"><span>03.2 / LA RULETA DE LA MEMORIA</span><span>SPIN TO REMEMBER</span></div>
+      <div class="section-top"><span>03.1 / LA RULETA DE LA MEMORIA</span><span>SPIN TO REMEMBER</span></div>
       <div class="data-heading reveal"><p class="micro-label">DOCE DISCOS, UNA VUELTA</p><h2 id="wheel-title">Gira la rueda.<br><em>Recupera un disco.</em></h2><p>Mis doce discos más escuchados, uno por artista. Haz girar la rueda, con el botón o con la mano: donde caiga la luz, el archivo contará lo que recuerda.</p></div>
       <div class="wheel-wrap reveal">
         <div class="wheel-stage" id="wheel-stage">
@@ -331,9 +340,9 @@
       </div>
     </section>
 
-    <!-- 03 ECOS -->
+    <!-- 03.2 ECOS -->
     <section class="echo section-pad" id="echo" aria-labelledby="echo-title">
-      <div class="section-top"><span>03 / ECOS</span><span>WHAT STAYS</span></div>
+      <div class="section-top"><span>03.2 / ECOS</span><span>WHAT STAYS</span></div>
       <div class="echo-heading reveal"><p class="micro-label">HALLAZGO 001</p><h2 id="echo-title">Lo que sigue<br><em>ahí.</em></h2><p>Las plataformas no se hablan entre sí y, aun así, en las tres hay algo que no se ha ido. Casi todo cambia; algunos rastros resisten.</p></div>
       <div class="echo-grid" id="echo-grid"></div>
     </section>
@@ -363,10 +372,10 @@
       <p class="interaction-hint">↗ PULSA CADA FRAGMENTO PARA DESCUBRIR LO QUE ESCONDE</p>
     </section>
 
-    <section class="reflection section-pad">
-      <div class="section-top"><span>04 / WHO AM I NOW?</span><span>THE SELF IS IN PROGRESS</span></div>
+    <section class="reflection section-pad" id="now">
+      <div class="section-top"><span>04.1 / WHO AM I NOW?</span><span>THE SELF IS IN PROGRESS</span></div>
       <div class="reflection-layout">
-        <div class="reflection-number reveal">04<span>—</span></div>
+        <div class="reflection-number reveal">04.1<span>—</span></div>
         <div class="reflection-content reveal"><p class="micro-label">UNA IDENTIDAD EN MOVIMIENTO</p><h2>Somos más que<br>nuestros <em>datos.</em></h2><p>Las plataformas conservan <button class="word-trigger" type="button" data-note="Una huella es una pista, no una explicación definitiva.">rastros</button>, pero no pueden guardar todos los matices de una experiencia. Entre lo que recuerdan y lo que olvidamos existe un espacio: ahí aparece la posibilidad de <button class="word-trigger" type="button" data-note="Mirar el pasado desde el presente cambia el significado de lo que encontramos.">reinterpretarnos.</button></p><div class="reflection-rule"><span>DATA ≠ IDENTITY</span><span>MEMORY ≠ HISTORY</span></div></div>
       </div>
     </section>

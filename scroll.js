@@ -25,6 +25,36 @@
     el.style.setProperty('--lx', (x - r.left) + 'px'); el.style.setProperty('--ly', (y - r.top) + 'px');
   };
 
+
+  /* ------------------------------------------------ 5. mapa del recorrido (índice lateral) */
+  (() => {
+    const secs = [...document.querySelectorAll('section')].map(sec => {
+      const top = sec.querySelector(':scope > .section-top span, :scope .section-top span');
+      if (!top || !sec.id) return null;
+      const [num, ...rest] = top.textContent.split('/');
+      return { sec, num: num.trim(), title: rest.join('/').trim().toLowerCase() };
+    }).filter(Boolean);
+    if (secs.length < 3) return;
+    const nav = document.createElement('nav');
+    nav.className = 'route'; nav.setAttribute('aria-label', 'Mapa del recorrido');
+    nav.innerHTML = '<span class="route-title">RECORRIDO</span><ol>' + secs.map(s =>
+      `<li class="${s.num.includes('.') ? 'sub' : 'main'}"><a href="#${s.sec.id}"><b>${s.num}</b><span>${s.title}</span></a></li>`).join('') + '</ol>';
+    document.body.appendChild(nav);
+    const links = [...nav.querySelectorAll('a')];
+    const hero = document.querySelector('.hero');
+    const update = () => {
+      const mid = innerHeight * 0.4;
+      let idx = -1;
+      secs.forEach((s, i) => { if (s.sec.getBoundingClientRect().top <= mid) idx = i; });
+      links.forEach((a, i) => { a.classList.toggle('on', i === idx); a.classList.toggle('past', i < idx); });
+      const heroGone = !hero || hero.getBoundingClientRect().bottom < innerHeight * 0.5;
+      const endNear = document.querySelector('.ending')?.getBoundingClientRect().top < innerHeight * 0.6;
+      nav.classList.toggle('show', heroGone && !endNear);
+    };
+    addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('resize', update); update();
+  })();
+
   if (reduce) { document.body.classList.add('scroll-static'); return; }
 
   /* ------------------------------------------------ 1 + 2. titulares */
@@ -65,7 +95,10 @@
     em.classList.add('sweep');
   }));
   paintInk();
-  new MutationObserver(paintInk).observe(root, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  // Los colores del tema tienen transición: se vuelve a medir cuando han terminado.
+  setTimeout(paintInk, 900);
+  let inkT;
+  new MutationObserver(() => { clearTimeout(inkT); paintInk(); inkT = setTimeout(paintInk, 900); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* ------------------------------------------------ 3. bandas tipográficas */
   const bands = [...document.querySelectorAll('.kinetic')];
@@ -75,7 +108,7 @@
   document.querySelectorAll('section .section-top').forEach(top => {
     const sec = top.closest('section');
     const label = (top.querySelector('span')?.textContent || '').split('/')[0].trim();
-    if (!label || sec.querySelector(':scope > .ghost-num')) return;
+    if (!label || sec.querySelector(':scope > .ghost-num') || sec.querySelector('.reflection-number, .question-index, .big-index')) return;
     const g = document.createElement('span');
     g.className = 'ghost-num'; g.setAttribute('aria-hidden', 'true'); g.textContent = label;
     sec.classList.add('ghost-host');

@@ -847,3 +847,28 @@ html:after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;o
 @media(min-width:901px){.hero-record{right:-11vw}.hero-title-wrap{position:relative;z-index:2}}
 .hr-label{padding:5.5% 0 6.5%}
 .hero .scroll-link{position:relative;z-index:3;mix-blend-mode:difference;color:#fff}
+
+/* ===================================================================
+   v1.3 — Orden y detalles
+   =================================================================== */
+.year-extra{display:flex;justify-content:flex-end;margin-top:8vh}
+.year-extra .constant{width:min(560px,100%);margin:0}
+.data-split .heat{margin-top:12vh}
+
+/* Mapa del recorrido */
+.route{position:fixed;left:22px;top:50%;transform:translate(-8px,-50%);z-index:55;opacity:0;pointer-events:none;transition:opacity .8s var(--ease-soft),transform .8s var(--ease-soft);mix-blend-mode:difference;color:#fff}
+.route.show{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+.route-title{display:block;font:7px var(--mono);letter-spacing:.3em;margin-bottom:14px;opacity:.55}
+.route ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.route a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:9px var(--mono);letter-spacing:.12em}
+.route a:before{content:"";width:10px;height:1px;background:currentColor;opacity:.4;transition:width .6s var(--ease-soft),opacity .6s}
+.route li.sub a:before{width:5px}
+.route a b{font-weight:400;opacity:.5;transition:opacity .4s}
+.route a span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .7s var(--ease-soft),opacity .5s;text-transform:uppercase;font-size:8px}
+.route a.past b{opacity:.75}
+.route a.on b{opacity:1}
+.route a.on:before{width:26px;opacity:1}
+.route:hover a span,.route:focus-within a span{max-width:260px;opacity:.6}
+.route:hover a.on span{opacity:1}
+.route a:hover b,.route a:focus-visible b{opacity:1}
+@media(max-width:1279px){.route{display:none}}
