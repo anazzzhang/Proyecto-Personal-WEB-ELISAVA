@@ -1,3 +1,12 @@
+## 2026-12-03 — Frames SVG para Figma (boceto limpio)
+
+- Petición de Ana: un diseño por páginas de escritorio para Figma, en SVG, más limpio, como un boceto.
+- `herramientas/generar_figma_svg.py` genera 14 frames de 1440 × 1024 (el tamaño del Figma del proyecto), uno por pantalla y en el orden de la web, más una lámina con todos.
+- Texto editable (Manrope, Playfair Display, DM Mono), capas con nombre, retícula de 12 columnas como capa oculta y marcadores de imagen con aspa. Los gráficos usan los datos reales de `data/echoes-data.js`.
+- Uso: `python3 herramientas/generar_figma_svg.py . CARPETA_SALIDA`.
+
+---
+
 ## 2026-12-02 (3) — Revisión general: orden y detalles (v1.3)
 
 ### Petición de la autora
