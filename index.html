@@ -14,15 +14,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=1.4">
-  <script src="./data/echoes-data.js?v=1.4" defer></script>
-  <script src="./script.js?v=1.4" defer></script>
-  <script src="./data-views.js?v=1.4" defer></script>
-  <script src="./covers.js?v=1.4" defer></script>
-  <script src="./deck.js?v=1.4" defer></script>
-  <script src="./memory.js?v=1.4" defer></script>
-  <script src="./echo.js?v=1.4" defer></script>
-  <script src="./scroll.js?v=1.4" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.5">
+  <script src="./data/echoes-data.js?v=1.5" defer></script>
+  <script src="./script.js?v=1.5" defer></script>
+  <script src="./data-views.js?v=1.5" defer></script>
+  <script src="./covers.js?v=1.5" defer></script>
+  <script src="./deck.js?v=1.5" defer></script>
+  <script src="./memory.js?v=1.5" defer></script>
+  <script src="./echo.js?v=1.5" defer></script>
+  <script src="./scroll.js?v=1.5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -32,10 +32,13 @@
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Echoes of who I was, inicio">ECHOES<span>®</span></a>
     <nav aria-label="Navegación principal">
-      <a href="#question">01 / Pregunta</a>
-      <a href="#traces">02 / Archivo</a>
-      <a href="#reconstruction">03 / Reconstrucción</a>
-      <a href="#archive">04 / Reflexión</a>
+      <a href="#question"><b>01</b> Pregunta</a>
+      <a href="#traces"><b>02</b> Archivo</a>
+      <a href="#sound"><b>03</b> Escuchar</a>
+      <a href="#images"><b>04</b> Guardar</a>
+      <a href="#feed"><b>05</b> Mirar</a>
+      <a href="#reconstruction"><b>06</b> Reconstruir</a>
+      <a href="#archive"><b>07</b> Y tú</a>
     </nav>
     <div class="header-tools">
       <span class="edition">ELISAVA · 2026</span>
@@ -87,17 +90,22 @@
           </div>
         </div>
       </div>
+      <nav class="toc reveal" aria-label="Índice">
+        <p class="micro-label">ÍNDICE</p>
+        <ol>
+          <li><a href="#traces"><b>02</b><span>El archivo</span><i>Tres plataformas, tres maneras de recordar.</i></a></li>
+          <li><a href="#sound"><b>03</b><span>Escuchar</span><i>Spotify: tocadiscos, años, calendario y canciones olvidadas.</i></a></li>
+          <li><a href="#images"><b>04</b><span>Guardar</span><i>Pinterest: lo que guardé y cómo cambió mi mirada.</i></a></li>
+          <li><a href="#feed"><b>05</b><span>Mirar</span><i>Instagram: lo que muestro frente a lo que registra.</i></a></li>
+          <li><a href="#reconstruction"><b>06</b><span>Reconstruir</span><i>Juntar las piezas: versiones de mí, ruleta y ecos.</i></a></li>
+          <li><a href="#archive"><b>07</b><span>Y tú</span><i>Tu turno: responde y llévate tu propio eco.</i></a></li>
+        </ol>
+      </nav>
       <div class="quote-strip"><span>MEMORY IS NOT A FIXED PLACE.</span><span>IT IS ALWAYS IN THE MAKING.</span><span>— NOTE 001</span></div>
     </section>
 
-    <section class="interlude" aria-label="Fragmento tipográfico">
-      <button class="interlude-word word-trigger word-trigger-display" type="button" data-note="Recordar también es reconstruir: cada vez que volvemos a un recuerdo, lo vemos desde quien somos ahora.">remember<span>?</span></button>
-      <p>EL PASADO NO DESAPARECE.<br>CAMBIA DE FORMA.</p>
-      <div class="interlude-noise" aria-hidden="true"></div>
-    </section>
-
     <section class="traces section-pad" id="traces">
-      <div class="section-top"><span>02 / THE DIGITAL FOOTPRINTS</span><span>THE ARCHIVE</span></div>
+      <div class="section-top"><span>02 / EL ARCHIVO</span><span>TRES VENTANAS</span></div>
       <div class="traces-intro reveal">
         <p class="micro-label">MI ARCHIVO DIGITAL</p>
         <h2>Tres ventanas.<br><em><button class="word-trigger" type="button" data-note="Cada plataforma conserva una versión parcial, nunca la historia completa.">Fragmentos de mí.</button></em></h2>
@@ -106,7 +114,7 @@
 
       <div class="platforms">
         <article class="platform platform-spotify reveal">
-          <div class="platform-head"><span>01 — SOUND MEMORY</span><span>SP / 001</span></div>
+          <div class="platform-head"><span>→ 03 · ESCUCHAR</span><span>SP / 001</span></div>
           <div class="platform-art sound-art" aria-label="Composición abstracta de ondas sonoras">
             <div class="sound-disc"></div><div class="sound-bars memory-blur" aria-hidden="true"></div><span class="art-caption">A PLAYLIST<br>OF PAST SELVES</span><span class="art-corner">PLAY / REPEAT</span>
           </div>
@@ -115,7 +123,7 @@
         </article>
 
         <article class="platform platform-pinterest reveal">
-          <div class="platform-head"><span>02 — VISUAL MEMORY</span><span>PT / 002</span></div>
+          <div class="platform-head"><span>→ 04 · GUARDAR</span><span>PT / 002</span></div>
           <div class="platform-art pin-art" aria-label="Collage abstracto de referencias visuales">
             <div class="pin-card pin-one"><span>FORM<br>STUDY</span><b>◌</b></div>
             <div class="pin-card pin-two memory-blur"><b>ARCHIVE</b><span>COLLECT / SAVE / REPEAT</span></div>
@@ -127,7 +135,7 @@
         </article>
 
         <article class="platform platform-instagram reveal">
-          <div class="platform-head"><span>03 — ALGORITHMIC MEMORY</span><span>IG / 003</span></div>
+          <div class="platform-head"><span>→ 05 · MIRAR</span><span>IG / 003</span></div>
           <div class="platform-art insta-art" aria-label="Composición abstracta de un feed algorítmico">
             <div class="feed-window"><div class="feed-top"><i></i><i></i><i></i></div><div class="feed-image"><span>FOR YOU</span><b>∞</b></div><div class="feed-lines"><i></i><i></i><i></i></div></div>
             <div class="feed-cursor memory-blur">YOU<br>SCROLLED<br>HERE ↗</div>
@@ -141,15 +149,9 @@
     </section>
 
 
-    <div class="kinetic" data-label="archivo">
-      <p class="k-verse">Lo que escuché, lo que guardé, lo que miré:<br>tres maneras de quedarme.</p>
-      <div class="k-row k-a" aria-hidden="true"><span>ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> ESCUCHAR <i>·</i> GUARDAR <i>·</i> MIRAR <i>·</i> </span></div>
-      <div class="k-row k-b" aria-hidden="true"><span>what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — what I heard, what I kept, what I saw — </span></div>
-    </div>
-
-    <!-- 02.1 SPOTIFY — datos reales (data/echoes-data.js) -->
+    <!-- 03 ESCUCHAR · SPOTIFY — datos reales (data/echoes-data.js) -->
     <section class="data-scroll sound section-pad" id="sound" aria-labelledby="sound-title">
-      <div class="section-top"><span>02.1 / THE SOUNDTRACK OF WHO I WAS</span><span>SPOTIFY · <span data-bind="sp-range"></span></span></div>
+      <div class="section-top"><span>03 / ESCUCHAR</span><span>SPOTIFY · <span data-bind="sp-range"></span></span></div>
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE ESCUCHABA Y SENTÍA</p>
         <h2 id="sound-title"><span class="count" data-count="sp-hours">0</span> horas<br><em>de mí sonando.</em></h2>
@@ -157,9 +159,11 @@
       </div>
 
 
-      <!-- 02.1 SALA DE ESCUCHA — tocadiscos (deck.js) -->
+      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#listening"><b>A</b>Sala de escucha</a><a href="#c-river"><b>B</b>Río de voces</a><a href="#c-years"><b>C</b>Seis años</a><a href="#cal-block"><b>D</b>Un disco cada día</a><a href="#c-heat"><b>E</b>La hora</a><a href="#c-forgotten"><b>F</b>Lo olvidado</a><a href="#c-daylist"><b>G</b>Cómo me nombra</a></nav>
+
+      <!-- 03A SALA DE ESCUCHA — tocadiscos (deck.js) -->
       <div class="listen reveal" id="listening">
-        <div class="chart-head"><p class="micro-label">02.1 · SALA DE ESCUCHA</p><span class="chart-hint">SACA UN DISCO DE LA CAJA · BAJA EL BRAZO</span></div>
+        <div class="chart-head"><p class="micro-label">03A · SALA DE ESCUCHA</p><span class="chart-hint">SACA UN DISCO DE LA CAJA · BAJA EL BRAZO</span></div>
         <div class="listen-grid">
           <div class="tt" id="deck" aria-label="Tocadiscos: arrastra un disco al plato y baja el brazo para que suene">
             <div class="tt-plinth">
@@ -201,15 +205,15 @@
         <div class="crate" id="crate" role="list" aria-label="Discos por año: uno por cada año"></div>
       </div>
 
-      <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">02.1A · UN RÍO DE VOCES</p><div class="seg" role="group" aria-label="Unidad"><button type="button" data-mode="hours" aria-pressed="true">HORAS AL MES</button><button type="button" data-mode="share" aria-pressed="false">% DE CADA MES</button></div></figcaption>
+      <figure class="chart-block reveal" id="c-river">
+        <figcaption class="chart-head"><p class="micro-label">03B · UN RÍO DE VOCES</p><div class="seg" role="group" aria-label="Unidad"><button type="button" data-mode="hours" aria-pressed="true">HORAS AL MES</button><button type="button" data-mode="share" aria-pressed="false">% DE CADA MES</button></div></figcaption>
         <p class="chart-hint chart-hint-row">ACERCA EL CURSOR · PULSA UN NOMBRE PARA DEJARLO SOLO</p>
         <div class="legend" id="river-legend" role="group" aria-label="Artistas"></div>
         <div class="chart" id="river-chart" role="img" aria-label="Horas mensuales de escucha de mis ocho artistas más escuchados entre 2021 y 2026"></div>
         <p class="chart-read">Cada franja es una voz que me acompañó. Algunas llegan de golpe y se apagan pronto; otras atraviesan los cinco años sin hacer ruido. Fuera del dibujo quedan miles de horas más, repartidas entre más de dos mil artistas.</p>
       </figure>
 
-      <div class="chart-head chart-head-solo reveal"><p class="micro-label">02.1B · SEIS AÑOS, SEIS VERSIONES DE MÍ · PULSA UN AÑO</p></div>
+      <div class="chart-head chart-head-solo reveal" id="c-years"><p class="micro-label">03C · SEIS AÑOS, SEIS VERSIONES DE MÍ · PULSA UN AÑO</p></div>
       <div class="year-strip reveal" role="tablist" aria-label="Años de escucha" id="year-strip"></div>
       <div class="year-detail reveal" id="year-detail" aria-live="polite"></div>
       <p class="data-note">* <span data-bind="sp-partial"></span></p>
@@ -223,7 +227,7 @@
       </div>
       <!-- Calendario: el álbum de cada día (memory.js) -->
       <div class="cal-block reveal" id="cal-block">
-        <div class="chart-head"><p class="micro-label">02.1C · UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">LLEVA LA LUZ POR LOS DÍAS · PULSA UNO</span></div>
+        <div class="chart-head"><p class="micro-label">03D · UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">LLEVA LA LUZ POR LOS DÍAS · PULSA UNO</span></div>
         <div class="cal" id="cal">
           <div class="cal-top">
             <button class="cal-nav" id="cal-prev" type="button" aria-label="Mes anterior">‹</button>
@@ -242,42 +246,43 @@
     
 
       <div class="data-split">
-        <figure class="chart-block heat reveal">
-          <figcaption class="chart-head"><p class="micro-label">02.1D · LA HORA DE MI MÚSICA</p><span class="chart-hint">% DE LAS ESCUCHAS DE CADA AÑO</span></figcaption>
+        <figure class="chart-block heat reveal" id="c-heat">
+          <figcaption class="chart-head"><p class="micro-label">03E · LA HORA DE MI MÚSICA</p><span class="chart-hint">% DE LAS ESCUCHAS DE CADA AÑO</span></figcaption>
           <div class="chart" id="heat-chart" role="img" aria-label="Porcentaje de escuchas por hora del día y año"></div>
           <p class="night-copy">Poco a poco, la música se fue a la noche. <span data-bind="sp-night"></span></p>
         </figure>
 
       </div>
 
-      <div class="forgotten reveal">
-        <div class="forgotten-head"><p class="micro-label">CANCIONES QUE SE QUEDARON ATRÁS</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
+      <div class="forgotten reveal" id="c-forgotten">
+        <div class="forgotten-head"><p class="micro-label">03F · CANCIONES QUE SE QUEDARON ATRÁS</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
         <ol class="forgotten-list" id="forgotten-list"></ol>
         <p class="data-note">Sonaron muchas veces y, desde antes de junio de 2024, no han vuelto a sonar. Acerca el cursor o tócalas para traerlas de vuelta.</p>
       </div>
 
-      <div class="daylist reveal">
-        <p class="micro-label">ASÍ ME NOMBRA EL ALGORITMO · DAYLISTS DE SPOTIFY</p>
+      <div class="daylist reveal" id="c-daylist">
+        <p class="micro-label">03G · ASÍ ME NOMBRA EL ALGORITMO · DAYLISTS DE SPOTIFY</p>
         <p class="daylist-title" id="daylist-title" aria-live="polite"></p>
         <div class="daylist-tags" id="daylist-tags" role="group" aria-label="Filtrar por palabra"></div>
         <div class="daylist-foot"><button class="daylist-btn" id="daylist-btn" type="button">OTRA VERSIÓN DE MÍ ↻</button><span id="daylist-count" data-bind="sp-daylists"></span></div>
       </div>
     </section>
 
-    <!-- 02.2 PINTEREST -->
+    <!-- 04 GUARDAR · PINTEREST -->
     <section class="data-scroll images section-pad" id="images" aria-labelledby="images-title">
-      <div class="section-top"><span>02.2 / THE THINGS I ONCE IMAGINED</span><span>PINTEREST</span></div>
+      <div class="section-top"><span>04 / GUARDAR</span><span>PINTEREST</span></div>
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE ME INSPIRABA E IMAGINABA</p>
         <h2 id="images-title"><span class="count" data-count="pt-pins">0</span> imágenes<br><em>que quise conservar.</em></h2>
         <p>Mi exportación no guarda las imágenes, solo su rastro: un tablero, una fecha, el gesto de guardar. Lo que queda no es lo que vi, sino la forma de mi mirada.</p>
       </div>
-      <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">02.2A · LO QUE GUARDÉ, MES A MES</p><span class="chart-hint">ACERCA EL CURSOR A UN MES</span></figcaption>
+      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#c-pins"><b>A</b>Mes a mes</a><a href="#c-boards"><b>B</b>La vida de cada tablero</a></nav>
+      <figure class="chart-block reveal" id="c-pins">
+        <figcaption class="chart-head"><p class="micro-label">04A · LO QUE GUARDÉ, MES A MES</p><span class="chart-hint">ACERCA EL CURSOR A UN MES</span></figcaption>
         <div class="chart" id="pins-chart" role="img" aria-label="Pines guardados por mes entre 2021 y 2026"></div>
       </figure>
-      <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">02.2B · LA VIDA DE CADA TABLERO</p><div class="boards-legend"><span><i class="lg-num"></i>TABLEROS CON NÚMEROS</span><span><i class="lg-name"></i>TABLEROS CON NOMBRE</span></div></figcaption>
+      <figure class="chart-block reveal" id="c-boards">
+        <figcaption class="chart-head"><p class="micro-label">04B · LA VIDA DE CADA TABLERO</p><div class="boards-legend"><span><i class="lg-num"></i>TABLEROS CON NÚMEROS</span><span><i class="lg-name"></i>TABLEROS CON NOMBRE</span></div></figcaption>
         <p class="chart-hint mobile-only">← DESLIZA PARA VER TODOS LOS AÑOS →</p>
         <div class="chart chart-scroll" id="boards-chart" role="img" aria-label="Actividad de cada tablero de Pinterest a lo largo del tiempo"></div>
         <p class="chart-read">Cada fila es un tablero; cada punto, un mes en que volví a él, más grande cuantas más imágenes guardé. Hay tableros que duran una semana y otros que me acompañan durante años.</p>
@@ -286,33 +291,35 @@
       <p class="data-note">Interpretación personal a partir de los nombres y fechas de los tableros.</p>
     </section>
 
-    <!-- 02.3 INSTAGRAM -->
+    <!-- 05 MIRAR · INSTAGRAM -->
     <section class="data-scroll feed section-pad" id="feed" aria-labelledby="feed-title">
-      <div class="section-top"><span>02.3 / THE PERSON THE ALGORITHM SEES</span><span>INSTAGRAM</span></div>
+      <div class="section-top"><span>05 / MIRAR</span><span>INSTAGRAM</span></div>
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE CONSUMÍA Y LO QUE EL ALGORITMO INTERPRETABA DE MÍ</p>
         <h2 id="feed-title">Publico poco.<br><em>Miro mucho.</em></h2>
         <p>Mi perfil casi no habla. Lo que Instagram recuerda de mí no es lo que publico, sino lo que miro, lo que guardo y lo que me gusta.</p>
       </div>
-      <div class="ledger reveal">
-        <div class="ledger-col"><p class="micro-label">LO QUE YO MUESTRO</p><dl id="ledger-me"></dl></div>
+      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#c-ledger"><b>A</b>Lo que muestro, lo que registra</a><a href="#c-ig"><b>B</b>Mes a mes</a><a href="#c-tags"><b>C</b>Hashtags</a></nav>
+      <div class="ledger reveal" id="c-ledger">
+        <div class="ledger-col"><p class="micro-label">05A · LO QUE YO MUESTRO</p><dl id="ledger-me"></dl></div>
         <div class="ledger-col ledger-them"><p class="micro-label">LO QUE INSTAGRAM REGISTRA</p><dl id="ledger-them"></dl></div>
       </div>
-      <figure class="chart-block reveal">
-        <figcaption class="chart-head"><p class="micro-label">02.3A · LO QUE MUESTRO, LO QUE MIRO</p><span class="chart-hint">CADA FILA TIENE SU PROPIA ESCALA</span></figcaption>
+      <figure class="chart-block reveal" id="c-ig">
+        <figcaption class="chart-head"><p class="micro-label">05B · LO QUE MUESTRO, LO QUE MIRO</p><span class="chart-hint">CADA FILA TIENE SU PROPIA ESCALA</span></figcaption>
         <div class="chart" id="ig-chart" role="img" aria-label="Me gusta, guardados e historias por mes"></div>
       </figure>
-      <div class="tags reveal">
-        <div><p class="micro-label">LO QUE GUARDO · HASHTAGS DE MIS GUARDADOS</p><ul class="tag-cloud" id="tags-me"></ul></div>
+      <div class="tags reveal" id="c-tags">
+        <div><p class="micro-label">05C · LO QUE GUARDO · HASHTAGS DE MIS GUARDADOS</p><ul class="tag-cloud" id="tags-me"></ul></div>
         <div><p class="micro-label">LO QUE LE HABLA AL ALGORITMO</p><ul class="tag-cloud tag-cloud-algo" id="tags-algo"></ul></div>
       </div>
       <div class="question-algo reveal"><p class="micro-label">LA PREGUNTA</p><p>¿La imagen que el algoritmo tiene de mí coincide realmente con quién soy?</p></div>
     </section>
 
-    <!-- 03 RECONSTRUCCIÓN -->
+    <!-- 06 RECONSTRUIR -->
     <section class="recon section-pad" id="reconstruction" aria-labelledby="recon-title">
-      <div class="section-top"><span>03 / RECONSTRUCTION</span><span>CONNECTING THE PIECES</span></div>
-      <div class="data-heading reveal"><p class="micro-label">VERSIONES DE MÍ</p><h2 id="recon-title">Elige un año.<br><em>Conoce a quien era.</em></h2><p>Tres archivos, un mismo año. Mueve la línea del tiempo y mira qué se queda conmigo y qué se va.</p></div>
+      <div class="section-top"><span>06 / RECONSTRUIR</span><span>UNIR LAS PIEZAS</span></div>
+      <div class="data-heading reveal"><p class="micro-label">06A · VERSIONES DE MÍ</p><h2 id="recon-title">Elige un año.<br><em>Conoce a quien era.</em></h2><p>Tres archivos, un mismo año. Mueve la línea del tiempo y mira qué se queda conmigo y qué se va.</p></div>
+      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#reconstruction"><b>A</b>Versiones de mí</a><a href="#wheel"><b>B</b>La ruleta de la memoria</a><a href="#echo"><b>C</b>Lo que sigue ahí</a></nav>
       <div class="recon-control reveal">
         <input type="range" id="recon-range" min="0" max="5" step="1" value="0" aria-label="Año">
         <div class="recon-years" id="recon-years"></div>
@@ -320,10 +327,9 @@
       <div class="recon-grid reveal" id="recon-grid" aria-live="polite"></div>
     </section>
 
-    <!-- 03.1 RULETA DE LA MEMORIA (memory.js) -->
-    <section class="wheel-sec section-pad" id="wheel" aria-labelledby="wheel-title">
-      <div class="section-top"><span>03.1 / LA RULETA DE LA MEMORIA</span><span>SPIN TO REMEMBER</span></div>
-      <div class="data-heading reveal"><p class="micro-label">DOCE DISCOS, UNA VUELTA</p><h2 id="wheel-title">Gira la rueda.<br><em>Recupera un disco.</em></h2><p>Mis doce discos más escuchados, uno por artista. Haz girar la rueda, con el botón o con la mano: donde caiga la luz, el archivo contará lo que recuerda.</p></div>
+    <!-- 06B RULETA DE LA MEMORIA (memory.js) -->
+    <section class="wheel-sec section-pad part-cont" id="wheel" aria-labelledby="wheel-title">
+      <div class="data-heading reveal"><p class="micro-label">06B · LA RULETA DE LA MEMORIA</p><h2 id="wheel-title">Gira la rueda.<br><em>Recupera un disco.</em></h2><p>Mis doce discos más escuchados, uno por artista. Haz girar la rueda, con el botón o con la mano: donde caiga la luz, el archivo contará lo que recuerda.</p></div>
       <div class="wheel-wrap reveal">
         <div class="wheel-stage" id="wheel-stage">
           <div class="wheel-beam" aria-hidden="true"></div>
@@ -335,10 +341,9 @@
       </div>
     </section>
 
-    <!-- 03.2 ECOS -->
-    <section class="echo section-pad" id="echo" aria-labelledby="echo-title">
-      <div class="section-top"><span>03.2 / ECOS</span><span>WHAT STAYS</span></div>
-      <div class="echo-heading reveal"><p class="micro-label">HALLAZGO 001</p><h2 id="echo-title">Lo que sigue<br><em>ahí.</em></h2><p>Las plataformas no se hablan entre sí y, aun así, en las tres hay algo que no se ha ido. Casi todo cambia; algunos rastros resisten.</p></div>
+    <!-- 06C ECOS -->
+    <section class="echo section-pad part-cont" id="echo" aria-labelledby="echo-title">
+      <div class="echo-heading reveal"><p class="micro-label">06C · ECOS</p><h2 id="echo-title">Lo que sigue<br><em>ahí.</em></h2><p>Las plataformas no se hablan entre sí y, aun así, en las tres hay algo que no se ha ido. Casi todo cambia; algunos rastros resisten.</p></div>
       <div class="echo-grid" id="echo-grid"></div>
     </section>
 
@@ -351,9 +356,10 @@
     </div>
 
     <section class="archive section-pad" id="archive">
-      <div class="section-top"><span>04 / REFLECTION · Y TÚ</span><span>FRAGMENTS, NOT FACTS</span></div>
+      <div class="section-top"><span>07 / Y TÚ</span><span>TU TURNO</span></div>
       <div class="archive-heading reveal"><p class="micro-label">A PERSONAL DATA DIARY</p><h2>No todo lo que<br>queda <em><button class="word-trigger" type="button" data-note="Los datos hablan de acciones e intereses, pero no explican por completo quiénes somos.">nos define.</button></em></h2><p>Un archivo digital no es una biografía exacta. Es una colección de señales: algunas dicen mucho, otras se quedan en silencio. Ahora te toca a ti: ¿qué guardan de ti tus plataformas?</p></div>
-      <!-- 04 · Tu turno: los fragmentos preguntan al visitante (echo.js). Nada sale de su navegador. -->
+      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#your-year"><b>A</b>Tus respuestas</a><a href="#my-echo"><b>B</b>Tu eco</a><a href="#own-archive"><b>C</b>Empieza tu archivo</a></nav>
+      <!-- 07 · Tu turno: los fragmentos preguntan al visitante (echo.js). Nada sale de su navegador. -->
       <div class="your-year reveal" id="your-year">
         <p class="yy-q">Mi archivo empieza en <b>2021</b>. <em>¿Y el tuyo?</em></p>
         <div class="yy-chips" id="yy-chips" role="radiogroup" aria-label="Año en que empieza tu archivo digital"></div>
@@ -408,14 +414,6 @@
           <li><b>Instagram</b><span>Centro de cuentas → Tu información y permisos → Descargar tu información.</span><i>FORMATO JSON</i></li>
           <li><b>Pinterest</b><span>Configuración → Privacidad y datos → Solicitar tus datos.</span><i>LLEGA POR CORREO</i></li>
         </ol>
-      </div>
-    </section>
-
-    <section class="reflection section-pad" id="now">
-      <div class="section-top"><span>04.1 / WHO AM I NOW?</span><span>THE SELF IS IN PROGRESS</span></div>
-      <div class="reflection-layout">
-        <div class="reflection-number reveal">04.1<span>—</span></div>
-        <div class="reflection-content reveal"><p class="micro-label">UNA IDENTIDAD EN MOVIMIENTO</p><h2>Somos más que<br>nuestros <em>datos.</em></h2><p>Las plataformas conservan <button class="word-trigger" type="button" data-note="Una huella es una pista, no una explicación definitiva.">rastros</button>, pero no pueden guardar todos los matices de una experiencia. Entre lo que recuerdan y lo que olvidamos existe un espacio: ahí aparece la posibilidad de <button class="word-trigger" type="button" data-note="Mirar el pasado desde el presente cambia el significado de lo que encontramos.">reinterpretarnos.</button></p><div class="reflection-rule"><span>DATA ≠ IDENTITY</span><span>MEMORY ≠ HISTORY</span></div></div>
       </div>
     </section>
 

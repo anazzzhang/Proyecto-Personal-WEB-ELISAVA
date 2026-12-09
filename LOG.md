@@ -1,3 +1,16 @@
+## 2026-12-09 (2) — Web simplificada y ordenada en 7 capítulos (v1.5)
+
+- Petición de Ana: simplificar y organizar la web con apartados bien clasificados.
+- Estructura nueva, sin decimales: 01 La pregunta · 02 El archivo · 03 Escuchar (Spotify) · 04 Guardar (Pinterest) · 05 Mirar (Instagram) · 06 Reconstruir · 07 Y tú · Cierre.
+- Cada capítulo tiene un subíndice «En este capítulo» con sus partes (A, B, C…), y cada gráfico lleva la misma etiqueta (03A, 03B, 04A…).
+- Índice nuevo al final de 01 con los capítulos y una línea de qué hay en cada uno. El menú superior y el mapa lateral muestran los mismos 7 capítulos.
+- Reconstrucción, Ruleta y Ecos pasan a ser las partes A, B y C de un único capítulo (06).
+- Fuera: el interludio «remember?», la banda tipográfica «Lo que escuché, lo que guardé…» y la sección «Who am I now?» (repetía la idea del cierre y de 07). Se mantiene una sola banda tipográfica antes de 07.
+- Títulos de sección en español (antes mezclaban inglés y español).
+- Probado en escritorio (1440 y 1024, claro y oscuro) y móvil: sin enlaces rotos, sin scroll horizontal y sin errores de consola.
+
+---
+
 ## 2026-12-09 — Y tú: la web pasa el turno al visitante (v1.4)
 
 - Petición de Ana: que quien visita reflexione sobre su propio pasado, añadir algo innovador, quitar lo repetitivo y hacerlo más interactivo y visual.

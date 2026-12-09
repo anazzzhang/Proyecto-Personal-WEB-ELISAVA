@@ -72,7 +72,7 @@
   bind('sp-plays', nf.format(sp.totalPlays));
   bind('sp-partial', `${firstYear.year} empieza el ${fmtDate(sp.range[0])} y ${lastYear.year} termina el ${fmtDate(sp.range[1])}, fecha de la exportación: son años incompletos.`);
 
-  /* --- FIG 02.1A · Río de artistas (áreas apiladas, horas/mes) --- */
+  /* --- FIG 03B · Río de artistas (áreas apiladas, horas/mes) --- */
   const riverSeries = sp.river.filter(s => s.name !== 'Otros');
   // Tono fijo por entidad (nunca por rango); alterna claro/oscuro para separar vecinos.
   const TONES = [.92, .34, .74, .2, .58, .44, .84, .27];
@@ -143,7 +143,7 @@
   }
   register(riverNode, drawRiver);
 
-  /* --- FIG 02.1B · Tira de años + detalle --- */
+  /* --- FIG 03C · Tira de años + detalle --- */
   const strip = $('#year-strip'), detail = $('#year-detail');
   const maxH = Math.max(...sp.years.map(y => y.hours));
   const showYear = (y, btn) => {
@@ -169,7 +169,7 @@
     if (i === 0) showYear(y, b);
   });
 
-  /* --- FIG 02.1C · Mapa de calor hora × año --- */
+  /* --- FIG 03E · Mapa de calor hora × año --- */
   register($('#heat-chart'), node => {
     node.innerHTML = '';
     const W = node.clientWidth, rows = sp.hourMatrix, m = { t: 28, r: 4, b: 30, l: 48 };
@@ -241,7 +241,7 @@
   const pmKeys = Object.keys(pt.perMonth).sort();
   const ptMonths = monthRange(pmKeys[0], pmKeys[pmKeys.length - 1]);
 
-  /* --- FIG 02.2A · Pines por mes --- */
+  /* --- FIG 04A · Pines por mes --- */
   register($('#pins-chart'), node => {
     node.innerHTML = '';
     const W = node.clientWidth, H = W < 600 ? 230 : 290, m = { t: 34, r: 8, b: 28, l: 40 };
@@ -266,7 +266,7 @@
     sv('text', { x: right ? ax - 6 : ax + 6, y: m.t - 16, class: 'annot', 'text-anchor': right ? 'end' : 'start' }, svg).textContent = `${monthLabel(pk).toUpperCase()} · ${nf.format(vals[peak])} PINES · ${who[1]} EN ${who[0]}`;
   });
 
-  /* --- FIG 02.2B · Vida de cada tablero --- */
+  /* --- FIG 04B · Vida de cada tablero --- */
   register($('#boards-chart'), node => {
     node.innerHTML = '';
     const boards = pt.boards, W = Math.max(760, node.clientWidth), rowH = 22, m = { t: 24, r: 18, b: 8, l: 150 };
@@ -305,7 +305,7 @@
     row(ig.liked, 'ME GUSTA REGISTRADOS') +
     row(ig.advertisers, 'ANUNCIANTES CON LISTAS QUE COINCIDEN CON MI PERFIL');
 
-  /* --- FIG 02.3A · Múltiplos pequeños (cada fila con su escala, nunca doble eje) --- */
+  /* --- FIG 05B · Múltiplos pequeños (cada fila con su escala, nunca doble eje) --- */
   register($('#ig-chart'), node => {
     node.innerHTML = '';
     const series = [['liked', 'ME GUSTA', 'consumo'], ['saved', 'GUARDADOS', 'consumo'], ['stories', 'HISTORIAS', 'muestro']];
