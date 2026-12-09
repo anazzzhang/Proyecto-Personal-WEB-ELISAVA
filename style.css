@@ -1272,3 +1272,37 @@ html,body{overflow-x:clip}
 @media(max-width:800px){.hero-ring{right:-4vw;width:70vw;top:56%}.hero-ring .cr-tile{width:26%}}
 @media(max-width:800px){.hero-ring{right:-30vw;width:66vw;top:44%}}
 .hero .scroll-link,.hero .vertical-note{color:var(--ink)}
+
+/* ===================================================================
+   v2.7 — Las tres plataformas conectadas
+   =================================================================== */
+/* desfile: disco + tablero + cuentas, unidos por un hilo */
+.pd-item{flex-direction:row;align-items:center;gap:0;text-align:left}
+.pd-side{display:flex;flex-direction:column;gap:22px;margin-left:-2vw;padding-left:5vw;position:relative;width:min(24vw,340px);opacity:calc(.35 + var(--near) * .65);transition:opacity .3s}
+.pd-side:before{content:"";position:absolute;left:0;top:10%;bottom:10%;width:1px;background:var(--ink);opacity:.5}
+.pd-l{position:relative;display:flex;flex-direction:column;gap:4px}
+.pd-l:before{content:"";position:absolute;left:-5vw;top:.55em;width:calc(5vw - 10px);height:1px;background:var(--ink);opacity:.5}
+.pd-l:after{content:"";position:absolute;left:-5vw;top:calc(.55em - 3px);width:7px;height:7px;border-radius:50%;background:var(--ink);transform:translateX(-3px)}
+.pd-l i{font:8px var(--mono);font-style:normal;letter-spacing:.2em;color:var(--muted)}
+.pd-l b{font:italic 500 clamp(18px,1.7vw,26px)/1.15 var(--serif)}
+.pd-l:first-child b{font:800 clamp(20px,1.9vw,30px)/1 var(--display);font-style:normal;letter-spacing:-.04em}
+.pd-l em{font:9px var(--mono);font-style:normal;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.pd-dots{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0 2px;max-width:100%}
+.pd-dots i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.85}
+.pd-dots.ig i{width:5px;height:5px;opacity:.6}
+.pd-cap{display:none}
+.pd-track{gap:8vw}
+@media(max-width:800px){.pd-item{flex-direction:column;align-items:center}.pd-side{width:70vw;margin:22px 0 0;padding-left:0}.pd-side:before,.pd-l:before,.pd-l:after{display:none}.pd-disc{width:56vw}}
+/* el ritmo: tres contadores */
+.wr-trio{display:flex;gap:clamp(24px,5vw,80px);margin:-6px 0 30px;flex-wrap:wrap}
+.wr-trio p{margin:0;display:flex;align-items:baseline;gap:12px}
+.wr-c{font:800 clamp(36px,4.4vw,68px)/1 var(--display);letter-spacing:-.06em}
+.wr-trio i{font:italic 500 clamp(16px,1.5vw,22px) var(--serif)}
+/* juego: rondas de tableros */
+.gm-disc.is-board{background:var(--ink)}
+.gm-board{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--bg);text-align:center;padding:18%}
+.gm-board i{font:9px var(--mono);font-style:normal;letter-spacing:.24em;opacity:.7}
+.gm-board b{font:800 clamp(28px,3.4vw,54px)/.95 var(--display);letter-spacing:-.05em;word-break:break-word}
+.gm-board em{font:italic 500 18px var(--serif)}
+.gm-disc.is-board .gm-hole{display:none}
+.gm-disc.is-board .gm-shine{opacity:.35}

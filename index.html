@@ -14,18 +14,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2.6">
-  <script src="./data/echoes-data.js?v=2.6" defer></script>
-  <script src="./script.js?v=2.6" defer></script>
-  <script src="./data-views.js?v=2.6" defer></script>
-  <script src="./covers.js?v=2.6" defer></script>
-  <script src="./deck.js?v=2.6" defer></script>
-  <script src="./memory.js?v=2.6" defer></script>
-  <script src="./visual.js?v=2.6" defer></script>
-  <script src="./game.js?v=2.6" defer></script>
-  <script src="./portrait.js?v=2.6" defer></script>
-  <script src="./echo.js?v=2.6" defer></script>
-  <script src="./scroll.js?v=2.6" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2.8">
+  <script src="./data/echoes-data.js?v=2.8" defer></script>
+  <script src="./script.js?v=2.8" defer></script>
+  <script src="./data-views.js?v=2.8" defer></script>
+  <script src="./covers.js?v=2.8" defer></script>
+  <script src="./deck.js?v=2.8" defer></script>
+  <script src="./memory.js?v=2.8" defer></script>
+  <script src="./visual.js?v=2.8" defer></script>
+  <script src="./game.js?v=2.8" defer></script>
+  <script src="./portrait.js?v=2.8" defer></script>
+  <script src="./echo.js?v=2.8" defer></script>
+  <script src="./scroll.js?v=2.8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -97,11 +97,15 @@
         <p class="micro-label">EL TIEMPO QUE LES DI</p>
         <h2 id="ritmo-title">Cuánto tiempo<br><em>dejé en ellas.</em></h2>
       </div>
-      <div class="blk" data-plat="spotify">
+      <div class="blk">
       <!-- Dato de la autora: Spotify Wrapped 2026 (no viene de la exportación) -->
       <div class="wr-scrub" id="wr-scrub"><div class="wrapped" id="wrapped" data-minutes="72000" data-year="2026">
-        <p class="micro-label">03A · SOLO ESTE AÑO</p>
+        <p class="micro-label">03A · SOLO ESTE AÑO · SPOTIFY, PINTEREST E INSTAGRAM</p>
         <p class="wr-num"><span class="wr-count" id="wr-count">0</span><span class="wr-unit">minutos</span></p>
+        <div class="wr-trio" id="wr-trio">
+          <p><span class="wr-c" data-key="pins">0</span><i>pines en Pinterest</i></p>
+          <p><span class="wr-c" data-key="likes">0</span><i>me gusta en Instagram</i></p>
+        </div>
         <div class="wr-days" id="wr-days" aria-hidden="true"></div>
         <p class="wr-copy" id="wr-copy">50 días enteros de música.</p>
         <p class="data-note" id="wr-note">Dato de mi Spotify Wrapped 2026.</p>
@@ -117,11 +121,11 @@
         <p class="micro-label">DE QUIEN FUI A QUIEN SOY</p>
         <h2 id="cambio-title">Casi todo<br><em>cambió de forma.</em></h2>
       </div>
-      <div class="blk" data-plat="spotify">
+      <div class="blk">
       <!-- Desfile de discos: uno por año, se mueven y giran con el scroll (visual.js) -->
       <div class="parade" id="parade">
         <div class="pd-sticky">
-          <div class="chart-head"><p class="micro-label">04A · UN DISCO POR AÑO</p><span class="chart-hint">BAJA Y MIRA PASAR LOS AÑOS · PULSA UNO PARA PONERLO</span></div>
+          <div class="chart-head"><p class="micro-label">04A · UN AÑO, TRES HUELLAS</p><span class="chart-hint">BAJA Y MIRA PASAR LOS AÑOS · PULSA UNO PARA PONERLO</span></div>
           <div class="pd-track" id="pd-track"></div>
           <p class="pd-year" id="pd-year" aria-hidden="true"></p>
         </div>

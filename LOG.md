@@ -1,3 +1,13 @@
+## 2026-12-09 (14) — Spotify, Pinterest e Instagram conectados (v2.7)
+
+- Petición de Ana: conectar todo lo de Spotify, Pinterest e Instagram.
+- **04A · Un año, tres huellas:** en el desfile, cada año muestra el disco (Spotify) unido por un hilo al tablero más activo de ese año con sus pines en puntos (Pinterest, 1 punto ≈ 25 pines) y a las cuentas que empecé a seguir con un punto por cuenta (Instagram).
+- **03A · Solo este año:** junto a los 72.000 minutos se cuentan con el scroll los 460 pines y los 699 me gusta de 2026. Nota de fuentes: minutos del Wrapped; pines e Instagram de las exportaciones (Instagram de enero a septiembre).
+- **05 · Juega:** 4 rondas de discos y 2 de tableros de Pinterest («¿En qué año abrí este tablero?»), mezcladas. La respuesta es el año del primer pin del tablero.
+- Etiquetas de los bloques mixtos sin la marca de una sola plataforma. En móvil, el desfile centra cada año.
+
+---
+
 ## 2026-12-09 (13) — Portada sin el disco grande; los discos pequeños se mueven con el scroll (v2.6)
 
 - Petición de Ana: quitar el disco grande de la portada y que, al hacer scroll, se muevan los discos pequeños.

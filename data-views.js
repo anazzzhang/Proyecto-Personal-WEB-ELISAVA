@@ -81,7 +81,9 @@
     $('#wr-days').style.setProperty('--cols', Math.ceil(Math.max(...rows.map(r => r[1]))));
     $('#wr-days').innerHTML = rows.map(([y, n], r) => `<div class="wr-row"><span class="wr-y">${y}</span><span class="wr-cells">${Array.from({ length: Math.ceil(n) }, (_, i) => `<i style="--i:${i + r * 4};--fill:${Math.min(1, n - i).toFixed(2)}"></i>`).join('')}</span><span class="wr-d">${nf.format(Math.round(n))} días</span></div>`).join('');
     $('#wr-copy').textContent = `${nf.format(Math.round(days))} días enteros de música.`;
-    if (yW) $('#wr-note').textContent = `Spotify Wrapped ${wy}. Mi exportación (hasta el ${fmtDate(sp.range[1])}) suma ${nf.format(Math.round(yW.hours))} h.`;
+    const igMonths = Object.keys((D.instagram.monthly || {}).liked || {}).filter(k => k.startsWith(String(wy))).sort();
+    const mes = m => ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+m.slice(5) - 1];
+    if (yW) $('#wr-note').textContent = `Minutos: Spotify Wrapped ${wy}. Pines e Instagram: mis exportaciones${igMonths.length ? ` (Instagram de ${mes(igMonths[0])} a ${mes(igMonths.at(-1))})` : ''}.`;
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { wrEl.classList.add('lit'); o.disconnect(); } }), { threshold: .4 }).observe(wrEl);
   }
   bind('sp-partial', `${firstYear.year} empieza el ${fmtDate(sp.range[0])} y ${lastYear.year} termina el ${fmtDate(sp.range[1])}, fecha de la exportación: son años incompletos.`);

@@ -141,12 +141,21 @@
   const parade = document.getElementById('parade'), track = document.getElementById('pd-track'), yearEl = document.getElementById('pd-year');
   if (parade && track) {
     const recs = yearRecs;
+    const boardsIn = yr => pt.boards.map(b => [b, Object.entries(b.months || {}).filter(([k]) => k.startsWith(yr)).reduce((s, [, n]) => s + n, 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    const follow = Object.fromEntries((ig.followingPerYear || []).map(f => [f.year, f.n]));
+    const pinsY = Object.fromEntries((pt.perYear || []).map(p => [p.year, p.pins]));
+    const dots = (n, cls) => `<span class="pd-dots ${cls}">${'<i></i>'.repeat(Math.max(1, Math.min(48, n)))}</span>`;
     const discs = recs.map((r, i) => {
+      const yr = String(r.year), bs = boardsIn(yr), top = bs[0];
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'pd-item';
       b.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Ponerlo en el tocadiscos.`);
       b.innerHTML = `<span class="pd-disc"><span class="pd-art"></span><span class="pd-shine"></span><span class="pd-hole"></span></span>
-        <span class="pd-cap"><b>${r.year}</b><i>${esc(r.album)}</i><span>${esc(r.artist)}</span></span>`;
+        <span class="pd-side">
+          <span class="pd-l"><i>SPOTIFY</i><b>${esc(r.album)}</b><em>${esc(r.artist)}</em></span>
+          <span class="pd-l"><i>PINTEREST</i><b>${top ? esc(top[0].name) : '—'}</b>${dots(Math.round((pinsY[r.year] || 0) / 25), 'pin')}<em>${(pinsY[r.year] || 0).toLocaleString('es-ES')} pines</em></span>
+          <span class="pd-l"><i>INSTAGRAM</i><b>${follow[r.year] || 0} cuentas nuevas</b>${dots(follow[r.year] || 0, 'ig')}</span>
+        </span>`;
       paint(b.querySelector('.pd-art'), r);
       b.addEventListener('click', () => {
         document.getElementById('listening')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -160,8 +169,9 @@
       const r = parade.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      const span = track.scrollWidth - innerWidth * 0.5;
-      track.style.transform = `translate3d(${(innerWidth * 0.25 - p * span).toFixed(1)}px,0,0)`;
+      const w0 = discs[0].offsetWidth, wl = discs[discs.length - 1].offsetWidth;
+      const start = (innerWidth - w0) / 2, span = track.scrollWidth - w0 / 2 - wl / 2;
+      track.style.transform = `translate3d(${(start - p * span).toFixed(1)}px,0,0)`;
       const mid = innerWidth / 2;
       let best = null, bd = 1e9;
       discs.forEach((d, i) => {
@@ -223,10 +233,16 @@
   const scrub = document.getElementById('wr-scrub'), count = document.getElementById('wr-count'), wr = document.getElementById('wrapped');
   if (scrub && count && wr) {
     const total = +wr.dataset.minutes, nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+    const wy = String(wr.dataset.year);
+    const extra = {
+      pins: ((D.pinterest.perYear || []).find(p => String(p.year) === wy) || {}).pins || 0,
+      likes: Object.entries((D.instagram.monthly || {}).liked || {}).filter(([k]) => k.startsWith(wy)).reduce((s, [, n]) => s + n, 0),
+    };
     const draw = () => {
       const r = scrub.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const p = reduce ? 1 : Math.min(1, prog(scrub) * 1.15);
       count.textContent = nf.format(Math.round(total * p / 100) * 100);
+      document.querySelectorAll('#wr-trio .wr-c').forEach(c => { c.textContent = nf.format(Math.round((extra[c.dataset.key] || 0) * p)); });
       const rows = wr.querySelectorAll('.wr-row');
       rows.forEach((row, ri) => {
         const cells = row.querySelectorAll('.wr-cells i');
