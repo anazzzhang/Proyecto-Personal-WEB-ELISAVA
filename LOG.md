@@ -1,3 +1,12 @@
+## 2026-12-09 (16) — Interlineado adaptado a web (v3.1)
+
+- Petición de Ana: cuidar el interlineado para que esté bien adaptado a una web.
+- Revisión medida en escritorio (1440) y móvil (390) de todos los textos de varias líneas.
+- Escala aplicada: titulares grandes de varias líneas a 1–1,04 (antes entre 0,82 y 0,95; las tildes de «dejé», «también» o «qué» casi tocaban la línea de arriba); palabra única a 0,94; medianos a 1,15–1,32 (rasgos del retrato, «Un retrato posible», tableros, hashtags, verso de la banda, ahora a 1,3 en vez de 1,5); texto corrido a 1,5–1,7 con anchos máximos de 34–58 caracteres; etiquetas pequeñas que pasan a dos líneas en móvil a 1,6.
+- El título de la portada se mantiene cerrado (0,72) porque es una palabra por línea, sin tildes.
+
+---
+
 ## 2026-12-09 (15) — Una historia: scroll vertical y horizontal (v3.0)
 
 - Petición de Ana: jugar con el scroll horizontal y vertical, contar una historia.

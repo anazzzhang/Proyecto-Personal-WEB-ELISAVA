@@ -1355,3 +1355,36 @@ html,body{overflow-x:clip}
 .story-line p{margin:0;max-width:18ch;text-align:center;font:800 clamp(38px,5.4vw,88px)/.98 var(--display);letter-spacing:-.065em;transform:translateX(var(--x));opacity:var(--o);filter:blur(var(--b));will-change:transform,filter}
 .story-line p em{font-family:var(--serif);font-weight:500}
 .hs-panel h2{font-size:clamp(76px,10.5vw,180px)}
+
+/* ===================================================================
+   v3.1 — Interlineado para web: tildes con aire, párrafos legibles
+   Titulares de varias líneas ≥ 1; medianos 1.15–1.3; texto corrido 1.5–1.7.
+   =================================================================== */
+main h2,main h3{line-height:1}
+.sq-text{line-height:1.02}
+.story-line p{line-height:1.04}
+.hs-intro h2{line-height:1}
+.hs-panel h2{line-height:.94}            /* una sola palabra: puede ir más cerrado */
+.data-heading h2,.focus-head{line-height:1}
+.gm-q,.me-title,.portrait-head h2,.archive-heading h2,.traces-intro h2{line-height:1}
+.ending h2{line-height:.98}
+.gm-board b{line-height:1.02}
+.wr-num,.wr-trio p{line-height:1.05}
+/* medianos */
+.pd-l b{line-height:1.15}
+.pt-t{line-height:1.18}
+.oa-title{line-height:1.18}
+.yy-q{line-height:1.22}
+.k-verse{line-height:1.3}
+.pt-sum-text{line-height:1.32;max-width:34ch}
+.pt-read,.wr-copy,.pt-lead{line-height:1.4}
+.hs-boards{line-height:1.16}
+.hs-tags{line-height:1.12}
+/* texto corrido */
+.hero-foot>p{line-height:1.5}
+.gm-fb{line-height:1.55}
+.pt-more p{line-height:1.65;max-width:58ch}
+.privacy-note,.data-note,.deck-now{line-height:1.7}
+.ending-copy{line-height:1.5}
+.hs-panel.hs-intro h2{line-height:1}
+.micro-label,.chart-hint,.section-top span,.interaction-hint{line-height:1.6}
