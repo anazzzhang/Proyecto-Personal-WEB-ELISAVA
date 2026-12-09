@@ -1,3 +1,14 @@
+## 2026-12-09 (17) — Información al día (v3.2)
+
+- Petición de Ana: actualizar la información de la web que haga falta.
+- Ana ha subido el índice (`start_here.html`) de una descarga nueva de Instagram (diciembre 2021 – diciembre 2026, en HTML). Faltan los archivos de datos, así que aún no se puede incorporar. Queda pendiente.
+- **Corrección de precisión:** los 1.257 me gusta y los 364 guardados de Instagram corresponden solo a septiembre de 2025 – septiembre de 2026 (lo que cubre la exportación actual). Ahora se indica el periodo en el panel «Miré.» y en el rasgo «Alguien que mira mucho más de lo que muestra».
+- «Empieza tu propio archivo»: añadido «formato JSON» al paso de Instagram, porque la descarga en HTML no sirve para procesar los datos.
+- Metadatos para compartir (descripción y Open Graph) actualizados a la web actual.
+- **Documentación al día:** README (estado v3.2, tabla con la estructura en siete capítulos, archivos, privacidad, publicación) y CONTEXT (estructura narrativa actual y estado a 2026-12-09, con pendientes y fuentes de datos). Antes describían la versión de noviembre.
+
+---
+
 ## 2026-12-09 (16) — Interlineado adaptado a web (v3.1)
 
 - Petición de Ana: cuidar el interlineado para que esté bien adaptado a una web.

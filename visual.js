@@ -146,6 +146,10 @@
     const set = (k, v) => document.querySelectorAll(`[data-bind="${k}"]`).forEach(n => { n.textContent = v; });
     set('hs-hours', nf.format(Math.round(sp.totalHours))); set('hs-pins', nf.format(pt.totalPins));
     set('hs-posts', nf.format(ig.posts)); set('hs-likes', nf.format(ig.liked));
+    const lk = Object.keys((ig.monthly || {}).liked || {}).sort();
+    const mm = k => ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][+k.slice(5) - 1] + ' ' + k.slice(0, 4);
+    const igLabel = document.querySelector('[data-panel="instagram"] > .micro-label');
+    if (igLabel && lk.length) igLabel.textContent = `INSTAGRAM · ME GUSTA DE ${mm(lk[0])} A ${mm(lk.at(-1))}`;
     const silence = /jeonjungkook|^jk$|정국|방탄|bangtan|taehyung|jimin|army/i;
     const A = document.getElementById('hs-artists');
     sp.allTime.slice(0, 8).forEach((t, i) => {

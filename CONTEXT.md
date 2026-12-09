@@ -11,7 +11,7 @@ La documentación y el desarrollo deben permitir que otra persona entienda qué 
 - **Asignatura:** Proyecto Personal — WEB ELISAVA.
 - **Repositorio:** anazzzhang/Proyecto-Personal-WEB-ELISAVA.
 - **Rama principal:** main.
-- **Formato:** web narrativa de recorrido vertical, visual e interactiva.
+- **Formato:** web narrativa que alterna scroll vertical y horizontal, visual e interactiva.
 - **Herramienta de prototipado inicial:** Figma Desktop, marco de 1440 × 1024 px.
 
 ## Punto de partida conceptual
@@ -37,17 +37,17 @@ En sesiones anteriores se mencionaron métricas concretas de Pinterest. No publi
 - ¿Cómo influye el algoritmo en lo que vemos y en la imagen que construimos de nosotros mismos?
 - ¿Qué ocurre cuando una plataforma conserva solo una parte de nuestra historia?
 
-## Estructura narrativa explorada
-Esta estructura es un **mapa provisional**, no una secuencia cerrada:
-1. Introduction — presentar el proyecto y abrir la reflexión.
-2. Research question — formular la pregunta que guía el recorrido.
-3. Digital traces — introducir los rastros de Spotify, Pinterest e Instagram.
-4. References — situar el proyecto mediante referencias.
-5. Narrative — organizar los fragmentos y el recorrido autobiográfico.
-6. Findings — mostrar observaciones y relaciones encontradas.
-7. Project concept — sintetizar la idea y la intención de la web.
+## Estructura narrativa actual (v3.2, 2026-12-09)
+Tras varias iteraciones (siete scrolls provisionales → cuatro momentos del documento maestro → capítulos por plataforma → capítulos por temas), la web se organiza como una historia en siete capítulos:
+1. **La pregunta**: ¿y si las plataformas recordaran versiones de mí que yo ya he olvidado?
+2. **El archivo**: tres sitios donde dejé rastro (Spotify, Pinterest, Instagram), en scroll horizontal.
+3. **El ritmo**: cuánto tiempo les di este año.
+4. **Lo que cambió**: un año, tres huellas; tocadiscos; canciones olvidadas.
+5. **Juega**: ¿en qué año lo escuchaba?
+6. **El retrato**: lo que el archivo ve de mí y lo que no sabe.
+7. **Y tú**: el visitante reflexiona sobre su propio archivo.
 
-Cada apartado tiene una ficha en `documentacion/fichas-de-scroll.md`. Se podrá dividir, fusionar o reordenar cuando el prototipo y las pruebas lo pidan.
+Las fichas de cada cambio están en `documentacion/fichas-de-scroll.md`; el detalle, en `LOG.md`.
 
 ## Dirección de diseño
 - Construir una experiencia editorial y narrativa, no un dashboard de estadísticas.
@@ -71,14 +71,11 @@ En cada vuelta se registra qué se quería comprobar, qué se modificó, qué ev
 
 La documentación debe distinguir entre trabajo conceptual, prototipo, implementación y validación. Dos fichas pueden documentar trabajo conceptual ya realizado, pero no se deben presentar como pruebas de diseño o test de usuario si no existen esas evidencias.
 
-## Estado actual (2026-11-25)
-- **Confirmado:** concepto general, plataformas de rastros digitales e intención de una web larga.
-- **Provisional:** título de trabajo y secuencia de siete scrolls.
-- **Pendiente:** cerrar la pregunta de investigación, validar los contenidos de cada scroll, incorporar referencias verificadas, definir la dirección visual final y completar las fichas con evidencia real.
-- **Técnico:** existe una iteración responsive (v0.4) con dirección editorial monocromática, recorrido ampliado, composiciones gráficas abstractas para las plataformas, modo claro/oscuro, progreso de lectura, navegación activa, revelado al scroll, tarjetas interactivas y microinteracciones tipográficas en palabras y titulares, una luz ambiental que sigue el cursor en escritorio y desenfoque selectivo de algunos elementos gráficos como metáfora del olvido. Se mantienen las familias tipográficas de la iteración anterior. Es una propuesta implementada en código, todavía pendiente de revisión visual manual, pruebas y contraste con Figma. La luz de cursor y el desenfoque selectivo de la iteración v0.4 también están pendientes de comprobación en navegador.
-- **Estructura (2026-11-27):** la web sigue los cuatro momentos del documento maestro (`documentacion/documento-maestro.md`): pregunta, archivo, reconstrucción y reflexión. Iteración v0.6 con gráficos interactivos.
-- **Datos reales (2026-11-27):** iteración v0.5 con datos agregados de Spotify, Pinterest e Instagram generados por `herramientas/procesar_datos.py`, y una primera sección de hallazgos («Ecos»). Pendiente de revisión de la autora antes de fusionar en `main`. Las exportaciones en bruto no se suben al repositorio.
-- **Publicación:** GitHub Actions completó correctamente el workflow `Deploy static site to GitHub Pages` (ejecución 45506876303). Queda pendiente la comprobación visual manual de la URL pública en navegador.
+## Estado actual (2026-12-09)
+- **Confirmado:** título, concepto, estructura en siete capítulos, dirección visual (monocroma, formas de disco, tipografía grande, scroll que cuenta una historia) y datos reales agregados de las tres plataformas.
+- **Implementado y publicado:** v3.2 en GitHub Pages. Probado en escritorio (1440 y 1024 px, claro y oscuro) y móvil (390 px) con Playwright; reproducción de Spotify confirmada por la autora en su navegador.
+- **Pendiente:** test con usuarios externos; prueba en un móvil real; PDF final; datos de Instagram de 2021 a 2026 (la autora ha pedido una descarga nueva que cubre ese periodo; falta incorporarla); revisión por la autora de los textos de «Mi lectura» del retrato y de las frases de narradora.
+- **Fuentes de datos:** exportaciones de Spotify (historial ampliado, 27.08.2021–22.10.2026), Pinterest e Instagram (me gusta y guardados de 2025–2026; vistas de dos semanas de septiembre de 2026); «72.000 minutos» de Spotify Wrapped 2026, aportado por la autora.
 
 ## Criterios de evaluación del proceso
 - **Trazabilidad:** que se entienda la evolución.

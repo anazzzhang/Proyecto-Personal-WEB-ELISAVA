@@ -7,39 +7,56 @@ La propuesta explora cómo los rastros que dejamos en plataformas digitales part
 
 > Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.
 
-## Estado del proyecto
+## Estado del proyecto (2026-12-09 · v3.2)
 
-**Fase actual:** desarrollo de una segunda iteración visual y funcional. La estructura de scrolls sigue siendo provisional y la web no se considera terminada ni validada.
+**Publicada** en GitHub Pages: https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/
 
-El objetivo de esta entrega es hacer visible un proceso que se pueda seguir y repetir: documentar las decisiones, las iteraciones de cada scroll, las pruebas y los cambios entre diseño y desarrollo.
+La web es una historia que alterna scroll vertical y horizontal, hecha con datos reales y agregados de Spotify, Pinterest e Instagram. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
 
 ## Checklist de entrega
 
 - [x] Base documental: SOUL.md, CONTEXT.md, INSTRUCTIONS.md y LOG.md.
-- [x] Fichas de los dos primeros scrolls trabajados a nivel conceptual, con responsable de decisión y verificación; la validación visual y externa queda indicada como pendiente.
-- [x] Despliegue de GitHub Actions completado correctamente; queda la comprobación visual final de la URL en navegador.
+- [x] Fichas de loop de los scrolls trabajados, con quién decide y quién verifica.
+- [x] Web publicada en GitHub Pages con despliegue automático desde `main`.
+- [ ] Test con usuarios externos (pendiente).
 - [ ] PDF final con enlaces a la web y al repositorio.
+
+## Estructura actual de la web
+
+| | Capítulo | Scroll | Qué pasa |
+|---|---|---|---|
+| — | Portada | ↓ | Anillo de 18 vinilos con portadas reales; giran y se abren con el scroll. |
+| 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra; las portadas se desenfocan (se olvidan). |
+| 02 | El archivo | → horizontal | Cuatro paneles: «Tres sitios donde dejé rastro», Escuché (Spotify), Guardé (Pinterest), Miré (Instagram). |
+| 03 | El ritmo | ↓ fijo | 72.000 minutos (Spotify Wrapped 2026), pines y me gusta del año, contados con el scroll; días como puntos. |
+| 04 | Lo que cambió | → horizontal, ↓ | Un año, tres huellas: disco + tablero + cuentas por año; tocadiscos con música real; canciones que se quedaron atrás. |
+| 05 | Juega | — | «¿En qué año lo escuchaba?»: 6 rondas con discos y tableros. |
+| 06 | El retrato | ↓ | «Lo que el archivo ve de mí»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
+| 07 | Y tú | ↓ | El visitante responde, genera su disco descargable y una cápsula del tiempo (.ics). |
+
+Entre capítulos hay frases de narradora que entran con el scroll. Todo sigue la forma del disco (sin esquinas ni símbolos).
 
 ## Contenido del repositorio
 
-- `index.html`, `style.css`, `script.js`: prototipo narrativo responsive v0.2, con dirección editorial monocromática e interacciones; pendiente de revisión visual y contraste con Figma.
-- `SOUL.md`: criterio de colaboración, prioridades y rigor.
-- `CONTEXT.md`: brief, concepto, materiales y estado actual.
-- `INSTRUCTIONS.md`: procedimiento de trabajo y continuidad.
-- `LOG.md`: único registro cronológico de sesiones.
-- `documentacion/proceso.md`: metodología para documentar y repetir el proceso.
-- `documentacion/fichas-de-scroll.md`: fichas de loop de cada scroll.
-- `.github/workflows/pages.yml`: workflow para publicar el sitio con GitHub Pages.
-- `herramientas/procesar_datos.py`: convierte las exportaciones de Spotify, Pinterest e Instagram en `data/echoes-data.js` (solo agregados). Las exportaciones en bruto no se suben.
-- `data-views.js`: dibuja las secciones de datos reales.
-- `deck.js`: tocadiscos vintage de la Sala de escucha y disco de la portada.
-- `covers.js`: portadas de Spotify compartidas (tocadiscos, calendario, ruleta).
-- `memory.js`: calendario de discos (la ruleta ya no se usa en la página).
-- `visual.js`: anillo de portadas, archivo tipográfico en movimiento y desfile de discos.
+- `index.html`, `style.css`: estructura y estilos (los bloques de `style.css` están fechados por versión).
+- `script.js`: tema claro/oscuro, notas de palabras, etiqueta de plataforma y utilidades.
+- `scroll.js`: titulares que se enfocan, números de capítulo y mapa lateral del recorrido.
+- `visual.js`: anillo de portadas, pregunta que se ilumina, archivo horizontal, contador del año, desfile de años y frases de narradora. Reparte las portadas para que no se repitan.
+- `covers.js`: portadas de Spotify (oEmbed desde el navegador de quien visita; no se guardan en el repositorio).
+- `deck.js`: tocadiscos de la Sala de escucha (Spotify Embed).
+- `data-views.js`: datos y cifras calculados para varias secciones.
 - `game.js`: mini juego «¿En qué año lo escuchaba?».
-- `portrait.js`: «Lo que el archivo ve de mí», seis rasgos calculados desde los datos.
-- `echo.js`: «Tu eco», preguntas al visitante, su disco descargable y la cápsula del tiempo (.ics). Las respuestas no salen de su navegador.
-- `scroll.js`: efectos de scroll con luz y tipografía.
+- `portrait.js`: «Lo que el archivo ve de mí».
+- `echo.js`: «Tu eco»; las respuestas no salen del navegador del visitante.
+- `memory.js`: calendario de discos (código conservado; la sección ya no está en la página).
+- `data/echoes-data.js`: datos agregados generados por `herramientas/procesar_datos.py`.
+- `herramientas/generar_figma_svg.py`: frames SVG para Figma (de la versión de diciembre, anterior a la v3).
+- `SOUL.md`, `CONTEXT.md`, `INSTRUCTIONS.md`, `LOG.md`, `documentacion/`: proceso y fichas.
+- `.github/workflows/pages.yml`: publicación en GitHub Pages.
+
+## Privacidad
+
+Solo se publican cifras agregadas y nombres de tableros, artistas y etiquetas. Nunca se publican mensajes, contactos, nombres de otros usuarios, ubicaciones, búsquedas, fotos ni categorías publicitarias personales. Las exportaciones en bruto no se suben (`.gitignore`).
 
 ## Regenerar los datos
 
@@ -50,18 +67,6 @@ python3 herramientas/procesar_datos.py \
   --pinterest "RUTA/PINTEREST" \
   --instagram "RUTA/instagram-anazzzhang-FECHA"
 ```
-
-## Estructura de trabajo provisional
-
-1. Introduction
-2. Research question
-3. Digital traces
-4. References
-5. Narrative
-6. Findings
-7. Project concept
-
-Esta secuencia recoge la estructura que se ha explorado hasta ahora. No es todavía una arquitectura definitiva.
 
 ## Cómo seguir el proceso
 
@@ -77,7 +82,7 @@ Consulta [el proceso y las fichas de scroll](documentacion/proceso.md).
 
 ## Publicación
 
-El workflow de GitHub Actions está configurado para desplegar la carpeta raíz. La ejecución **Deploy static site to GitHub Pages** terminó correctamente (run 45506876303). Abre la URL de GitHub Pages para comprobar visualmente la carga y el comportamiento desde distintos dispositivos.
+Cada push a `main` lanza el workflow **Deploy static site to GitHub Pages**. Los archivos CSS y JS llevan `?v=` en `index.html` para evitar la caché del navegador; hay que subir la versión en cada cambio.
 
 ## Criterio de documentación
 

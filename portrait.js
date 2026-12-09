@@ -54,7 +54,12 @@
     },
     {
       t: 'Alguien que mira mucho más de lo que muestra.', p: [1, 1, 1],
-      proof: `${nf.format(ig.posts)} publicaciones frente a ${nf.format(ig.liked)} me gusta y ${nf.format(ig.saved)} guardados. ${nf.format(pt.totalPins)} imágenes en Pinterest. ${nf.format(Math.round(sp.totalHours))} horas escuchando.`,
+      proof: (() => {
+        const lk = Object.keys((ig.monthly || {}).liked || {}).sort();
+        const mes = k => ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+k.slice(5) - 1] + ' de ' + k.slice(0, 4);
+        const per = lk.length ? ` solo entre ${mes(lk[0])} y ${mes(lk.at(-1))}` : '';
+        return `${nf.format(ig.posts)} publicaciones en mi perfil frente a ${nf.format(ig.liked)} me gusta y ${nf.format(ig.saved)} guardados${per}. ${nf.format(pt.totalPins)} imágenes en Pinterest. ${nf.format(Math.round(sp.totalHours))} horas escuchando.`;
+      })(),
       read: 'Más espectadora que protagonista: casi todo lo que el archivo sabe de mí es lo que miré, no lo que dije.',
     },
     topTag && {
