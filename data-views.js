@@ -224,7 +224,7 @@
   /* --- Daylists con filtro por palabra --- */
   const dl = sp.daylists || [];
   const dlTitle = $('#daylist-title'), dlBtn = $('#daylist-btn'), dlTags = $('#daylist-tags');
-  if (dl.length) {
+  if (dl.length && dlTitle) {
     let pool = dl, idx = Math.floor(Math.random() * dl.length), active = null;
     const setCount = () => bind('sp-daylists', active ? `${pool.length} DAYLISTS CON «${esc(active.toUpperCase())}» · PULSA DE NUEVO PARA VER TODAS` : `${dl.length} NOMBRES DISTINTOS · ${fmtDate(sp.daylistRange[0])} — ${fmtDate(sp.daylistRange[1])}`);
     const show = () => {
@@ -312,8 +312,8 @@
   /* ============================================================== INSTAGRAM */
   const ig = D.instagram;
   const row = (n, label) => `<div><dt>${label}</dt><dd>${nf.format(n)}</dd></div>`;
-  $('#ledger-me').innerHTML = row(ig.posts, 'PUBLICACIONES EN MI PERFIL') + row(ig.stories, 'HISTORIAS (2025—2026)') + row(ig.saved, 'PUBLICACIONES GUARDADAS');
-  $('#ledger-them').innerHTML =
+  if ($('#ledger-me')) $('#ledger-me').innerHTML = row(ig.posts, 'PUBLICACIONES EN MI PERFIL') + row(ig.stories, 'HISTORIAS (2025—2026)') + row(ig.saved, 'PUBLICACIONES GUARDADAS');
+  if ($('#ledger-them')) $('#ledger-them').innerHTML =
     row(ig.postsViewed, `PUBLICACIONES QUE VI · ${fmtDate(ig.viewWindow[0])}—${fmtDate(ig.viewWindow[1])}`) +
     row(ig.videosWatched, 'VÍDEOS QUE VI · MISMAS DOS SEMANAS') +
     row(ig.liked, 'ME GUSTA REGISTRADOS') +
@@ -356,6 +356,7 @@
   /* ========================================================= RECONSTRUCCIÓN */
   const years = sp.years.map(y => y.year);
   const range = $('#recon-range'), ry = $('#recon-years'), grid = $('#recon-grid');
+  if (!range || !grid) return;
   range.max = years.length - 1;
   const follow = Object.fromEntries(ig.followingPerYear.map(f => [f.year, f.n]));
   const maxFollow = Math.max(...Object.values(follow));

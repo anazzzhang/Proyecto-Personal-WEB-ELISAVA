@@ -219,7 +219,7 @@ if (cursorLight && finePointer && !reduceMotion) {
 /* v1.7 · Hilo entre capítulos: al final de cada uno, una línea que se dibuja y lleva al siguiente */
 (() => {
   const chapters = [...document.querySelectorAll('section[id]')].filter(s => s.querySelector(':scope > .section-top'));
-  const symbols = { traces: '◉ ▦ ∞', ritmo: '◉ ▦ ∞', cambio: '◉ ▦', mirada: '∞ ◉', retrato: '◉ ▦ ∞', archive: '✳' };
+  const symbols = { traces: '◉ ▦ ∞', ritmo: '◉ ▦ ∞', cambio: '◉ ▦', juego: '?', retrato: '◉ ▦ ∞', archive: '✳' };
   chapters.forEach((sec, i) => {
     const next = chapters[i + 1];
     if (!next) return;

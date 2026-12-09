@@ -49,6 +49,7 @@
   const months = Object.keys(cal).sort();
   let mi = months.length - 1;                  // mes más reciente con datos
   const grid = $('#cal-grid'), detail = $('#cal-detail'), calBox = $('#cal');
+  if (!calBox) return;
   const light = lightField(calBox, () => grid.querySelectorAll('.cal-day'), () => Math.max(160, calBox.clientWidth * 0.28));
 
   function renderMonth() {

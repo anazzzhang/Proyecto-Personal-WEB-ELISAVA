@@ -14,17 +14,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2.1">
-  <script src="./data/echoes-data.js?v=2.1" defer></script>
-  <script src="./script.js?v=2.1" defer></script>
-  <script src="./data-views.js?v=2.1" defer></script>
-  <script src="./covers.js?v=2.1" defer></script>
-  <script src="./deck.js?v=2.1" defer></script>
-  <script src="./memory.js?v=2.1" defer></script>
-  <script src="./visual.js?v=2.2" defer></script>
-  <script src="./portrait.js?v=2.1" defer></script>
-  <script src="./echo.js?v=2.1" defer></script>
-  <script src="./scroll.js?v=2.1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2.3">
+  <script src="./data/echoes-data.js?v=2.3" defer></script>
+  <script src="./script.js?v=2.3" defer></script>
+  <script src="./data-views.js?v=2.3" defer></script>
+  <script src="./covers.js?v=2.3" defer></script>
+  <script src="./deck.js?v=2.3" defer></script>
+  <script src="./memory.js?v=2.3" defer></script>
+  <script src="./visual.js?v=2.3" defer></script>
+  <script src="./game.js?v=2.3" defer></script>
+  <script src="./portrait.js?v=2.3" defer></script>
+  <script src="./echo.js?v=2.3" defer></script>
+  <script src="./scroll.js?v=2.3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -38,7 +39,7 @@
       <a href="#traces"><b>02</b> Archivo</a>
       <a href="#ritmo"><b>03</b> Ritmo</a>
       <a href="#cambio"><b>04</b> Cambio</a>
-      <a href="#mirada"><b>05</b> Mirada</a>
+      <a href="#juego"><b>05</b> Juega</a>
       <a href="#retrato"><b>06</b> Retrato</a>
       <a href="#archive"><b>07</b> Y tú</a>
     </nav>
@@ -109,37 +110,6 @@
         <p class="wr-copy" id="wr-copy">50 días enteros de música.</p>
         <p class="data-note" id="wr-note">Dato de mi Spotify Wrapped 2026.</p>
       </div></div>
-      </div>
-
-      <div class="blk" data-plat="spotify">
-      <div class="data-split">
-        <figure class="chart-block heat reveal" id="c-heat">
-          <figcaption class="chart-head"><p class="micro-label">03B · LA HORA DE MI MÚSICA</p><span class="chart-hint">% DE LAS ESCUCHAS DE CADA AÑO</span></figcaption>
-          <div class="chart" id="heat-chart" role="img" aria-label="Porcentaje de escuchas por hora del día y año"></div>
-          <p class="night-copy">Poco a poco, la música se fue a la noche. <span data-bind="sp-night"></span></p>
-        </figure>
-
-      </div>
-      </div>
-
-      <div class="blk" data-plat="spotify">
-      <!-- Calendario: el álbum de cada día (memory.js) -->
-      <div class="cal-block reveal" id="cal-block">
-        <div class="chart-head"><p class="micro-label">03C · UN MES, UN DISCO CADA DÍA</p><span class="chart-hint">LLEVA LA LUZ POR LOS DÍAS · PULSA UNO</span></div>
-        <div class="cal" id="cal">
-          <div class="cal-top">
-            <button class="cal-nav" id="cal-prev" type="button" aria-label="Mes anterior">‹</button>
-            <span class="cal-year" id="cal-year"></span>
-            <button class="cal-nav" id="cal-next" type="button" aria-label="Mes siguiente">›</button>
-          </div>
-          <h3 class="cal-month" id="cal-month"></h3>
-          <p class="cal-summary" id="cal-summary"></p>
-          <div class="cal-week" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-          <div class="cal-grid" id="cal-grid" role="grid"></div>
-          <div class="cal-light" aria-hidden="true"></div>
-        </div>
-        <div class="cal-detail" id="cal-detail" aria-live="polite"></div>
-      </div>
       </div>
 
     </section>
@@ -215,41 +185,24 @@
       </div>
       </div>
 
-      <div class="blk blk-recon">
-      <div class="chart-head reveal" id="c-versions"><p class="micro-label">04D · VERSIONES DE MÍ · ◉ ▦ ∞ EL MISMO AÑO</p><span class="chart-hint">ELIGE UN AÑO · MIRA QUÉ SE QUEDA Y QUÉ SE VA</span></div>
-      <div class="recon-control reveal">
-        <input type="range" id="recon-range" min="0" max="5" step="1" value="0" aria-label="Año">
-        <div class="recon-years" id="recon-years"></div>
-      </div>
-      <div class="recon-grid reveal" id="recon-grid" aria-live="polite"></div>
-      </div>
-
     </section>
 
-    <!-- 05 CÓMO ME VEN -->
-    <section class="data-scroll section-pad" id="mirada" aria-labelledby="mirada-title">
-      <div class="section-top"><span>05 / CÓMO ME VEN</span><span>LO QUE MUESTRO Y LO QUE LEEN DE MÍ · ∞ ◉</span></div>
-      <div class="data-heading reveal">
-        <p class="micro-label">LA MIRADA DEL ALGORITMO</p>
-        <h2 id="mirada-title">Publico poco.<br><em>Miro mucho.</em></h2>
+    <!-- 05 JUEGA: ¿de qué año soy? (game.js) -->
+    <section class="game section-pad" id="juego" aria-labelledby="juego-title">
+      <div class="section-top"><span>05 / JUEGA</span><span>¿QUIÉN ERA YO?</span></div>
+      <div class="gm" id="gm">
+        <div class="gm-stage">
+          <div class="gm-disc" id="gm-disc"><span class="gm-art" id="gm-art"></span><span class="gm-shine"></span><span class="gm-hole"></span></div>
+          <span class="gm-flash" id="gm-flash" aria-hidden="true"></span>
+        </div>
+        <div class="gm-side">
+          <p class="micro-label" id="gm-round">RONDA 1 / 6</p>
+          <h2 class="gm-q" id="juego-title">¿En qué año<br><em>lo escuchaba?</em></h2>
+          <div class="gm-years" id="gm-years" role="group" aria-label="Elige un año"></div>
+          <p class="gm-fb" id="gm-fb" aria-live="polite"></p>
+          <div class="gm-foot"><span class="gm-dots" id="gm-dots" aria-hidden="true"></span><button type="button" class="gm-next" id="gm-next" hidden>SIGUIENTE →</button></div>
+        </div>
       </div>
-      <div class="blk" data-plat="instagram">
-      <div class="ledger reveal" id="c-ledger">
-        <div class="ledger-col"><p class="micro-label">05A · LO QUE YO MUESTRO</p><dl id="ledger-me"></dl></div>
-        <div class="ledger-col ledger-them"><p class="micro-label">LO QUE INSTAGRAM REGISTRA</p><dl id="ledger-them"></dl></div>
-      </div>
-      </div>
-
-      <div class="blk" data-plat="spotify">
-      <div class="daylist reveal" id="c-daylist">
-        <p class="micro-label">05B · ASÍ ME NOMBRA EL ALGORITMO · DAYLISTS DE SPOTIFY</p>
-        <p class="daylist-title" id="daylist-title" aria-live="polite"></p>
-        <div class="daylist-tags" id="daylist-tags" role="group" aria-label="Filtrar por palabra"></div>
-        <div class="daylist-foot"><button class="daylist-btn" id="daylist-btn" type="button">OTRA VERSIÓN DE MÍ ↻</button><span id="daylist-count" data-bind="sp-daylists"></span></div>
-      </div>
-      </div>
-
-      <div class="question-algo reveal"><p class="micro-label">LA PREGUNTA</p><p>¿La imagen que el algoritmo tiene de mí coincide realmente con quién soy?</p></div>
     </section>
 
     <!-- 06 EL RETRATO: lo que el archivo ve de mí (portrait.js) -->

@@ -1,3 +1,13 @@
+## 2026-12-09 (10) — Mini juego y menos información (v2.3)
+
+- Petición de Ana: demasiada información; crear algún mini juego interactivo.
+- **05 · Juega: «¿En qué año lo escuchaba?»** (`game.js`). Una portada entra girando y quien visita elige un año (2021–2026), también con las teclas 1–6. Si acierta, el disco se ilumina en blanco; si falla, pierde el color, tiembla y se marca el año correcto. Son 6 rondas con artistas distintos, puntuación con puntos y una frase final («Me conoces mejor que mi propio archivo», «Quien fui también es una desconocida»…). Se puede jugar otra vez con portadas nuevas.
+- Respuestas sacadas de los datos: el año del álbum entre mis más escuchados (`spotify.albums`) o su mes pico (`spotify.wheel`). Si un álbum fue importante en dos años, valen los dos.
+- **Fuera por exceso de información:** «La hora» y «Un disco cada día» (03), «Versiones de mí» (04) y todo «Cómo me ven» (05: registro de Instagram, daylists y pregunta del algoritmo). Las etiquetas de daylists y los hashtags siguen en el archivo tipográfico de 02.
+- Scripts protegidos para cuando falten esos bloques.
+
+---
+
 ## 2026-12-09 (9) — Portadas sin repetir (v2.2)
 
 - Petición de Ana: usar álbumes distintos, que no sea tan repetitivo.
