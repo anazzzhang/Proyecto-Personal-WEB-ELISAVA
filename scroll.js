@@ -108,7 +108,7 @@
   document.querySelectorAll('section .section-top').forEach(top => {
     const sec = top.closest('section');
     const label = (top.querySelector('span')?.textContent || '').split('/')[0].trim();
-    if (!label || sec.querySelector(':scope > .ghost-num') || sec.querySelector('.reflection-number, .question-index, .big-index')) return;
+    if (!label || sec.querySelector(':scope > .ghost-num') || sec.querySelector('.reflection-number, .question-index, .big-index, .plat-banner')) return;
     const g = document.createElement('span');
     g.className = 'ghost-num'; g.setAttribute('aria-hidden', 'true'); g.textContent = label;
     sec.classList.add('ghost-host');

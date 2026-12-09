@@ -967,3 +967,32 @@ html,body{overflow-x:clip}
   .sub-index:before{display:none}
   .sub-index a{flex:none}
 }
+
+/* ===================================================================
+   v1.6 — Cada capítulo dice de qué plataforma viene
+   =================================================================== */
+#sound{--plat:"◉ SPOTIFY · "}#images{--plat:"▦ PINTEREST · "}#feed{--plat:"∞ INSTAGRAM · "}
+[data-plat] .chart-head .micro-label:before,[data-plat] .forgotten-head .micro-label:before,[data-plat] .daylist>.micro-label:before,[data-plat] .ledger-col .micro-label:before,[data-plat] .tags .micro-label:before{content:var(--plat);color:var(--ink);font-weight:600}
+.sub-index[data-label]:before{content:attr(data-label)}
+
+.plat-banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:clamp(14px,2vw,30px);margin:2vh 0 9vh;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.pb-sym{font:300 clamp(48px,7vw,110px)/.8 var(--display);transform:translateY(4px)}
+.pb-name{font:800 clamp(64px,12vw,200px)/.78 var(--display);letter-spacing:-.075em;white-space:nowrap}
+.pb-meta{font:9px/1.8 var(--mono);letter-spacing:.16em;color:var(--muted);text-align:right;padding-bottom:6px}
+[data-plat="pinterest"] .pb-sym{letter-spacing:-.1em}
+
+.toc span{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.toc-plat{font:500 10px var(--mono);font-style:normal;letter-spacing:.16em;border:1px solid currentColor;padding:5px 9px;border-radius:999px;transform:translateY(-6px)}
+
+/* etiqueta fija lateral: indica en qué plataforma estás */
+.plat-tag{position:fixed;right:18px;top:50%;z-index:40;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font:9px var(--mono);letter-spacing:.3em;display:flex;align-items:center;gap:14px;padding:16px 8px;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .6s var(--ease-soft)}
+.plat-tag.show{opacity:1}
+.plat-tag b{font-size:16px;font-weight:400;writing-mode:horizontal-tb;transform:rotate(180deg)}
+
+@media(max-width:700px){
+  .plat-banner{grid-template-columns:auto minmax(0,1fr);row-gap:12px}
+  .pb-meta{grid-column:1/-1;text-align:left}
+  .pb-name{font-size:clamp(40px,12.5vw,90px)}
+  .plat-tag{top:auto;bottom:16px;right:12px;transform:none;writing-mode:horizontal-tb;padding:8px 12px;font-size:8px;gap:8px;letter-spacing:.2em;border-radius:999px}
+  .plat-tag b{transform:none;font-size:12px}
+}

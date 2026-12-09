@@ -1,3 +1,14 @@
+## 2026-12-09 (3) — Cada capítulo dice de qué plataforma viene (v1.6)
+
+- Petición de Ana: que se entienda que 03, 04 y 05 son apartados de plataformas distintas.
+- Rótulo grande al inicio de cada capítulo con símbolo propio: ◉ SPOTIFY (disco), ▦ PINTEREST (cuadrícula de tableros), ∞ INSTAGRAM (feed infinito).
+- Etiqueta fija en el lateral (abajo en móvil) que indica en qué plataforma estás mientras recorres el capítulo.
+- Cada gráfico y el subíndice llevan delante la plataforma («▦ PINTEREST · 04B · …»).
+- Menú superior: 03 Spotify · 04 Pinterest · 05 Instagram. El índice muestra una etiqueta con la plataforma.
+- Se oculta el número gigante de fondo en estos tres capítulos para que no choque con el rótulo.
+
+---
+
 ## 2026-12-09 (2) — Web simplificada y ordenada en 7 capítulos (v1.5)
 
 - Petición de Ana: simplificar y organizar la web con apartados bien clasificados.

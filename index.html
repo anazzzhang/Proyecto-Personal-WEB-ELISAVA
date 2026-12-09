@@ -14,15 +14,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=1.5">
-  <script src="./data/echoes-data.js?v=1.5" defer></script>
-  <script src="./script.js?v=1.5" defer></script>
-  <script src="./data-views.js?v=1.5" defer></script>
-  <script src="./covers.js?v=1.5" defer></script>
-  <script src="./deck.js?v=1.5" defer></script>
-  <script src="./memory.js?v=1.5" defer></script>
-  <script src="./echo.js?v=1.5" defer></script>
-  <script src="./scroll.js?v=1.5" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.6">
+  <script src="./data/echoes-data.js?v=1.6" defer></script>
+  <script src="./script.js?v=1.6" defer></script>
+  <script src="./data-views.js?v=1.6" defer></script>
+  <script src="./covers.js?v=1.6" defer></script>
+  <script src="./deck.js?v=1.6" defer></script>
+  <script src="./memory.js?v=1.6" defer></script>
+  <script src="./echo.js?v=1.6" defer></script>
+  <script src="./scroll.js?v=1.6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -34,9 +34,9 @@
     <nav aria-label="Navegación principal">
       <a href="#question"><b>01</b> Pregunta</a>
       <a href="#traces"><b>02</b> Archivo</a>
-      <a href="#sound"><b>03</b> Escuchar</a>
-      <a href="#images"><b>04</b> Guardar</a>
-      <a href="#feed"><b>05</b> Mirar</a>
+      <a href="#sound"><b>03</b> Spotify</a>
+      <a href="#images"><b>04</b> Pinterest</a>
+      <a href="#feed"><b>05</b> Instagram</a>
       <a href="#reconstruction"><b>06</b> Reconstruir</a>
       <a href="#archive"><b>07</b> Y tú</a>
     </nav>
@@ -94,9 +94,9 @@
         <p class="micro-label">ÍNDICE</p>
         <ol>
           <li><a href="#traces"><b>02</b><span>El archivo</span><i>Tres plataformas, tres maneras de recordar.</i></a></li>
-          <li><a href="#sound"><b>03</b><span>Escuchar</span><i>Spotify: tocadiscos, años, calendario y canciones olvidadas.</i></a></li>
-          <li><a href="#images"><b>04</b><span>Guardar</span><i>Pinterest: lo que guardé y cómo cambió mi mirada.</i></a></li>
-          <li><a href="#feed"><b>05</b><span>Mirar</span><i>Instagram: lo que muestro frente a lo que registra.</i></a></li>
+          <li><a href="#sound"><b>03</b><span>Escuchar <em class="toc-plat">◉ SPOTIFY</em></span><i>Tocadiscos, años, calendario y canciones olvidadas.</i></a></li>
+          <li><a href="#images"><b>04</b><span>Guardar <em class="toc-plat">▦ PINTEREST</em></span><i>Lo que guardé y cómo cambió mi mirada.</i></a></li>
+          <li><a href="#feed"><b>05</b><span>Mirar <em class="toc-plat">∞ INSTAGRAM</em></span><i>Lo que muestro frente a lo que registra.</i></a></li>
           <li><a href="#reconstruction"><b>06</b><span>Reconstruir</span><i>Juntar las piezas: versiones de mí, ruleta y ecos.</i></a></li>
           <li><a href="#archive"><b>07</b><span>Y tú</span><i>Tu turno: responde y llévate tu propio eco.</i></a></li>
         </ol>
@@ -150,8 +150,9 @@
 
 
     <!-- 03 ESCUCHAR · SPOTIFY — datos reales (data/echoes-data.js) -->
-    <section class="data-scroll sound section-pad" id="sound" aria-labelledby="sound-title">
-      <div class="section-top"><span>03 / ESCUCHAR</span><span>SPOTIFY · <span data-bind="sp-range"></span></span></div>
+    <section class="data-scroll sound section-pad" id="sound" data-plat="spotify" aria-labelledby="sound-title">
+      <div class="section-top"><span>03 / ESCUCHAR · SPOTIFY</span><span>SPOTIFY · <span data-bind="sp-range"></span></span></div>
+      <div class="plat-banner reveal" aria-hidden="true"><span class="pb-sym">◉</span><b class="pb-name">SPOTIFY</b><span class="pb-meta">CAPÍTULO 03 · LO QUE ESCUCHABA<br>2021 — 2026 · HISTORIAL DE ESCUCHAS</span></div>
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE ESCUCHABA Y SENTÍA</p>
         <h2 id="sound-title"><span class="count" data-count="sp-hours">0</span> horas<br><em>de mí sonando.</em></h2>
@@ -159,7 +160,7 @@
       </div>
 
 
-      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#listening"><b>A</b>Sala de escucha</a><a href="#c-river"><b>B</b>Río de voces</a><a href="#c-years"><b>C</b>Seis años</a><a href="#cal-block"><b>D</b>Un disco cada día</a><a href="#c-heat"><b>E</b>La hora</a><a href="#c-forgotten"><b>F</b>Lo olvidado</a><a href="#c-daylist"><b>G</b>Cómo me nombra</a></nav>
+      <nav class="sub-index reveal" data-label="◉ SPOTIFY · EN ESTE CAPÍTULO" aria-label="En este capítulo de Spotify"><a href="#listening"><b>A</b>Sala de escucha</a><a href="#c-river"><b>B</b>Río de voces</a><a href="#c-years"><b>C</b>Seis años</a><a href="#cal-block"><b>D</b>Un disco cada día</a><a href="#c-heat"><b>E</b>La hora</a><a href="#c-forgotten"><b>F</b>Lo olvidado</a><a href="#c-daylist"><b>G</b>Cómo me nombra</a></nav>
 
       <!-- 03A SALA DE ESCUCHA — tocadiscos (deck.js) -->
       <div class="listen reveal" id="listening">
@@ -269,14 +270,15 @@
     </section>
 
     <!-- 04 GUARDAR · PINTEREST -->
-    <section class="data-scroll images section-pad" id="images" aria-labelledby="images-title">
-      <div class="section-top"><span>04 / GUARDAR</span><span>PINTEREST</span></div>
+    <section class="data-scroll images section-pad" id="images" data-plat="pinterest" aria-labelledby="images-title">
+      <div class="section-top"><span>04 / GUARDAR · PINTEREST</span><span>PINES Y TABLEROS</span></div>
+      <div class="plat-banner reveal" aria-hidden="true"><span class="pb-sym">▦</span><b class="pb-name">PINTEREST</b><span class="pb-meta">CAPÍTULO 04 · LO QUE GUARDABA<br>2021 — 2026 · PINES Y TABLEROS</span></div>
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE ME INSPIRABA E IMAGINABA</p>
         <h2 id="images-title"><span class="count" data-count="pt-pins">0</span> imágenes<br><em>que quise conservar.</em></h2>
         <p>Mi exportación no guarda las imágenes, solo su rastro: un tablero, una fecha, el gesto de guardar. Lo que queda no es lo que vi, sino la forma de mi mirada.</p>
       </div>
-      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#c-pins"><b>A</b>Mes a mes</a><a href="#c-boards"><b>B</b>La vida de cada tablero</a></nav>
+      <nav class="sub-index reveal" data-label="▦ PINTEREST · EN ESTE CAPÍTULO" aria-label="En este capítulo de Pinterest"><a href="#c-pins"><b>A</b>Mes a mes</a><a href="#c-boards"><b>B</b>La vida de cada tablero</a></nav>
       <figure class="chart-block reveal" id="c-pins">
         <figcaption class="chart-head"><p class="micro-label">04A · LO QUE GUARDÉ, MES A MES</p><span class="chart-hint">ACERCA EL CURSOR A UN MES</span></figcaption>
         <div class="chart" id="pins-chart" role="img" aria-label="Pines guardados por mes entre 2021 y 2026"></div>
@@ -292,14 +294,15 @@
     </section>
 
     <!-- 05 MIRAR · INSTAGRAM -->
-    <section class="data-scroll feed section-pad" id="feed" aria-labelledby="feed-title">
-      <div class="section-top"><span>05 / MIRAR</span><span>INSTAGRAM</span></div>
+    <section class="data-scroll feed section-pad" id="feed" data-plat="instagram" aria-labelledby="feed-title">
+      <div class="section-top"><span>05 / MIRAR · INSTAGRAM</span><span>ACTIVIDAD Y ALGORITMO</span></div>
+      <div class="plat-banner reveal" aria-hidden="true"><span class="pb-sym">∞</span><b class="pb-name">INSTAGRAM</b><span class="pb-meta">CAPÍTULO 05 · LO QUE MIRABA<br>ME GUSTA, GUARDADOS E HISTORIAS</span></div>
       <div class="data-heading reveal">
         <p class="micro-label">LO QUE CONSUMÍA Y LO QUE EL ALGORITMO INTERPRETABA DE MÍ</p>
         <h2 id="feed-title">Publico poco.<br><em>Miro mucho.</em></h2>
         <p>Mi perfil casi no habla. Lo que Instagram recuerda de mí no es lo que publico, sino lo que miro, lo que guardo y lo que me gusta.</p>
       </div>
-      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#c-ledger"><b>A</b>Lo que muestro, lo que registra</a><a href="#c-ig"><b>B</b>Mes a mes</a><a href="#c-tags"><b>C</b>Hashtags</a></nav>
+      <nav class="sub-index reveal" data-label="∞ INSTAGRAM · EN ESTE CAPÍTULO" aria-label="En este capítulo de Instagram"><a href="#c-ledger"><b>A</b>Lo que muestro, lo que registra</a><a href="#c-ig"><b>B</b>Mes a mes</a><a href="#c-tags"><b>C</b>Hashtags</a></nav>
       <div class="ledger reveal" id="c-ledger">
         <div class="ledger-col"><p class="micro-label">05A · LO QUE YO MUESTRO</p><dl id="ledger-me"></dl></div>
         <div class="ledger-col ledger-them"><p class="micro-label">LO QUE INSTAGRAM REGISTRA</p><dl id="ledger-them"></dl></div>

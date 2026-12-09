@@ -195,3 +195,24 @@ if (cursorLight && finePointer && !reduceMotion) {
     document.body.classList.add('cursor-active');
   });
 }
+
+/* v1.6 · Etiqueta fija con la plataforma del capítulo que se está recorriendo */
+(() => {
+  const secs = [...document.querySelectorAll('section[data-plat]')];
+  if (!secs.length) return;
+  const info = { spotify: ['◉', 'SPOTIFY'], pinterest: ['▦', 'PINTEREST'], instagram: ['∞', 'INSTAGRAM'] };
+  const tag = document.createElement('div');
+  tag.className = 'plat-tag'; tag.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tag);
+  let cur = null;
+  const update = () => {
+    const mid = innerHeight * .5;
+    const sec = secs.find(s => { const r = s.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
+    const banner = sec && sec.querySelector('.plat-banner');
+    const show = !!sec && (!banner || banner.getBoundingClientRect().bottom < 0);
+    if (sec && sec.id !== cur) { cur = sec.id; const [sym, name] = info[sec.dataset.plat] || ['', '']; tag.innerHTML = `<b>${sym}</b><span>${name}</span>`; }
+    tag.classList.toggle('show', show);
+  };
+  addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  addEventListener('resize', update); update();
+})();
