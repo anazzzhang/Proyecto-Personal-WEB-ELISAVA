@@ -60,14 +60,13 @@
     const filled = answers.filter(a => a[1].trim()).length + (state.year ? 1 : 0);
     const bg = dark() ? '#141414' : '#F2F1EC', ink = dark() ? '#F1F1ED' : '#111111';
     ctx.clearRect(0, 0, W, W);
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W);
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(C, C, C - 4, 0, Math.PI * 2); ctx.fill();  // funda redonda: fuera del círculo, transparente
     // funda: marco fino y título
-    ctx.strokeStyle = ink; ctx.globalAlpha = .35; ctx.lineWidth = 1.5; ctx.strokeRect(40, 40, W - 80, W - 80); ctx.globalAlpha = 1;
+    ctx.strokeStyle = ink; ctx.globalAlpha = .35; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(C, C, C - 36, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.fillStyle = ink; ctx.font = '500 20px "DM Mono", monospace'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('MI ECO', 76, 96);
-    ctx.textAlign = 'right'; ctx.fillText(`${state.year || '····'} — ${now}`, W - 76, 96); ctx.textAlign = 'left';
+    ctx.textAlign = 'center'; ctx.fillText(`MI ECO · ${state.year || '····'} — ${now}`, C, 118); ctx.textAlign = 'left';
     // vinilo
-    const R = 360, cy = C + 30;
+    const R = 350, cy = C + 10;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
     ctx.beginPath(); ctx.arc(C, cy, R, 0, Math.PI * 2); ctx.fillStyle = '#0c0c0c'; ctx.fill(); ctx.restore();
@@ -95,7 +94,7 @@
     ctx.beginPath(); ctx.arc(C, cy, 7, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
     // pie
     ctx.fillStyle = ink; ctx.globalAlpha = .6; ctx.font = '500 16px "DM Mono", monospace';
-    ctx.fillText('ECHOES OF WHO I WAS · ANAZZZHANG.GITHUB.IO/PROYECTO-PERSONAL-WEB-ELISAVA', C, W - 64);
+    ctx.fillText('ECHOES OF WHO I WAS', C, W - 96);
     ctx.globalAlpha = 1; ctx.textAlign = 'left';
     // texto lateral
     copy.textContent = filled === 0 ? 'Responde y tu disco aparecerá.'

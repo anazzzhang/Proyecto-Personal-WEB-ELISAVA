@@ -1219,3 +1219,37 @@ html,body{overflow-x:clip}
 .gm.done .gm-years{opacity:.25}
 @media(max-width:800px){.gm{grid-template-columns:1fr}.gm-disc{width:72vw}}
 @media(prefers-reduced-motion:reduce){.gm-disc,.gm-disc.in{animation:none}}
+
+/* ===================================================================
+   v2.4 — Todo sigue la forma del disco: fuera las esquinas
+   =================================================================== */
+/* portadas como pequeños vinilos */
+.cr-tile,.sq-tile,.ta-thumb,.ta-peek img,.ta-peek b,.sl-cover,.cv-art,.v-art{border-radius:50%}
+.cr-tile:after,.sq-tile:after,.ta-thumb.has-cover:after{content:"";position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px rgba(255,255,255,.35);z-index:2}
+.cr-tile,.sq-tile{box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
+.cr-tile:before,.sq-tile:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,0,0,.12) 0 1px,transparent 1px 4px),conic-gradient(from 40deg,transparent 0 12%,rgba(255,255,255,.25) 16%,transparent 22%);mix-blend-mode:screen;z-index:1;pointer-events:none}
+.ta-peek{border-radius:28px;width:200px}
+.ta-peek img,.ta-peek b{width:100%}
+/* días de los 72.000 minutos: puntos */
+.wr-cells i{border-radius:50%}
+/* botones como píldoras */
+.theme-toggle,.me-btn,.gm-next,.gm-y,.tt-start,.deck-sound,.hr-cta,.daylist-btn,.cal-nav,.wheel-spin{border-radius:999px}
+.gm-y{padding:16px 0}
+/* tarjetas y paneles con esquinas de disco */
+.q-card,.oa-steps li,.vu,.listen-side .vu,.deck-embed,.pt-sum{border-radius:36px}
+.q-card{padding:28px}
+.oa-steps li{padding:24px}
+.my-echo .me-stage canvas{border-radius:50%;background:transparent}
+.plat-tag{border-radius:999px;padding:14px 8px}
+.type-archive{border-radius:0}
+/* gráficos decorativos: de rejilla a anillos */
+.grid-mini{background:repeating-radial-gradient(circle,transparent 0 10px,var(--ink) 10px 11px);transform:none;border-radius:50%}
+.wave-mini{border-radius:50%}
+.pt-dot{border-radius:50%}
+.gm-dots i{border-radius:50%}
+.tt-plinth{border-radius:40px}
+.q-card{min-height:320px}
+.q-card .q-ask{margin-top:auto;position:relative;z-index:1}
+.q-card .q-input{position:relative;z-index:1}
+.q-card .fragment-graphic{top:16%;right:8%;width:42%;height:46%;opacity:.28}
+@media(max-width:900px){.q-card{min-height:280px}}

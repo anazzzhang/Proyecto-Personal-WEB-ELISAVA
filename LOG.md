@@ -1,3 +1,13 @@
+## 2026-12-09 (11) — Formas redondas, como los discos (v2.4)
+
+- Petición de Ana: cambiar las formas cuadradas por redondas y seguir la forma de los discos.
+- Portadas del anillo, de la pregunta y de las filas de nombres convertidas en pequeños vinilos: círculo, surcos, brillo y agujero central. También son circulares las fundas de la caja del tocadiscos y la vista previa al pasar por encima.
+- Días de los 72.000 minutos como puntos; botones (tema, juego, tocadiscos, tu eco) como píldoras; tarjetas de preguntas, pasos, vúmetro, panel del tocadiscos y resumen del retrato con esquinas de 36–40 px.
+- **Tu eco** se dibuja dentro de un círculo y el PNG descargado es redondo, con las esquinas transparentes. Los textos se centran y el pie se acorta.
+- Gráfico decorativo de rejilla sustituido por anillos concéntricos. Tarjetas de preguntas reordenadas: la pregunta abajo y la gráfica arriba.
+
+---
+
 ## 2026-12-09 (10) — Mini juego y menos información (v2.3)
 
 - Petición de Ana: demasiada información; crear algún mini juego interactivo.
