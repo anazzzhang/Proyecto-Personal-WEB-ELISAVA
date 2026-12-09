@@ -360,7 +360,7 @@
         <strong>${an(Y.topArtists[0].name)}</strong>
         <p>«${esc(Y.topTrack.name)}» · ${an(Y.topTrack.artist)}</p>
         <ul>${Y.topArtists.map(a => `<li class="${isNow || a.nowHours >= 5 ? '' : 'faded'}">${an(a.name)}<em>${nf.format(Math.round(a.hours))} h</em></li>`).join('')}</ul>
-        <small>${isNow ? 'Así suena ahora.' : `${stay} de 5 siguen sonando en ${lastYear.year}. Los atenuados, ya no.`}</small></article>
+        <small>${isNow ? 'Así suena ahora.' : 'Lo atenuado ya no suena.'}</small></article>
       <article class="recon-card"><span class="rc-top">GUARDABA <i>PINTEREST</i></span>
         <strong>${nf.format(pinsYear[yr] || 0)} <span>pines</span></strong>
         <p>${bs.length} tableros activos · ${named} con nombre</p>

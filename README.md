@@ -35,6 +35,7 @@ El objetivo de esta entrega es hacer visible un proceso que se pueda seguir y re
 - `deck.js`: tocadiscos vintage de la Sala de escucha y disco de la portada.
 - `covers.js`: portadas de Spotify compartidas (tocadiscos, calendario, ruleta).
 - `memory.js`: calendario de discos y ruleta de la memoria.
+- `echo.js`: «Tu eco», preguntas al visitante, su disco descargable y la cápsula del tiempo (.ics). Las respuestas no salen de su navegador.
 - `scroll.js`: efectos de scroll con luz y tipografía.
 
 ## Regenerar los datos

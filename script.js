@@ -92,7 +92,7 @@ function textRectsNear(word) {
     for (const r of range.getClientRects()) if (r.width && r.height) rects.push(r);
   }
   // Elementos visuales que tampoco se deben tapar (tocadiscos, gráficos, imágenes, tarjetas).
-  scope.querySelectorAll('.deck, svg, img, iframe, canvas, .orbit-mark, .fragment-card, .platform-card').forEach(el => {
+  scope.querySelectorAll('.deck, svg, img, iframe, canvas, .orbit-mark, .fragment-card, .q-card, .my-echo, .platform-card').forEach(el => {
     if (!el.contains(word) && !word.contains(el)) { const r = el.getBoundingClientRect(); if (r.width && r.height) rects.push(r); }
   });
   return rects;

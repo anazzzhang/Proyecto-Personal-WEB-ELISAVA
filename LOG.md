@@ -1,3 +1,17 @@
+## 2026-12-09 — Y tú: la web pasa el turno al visitante (v1.4)
+
+- Petición de Ana: que quien visita reflexione sobre su propio pasado, añadir algo innovador, quitar lo repetitivo y hacerlo más interactivo y visual.
+- **04 / Reflection · Y tú:** las tres tarjetas de fragmentos (que repetían por tercera vez Spotify, Pinterest e Instagram) ahora preguntan. Cada una mantiene la frase de Ana y añade una pregunta para el visitante con un campo de texto: lo que escribe pasa de desenfocado a nítido, como un recuerdo que vuelve. Encima, «Mi archivo empieza en 2021. ¿Y el tuyo?» con un selector de años.
+- **Tu eco (`echo.js`):** con el año y las respuestas se dibuja en vivo el disco del visitante (canvas): año en la etiqueta, respuestas grabadas en los surcos y un reflejo blanco que crece con cada respuesta. Se descarga como PNG.
+- **Cápsula del tiempo:** «Recuérdamelo dentro de un año» descarga un evento de calendario (.ics) con las respuestas, para releerlas dentro de un año.
+- **Empieza tu propio archivo:** tres pasos para pedir los datos a Spotify, Instagram y Pinterest.
+- Privacidad: las respuestas solo se guardan en el navegador del visitante (localStorage) y se pueden borrar. No se envía nada a ningún servidor.
+- Menos repetición: se quita la banda tipográfica «Ningún archivo recuerda entero» y la frase «N de 5 siguen sonando…» de Reconstrucción (ya la cuenta Ecos).
+- Arreglo: en móvil, el disco gigante de la portada provocaba scroll horizontal; ahora se recorta (`overflow-x: clip`).
+- Probado en escritorio (claro y oscuro) y móvil, sin errores de consola.
+
+---
+
 ## 2026-12-03 — Frames SVG para Figma (boceto limpio)
 
 - Petición de Ana: un diseño por páginas de escritorio para Figma, en SVG, más limpio, como un boceto.
