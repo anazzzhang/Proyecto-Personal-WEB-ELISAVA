@@ -1,7 +1,7 @@
 /* 06B · Lo que el archivo ve de mí — ECHOES OF WHO I WAS (v1.7)
    Seis rasgos deducidos de los datos agregados (window.ECHOES_DATA). Cada rasgo separa
    LA PRUEBA (cifras calculadas aquí, nada escrito a mano) de MI LECTURA (interpretación de Ana).
-   Los puntos ◉ ▦ ∞ marcan qué plataformas lo confirman; los hilos SVG los unen. */
+   Los puntos marcan qué plataformas lo confirman (Spotify, Pinterest, Instagram); los hilos SVG los unen. */
 (() => {
   const D = window.ECHOES_DATA, list = document.getElementById('pt-list');
   if (!D || !list) return;
@@ -65,14 +65,14 @@
     },
   ].filter(Boolean);
 
-  const sym = ['◉', '▦', '∞'], names = ['Spotify', 'Pinterest', 'Instagram'];
+  const names = ['Spotify', 'Pinterest', 'Instagram'];
   traits.forEach((tr, i) => {
     const li = document.createElement('li');
     li.className = 'pt-row';
     li.innerHTML = `<button type="button" class="pt-btn" aria-expanded="${i === 0}">
         <span class="pt-n">${String(i + 1).padStart(2, '0')}</span>
         <span class="pt-t">${tr.t}</span>
-        ${tr.p.map((on, k) => `<span class="pt-dot${on ? ' on' : ''}" data-k="${k}" title="${on ? 'Lo confirma ' : 'No aparece en '}${names[k]}">${sym[k]}</span>`).join('')}
+        ${tr.p.map((on, k) => `<span class="pt-dot${on ? ' on' : ''}" data-k="${k}" title="${on ? 'Lo confirma ' : 'No aparece en '}${names[k]}"></span>`).join('')}
       </button>
       <div class="pt-more"><div><p><b>LA PRUEBA</b>${tr.proof}</p><p class="pt-read"><b>MI LECTURA</b>${tr.read}</p></div></div>`;
     li.querySelector('.pt-btn').addEventListener('click', e => {

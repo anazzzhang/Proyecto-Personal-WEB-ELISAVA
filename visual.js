@@ -3,7 +3,7 @@
    2. Archivo tipográfico (02): filas de nombres reales con portadas que se deslizan con el scroll.
    3. Desfile de discos (04A): un disco por año que pasa y gira mientras bajas; al pulsarlo va al tocadiscos.
    Portadas: Spotify oEmbed desde el navegador (covers.js). Pinterest e Instagram no exportan imágenes,
-   así que aparecen como tipografía con su símbolo (▦, ∞). */
+   así que aparecen solo como tipografía. */
 (() => {
   const D = window.ECHOES_DATA, C = window.EchoesCovers;
   if (!D) return;
@@ -84,10 +84,10 @@
     const byArtist = name => artistPick[name];
     const silence = /jeonjungkook|^jk$|정국|방탄|bangtan|taehyung|jimin|army/i;
     const rows = [
-      { sym: '◉', plat: 'SPOTIFY', items: sp.allTime.slice(0, 10).map(a => ({ w: a.name, cover: byArtist(a.name) })) },
-      { sym: '▦', plat: 'PINTEREST', items: pt.boards.filter(b => !b.numbered).sort((a, b) => b.pins - a.pins).slice(0, 14).map(b => ({ w: b.name, note: `${b.pins} pines` })) },
-      { sym: '∞', plat: 'INSTAGRAM', items: ig.topHashtags.filter(t => !silence.test(t)).slice(0, 14).map(t => ({ w: '#' + t })) },
-      { sym: '◉', plat: 'SPOTIFY · DAYLISTS', items: (sp.daylistTags || []).slice(0, 12).map(t => ({ w: t.tag, note: `${t.n} veces` })) },
+      { plat: 'SPOTIFY', items: sp.allTime.slice(0, 10).map(a => ({ w: a.name, cover: byArtist(a.name) })) },
+      { plat: 'PINTEREST', items: pt.boards.filter(b => !b.numbered).sort((a, b) => b.pins - a.pins).slice(0, 14).map(b => ({ w: b.name, note: `${b.pins} pines` })) },
+      { plat: 'INSTAGRAM', items: ig.topHashtags.filter(t => !silence.test(t)).slice(0, 14).map(t => ({ w: '#' + t })) },
+      { plat: 'SPOTIFY · DAYLISTS', items: (sp.daylistTags || []).slice(0, 12).map(t => ({ w: t.tag, note: `${t.n} veces` })) },
     ];
     const peek = document.createElement('div');
     peek.className = 'ta-peek'; peek.setAttribute('aria-hidden', 'true');
@@ -95,8 +95,8 @@
     const lines = rows.map((r, ri) => {
       const row = document.createElement('div');
       row.className = 'ta-row'; row.dataset.dir = ri % 2 ? '1' : '-1';
-      const one = r.items.map(it => `<span class="ta-item" tabindex="-1"${it.cover ? ` data-album="${esc(it.cover.album)}"` : ''}${it.note ? ` data-note="${esc(it.note)}"` : ''}><span class="ta-w">${esc(it.w)}</span><span class="ta-thumb${it.cover ? ' has-cover' : ''}" data-sym="${r.sym}"></span>,</span>`).join(' ');
-      row.innerHTML = `<span class="ta-plat">${r.sym} ${r.plat}</span><span class="ta-line">${one} ${one} ${one}</span>`;
+      const one = r.items.map(it => `<span class="ta-item" tabindex="-1"${it.cover ? ` data-album="${esc(it.cover.album)}"` : ''}${it.note ? ` data-note="${esc(it.note)}"` : ''}><span class="ta-w">${esc(it.w)}</span>${it.cover ? '<span class="ta-thumb has-cover"></span>' : ''},</span>`).join(' ');
+      row.innerHTML = `<span class="ta-plat">${r.plat}</span><span class="ta-line">${one} ${one} ${one}</span>`;
       ta.appendChild(row);
       row.querySelectorAll('.ta-thumb.has-cover').forEach(th => { const a = pool.get(th.parentElement.dataset.album); if (a) paint(th, a); });
       return row.querySelector('.ta-line');
@@ -106,8 +106,10 @@
       if (!it) { peek.classList.remove('on'); return; }
       const a = it.dataset.album && pool.get(it.dataset.album);
       const th = it.querySelector('.ta-thumb');
-      peek.innerHTML = a && th.querySelector('img') ? `<img src="${th.querySelector('img').src}" alt=""><span>${esc(a.album)} · ${esc(a.artist)}</span>`
-        : `<b>${esc(th.dataset.sym)}</b><span>${esc(it.dataset.note || it.textContent.replace(/,$/, ''))}</span>`;
+      const img = th && th.querySelector('img');
+      if (!img && !it.dataset.note) { peek.classList.remove('on'); return; }
+      peek.classList.toggle('text-only', !img);
+      peek.innerHTML = img ? `<img src="${img.src}" alt=""><span>${esc(a.album)} · ${esc(a.artist)}</span>` : `<span>${esc(it.dataset.note)}</span>`;
       peek.style.transform = `translate(${e.clientX + 18}px,${e.clientY + 18}px)`;
       peek.classList.add('on');
     });

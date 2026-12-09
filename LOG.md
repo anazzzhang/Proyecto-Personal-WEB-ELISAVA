@@ -1,3 +1,12 @@
+## 2026-12-09 (12) — Sin símbolos ni formas decorativas (v2.5)
+
+- Petición de Ana: quitar los símbolos y las formas.
+- Fuera ◉ ▦ ∞ ✳ en toda la web: etiquetas de bloques (ahora «SPOTIFY · 03A…»), etiqueta fija lateral (solo el nombre), conectores entre capítulos, filas del archivo tipográfico, cabeceras de capítulo, retrato (columnas con el nombre de cada plataforma y puntos lisos) y la marca «01—∞» de la portada (ahora «2021—2026»).
+- En el archivo tipográfico, los nombres sin portada (tableros, hashtags, daylists) ya no llevan cuadradito; al pasar por encima se muestra solo su dato en texto.
+- Fuera las formas decorativas de las tarjetas de preguntas (líneas, anillos, ∞).
+
+---
+
 ## 2026-12-09 (11) — Formas redondas, como los discos (v2.4)
 
 - Petición de Ana: cambiar las formas cuadradas por redondas y seguir la forma de los discos.

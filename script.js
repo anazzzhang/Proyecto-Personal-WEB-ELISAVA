@@ -200,7 +200,7 @@ if (cursorLight && finePointer && !reduceMotion) {
 (() => {
   const secs = [...document.querySelectorAll('.blk[data-plat]')];
   if (!secs.length) return;
-  const info = { spotify: ['◉', 'SPOTIFY'], pinterest: ['▦', 'PINTEREST'], instagram: ['∞', 'INSTAGRAM'] };
+  const info = { spotify: ['', 'SPOTIFY'], pinterest: ['', 'PINTEREST'], instagram: ['', 'INSTAGRAM'] };
   const tag = document.createElement('div');
   tag.className = 'plat-tag'; tag.setAttribute('aria-hidden', 'true');
   document.body.appendChild(tag);
@@ -209,7 +209,7 @@ if (cursorLight && finePointer && !reduceMotion) {
     const mid = innerHeight * .5;
     const sec = secs.find(s => { const r = s.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
     const show = !!sec;
-    if (sec && sec !== cur) { cur = sec; const [sym, name] = info[sec.dataset.plat] || ['', '']; tag.innerHTML = `<b>${sym}</b><span>${name}</span>`; }
+    if (sec && sec !== cur) { cur = sec; const [sym, name] = info[sec.dataset.plat] || ['', '']; tag.innerHTML = `<span>${name}</span>`; }
     tag.classList.toggle('show', show);
   };
   addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
@@ -219,14 +219,14 @@ if (cursorLight && finePointer && !reduceMotion) {
 /* v1.7 · Hilo entre capítulos: al final de cada uno, una línea que se dibuja y lleva al siguiente */
 (() => {
   const chapters = [...document.querySelectorAll('section[id]')].filter(s => s.querySelector(':scope > .section-top'));
-  const symbols = { traces: '◉ ▦ ∞', ritmo: '◉ ▦ ∞', cambio: '◉ ▦', juego: '?', retrato: '◉ ▦ ∞', archive: '✳' };
+  const symbols = {};
   chapters.forEach((sec, i) => {
     const next = chapters[i + 1];
     if (!next) return;
     const [num, ...rest] = next.querySelector('.section-top span').textContent.split('/');
     const a = document.createElement('a');
     a.className = 'next-ch'; a.href = '#' + next.id;
-    a.innerHTML = `<span class="nc-line" aria-hidden="true"></span><span class="nc-k">SIGUE</span><span class="nc-sym" aria-hidden="true">${symbols[next.id] || '·'}</span><span class="nc-t"><b>${num.trim()}</b> ${rest.join('/').trim()}</span><span class="nc-arrow" aria-hidden="true">↓</span>`;
+    a.innerHTML = `<span class="nc-line" aria-hidden="true"></span><span class="nc-k">SIGUE</span><span class="nc-t"><b>${num.trim()}</b> ${rest.join('/').trim()}</span><span class="nc-arrow" aria-hidden="true">↓</span>`;
     sec.appendChild(a);
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { a.classList.add('drawn'); io.disconnect(); } }), { threshold: .6 });

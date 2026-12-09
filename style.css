@@ -1253,3 +1253,14 @@ html,body{overflow-x:clip}
 .q-card .q-input{position:relative;z-index:1}
 .q-card .fragment-graphic{top:16%;right:8%;width:42%;height:46%;opacity:.28}
 @media(max-width:900px){.q-card{min-height:280px}}
+
+/* v2.5 — sin símbolos ni formas decorativas */
+[data-plat="spotify"]{--plat:"SPOTIFY · "}[data-plat="pinterest"]{--plat:"PINTEREST · "}[data-plat="instagram"]{--plat:"INSTAGRAM · "}
+.pt-cols span:not(:first-child){font:8px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.pt-dot{width:14px;height:14px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent}
+.pt-dot.on{background:var(--ink)}
+.ta-peek.text-only{width:auto;padding:10px 14px}
+.ta-peek.text-only span{margin:0}
+.next-ch{gap:14px}
+.plat-tag{gap:0;padding:14px 8px}
+@media(max-width:800px){.pt-cols span:not(:first-child){font-size:6px;letter-spacing:.04em}}
