@@ -17,6 +17,29 @@
   (sp.wheel || []).forEach(add); (sp.albums || []).forEach(add);
   Object.values(sp.calendar || {}).forEach(m => Object.values(m).forEach(add));
   const covers = [...pool.values()];
+
+  /* reparto sin repetir: cada portada se usa una sola vez en la página; primero un álbum por artista;
+     el orden cambia en cada visita para que no siempre salgan los mismos */
+  const used = new Set();
+  const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  const take = n => {
+    const free = shuffle(covers.filter(a => !used.has(a.album))), out = [], artists = new Set();
+    for (const a of free) { if (out.length >= n) break; if (artists.has(a.artist)) continue; artists.add(a.artist); out.push(a); used.add(a.album); }
+    for (const a of free) { if (out.length >= n) break; if (!used.has(a.album)) { out.push(a); used.add(a.album); } }
+    return out;
+  };
+  window.EchoesPick = take;
+  // los discos del desfile (uno por año) quedan reservados para el desfile
+  const seenY = new Set();
+  const yearRecs = (window.EchoesDeck && window.EchoesDeck.records) || sp.albums.filter(a => !seenY.has(a.year) && seenY.add(a.year));
+  yearRecs.forEach(r => used.add(r.album));
+  // una portada propia para cada artista del archivo tipográfico (se reserva antes que el anillo)
+  const artistPick = {};
+  sp.allTime.slice(0, 10).forEach(t => {
+    const mine = shuffle(covers.filter(c => c.artist === t.name || (c.artist && c.artist.includes(t.name))));
+    const pick = mine.find(c => !used.has(c.album)) || mine[0];
+    if (pick) { used.add(pick.album); artistPick[t.name] = pick; }
+  });
   const paint = (box, a) => C ? C.paint(box, a) : (box.textContent = a.album);
 
   /* tareas por fotograma compartidas */
@@ -29,8 +52,8 @@
   /* =============================================================== 1. anillo */
   const ring = document.getElementById('cover-ring');
   if (ring && covers.length) {
-    const N = Math.min(18, covers.length);
-    const tiles = covers.slice(0, N).map(a => {
+    const N = Math.min(18, covers.length - used.size);
+    const tiles = take(N).map(a => {
       const t = document.createElement('span');
       t.className = 'cr-tile';
       paint(t, a);
@@ -58,7 +81,7 @@
   /* =============================================================== 2. archivo tipográfico */
   const ta = document.getElementById('type-archive');
   if (ta) {
-    const byArtist = name => covers.find(a => a.artist === name) || covers.find(a => a.artist && a.artist.includes(name));
+    const byArtist = name => artistPick[name];
     const silence = /jeonjungkook|^jk$|정국|방탄|bangtan|taehyung|jimin|army/i;
     const rows = [
       { sym: '◉', plat: 'SPOTIFY', items: sp.allTime.slice(0, 10).map(a => ({ w: a.name, cover: byArtist(a.name) })) },
@@ -108,8 +131,7 @@
   /* =============================================================== 3. desfile de discos */
   const parade = document.getElementById('parade'), track = document.getElementById('pd-track'), yearEl = document.getElementById('pd-year');
   if (parade && track) {
-    const seen = new Set();
-    const recs = (window.EchoesDeck && window.EchoesDeck.records) || sp.albums.filter(a => !seen.has(a.year) && seen.add(a.year));
+    const recs = yearRecs;
     const discs = recs.map((r, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'pd-item';
@@ -166,8 +188,7 @@
       } else walk(n);
     });
     walk(text);
-    const seen = new Set(), list = [];
-    if (D) [...(D.spotify.wheel || []), ...(D.spotify.albums || [])].forEach(a => { if (a.uri && !seen.has(a.album)) { seen.add(a.album); list.push(a); } });
+    const list = window.EchoesPick ? window.EchoesPick(10) : [];
     const spots = [[8, 14], [80, 10], [16, 72], [86, 66], [44, 6], [62, 82], [4, 42], [92, 38], [30, 88], [70, 30]];
     const tiles = box ? list.slice(0, spots.length).map((a, i) => {
       const t = document.createElement('span'); t.className = 'sq-tile';

@@ -1,3 +1,12 @@
+## 2026-12-09 (9) — Portadas sin repetir (v2.2)
+
+- Petición de Ana: usar álbumes distintos, que no sea tan repetitivo.
+- `visual.js` reparte las 83 portadas distintas del archivo entre los módulos sin repetir ninguna: primero reserva los 6 discos del desfile (uno por año), después una portada propia para cada artista de las filas de nombres, y el resto se reparte entre el anillo (18) y la pregunta (10), con un álbum por artista antes de repetir artista.
+- El orden se baraja en cada visita, así que cada vez salen portadas diferentes.
+- Comprobado: 43 portadas en pantalla, todas distintas.
+
+---
+
 ## 2026-12-09 (8) — Menos texto, el scroll manda (v2.1)
 
 - Petición de Ana: mucho menos texto, jugar con el scroll, que sea interactivo.
