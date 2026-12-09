@@ -1264,3 +1264,11 @@ html,body{overflow-x:clip}
 .next-ch{gap:14px}
 .plat-tag{gap:0;padding:14px 8px}
 @media(max-width:800px){.pt-cols span:not(:first-child){font-size:6px;letter-spacing:.04em}}
+
+/* v2.6 — portada sin el disco grande: solo el anillo de vinilos pequeños */
+.hero-ring{position:absolute;right:9vw;top:50%;width:min(58vh,34vw);aspect-ratio:1;transform:translateY(-46%);z-index:0;pointer-events:none}
+.hero-ring .cover-ring{transition:none}
+.hero-ring .cr-tile{width:24%}
+@media(max-width:800px){.hero-ring{right:-4vw;width:70vw;top:56%}.hero-ring .cr-tile{width:26%}}
+@media(max-width:800px){.hero-ring{right:-30vw;width:66vw;top:44%}}
+.hero .scroll-link,.hero .vertical-note{color:var(--ink)}

@@ -60,18 +60,25 @@
       ring.appendChild(t);
       return t;
     });
+    const hero = ring.closest('.hero');
+    let lastT = 0;
     const draw = time => {
+      lastT = time || lastT;
       const W = ring.clientWidth || 600;
-      const R = W * 0.6, P = W * 2.2, tilt = -0.62;
-      const base = (time || 0) * 0.00005 + scrollY() * 0.0022;
+      // hp: cuánto has bajado por la portada (0 arriba, 1 al salir). El anillo se abre, sube y gira más deprisa.
+      const hp = hero ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight))) : 0;
+      const R = W * 0.5 * (1 + hp * 0.9), P = W * 2.4, tilt = -0.55 + hp * 0.4;
+      const base = lastT * 0.00006 + scrollY() * 0.004;
+      ring.style.transform = `translateY(${(-hp * 140).toFixed(1)}px)`;
       tiles.forEach((t, i) => {
         const th = base + i * (Math.PI * 2 / N);
         const x = R * Math.cos(th), y = R * Math.sin(th) * 0.92;
         const xr = x * Math.cos(tilt), z = x * Math.sin(tilt);
         const s = P / (P - z);
-        t.style.transform = `translate(-50%,-50%) translate(${(xr * s).toFixed(1)}px,${(y * s).toFixed(1)}px) scale(${s.toFixed(3)}) rotateY(${(tilt * 57).toFixed(0)}deg)`;
+        const spin = (scrollY() * 0.6 + lastT * 0.012 + i * 37) % 360;   // cada disco gira sobre sí mismo
+        t.style.transform = `translate(-50%,-50%) translate(${(xr * s).toFixed(1)}px,${(y * s).toFixed(1)}px) scale(${s.toFixed(3)}) rotateY(${(tilt * 57).toFixed(0)}deg) rotate(${spin.toFixed(1)}deg)`;
         t.style.zIndex = z > 0 ? 3 : 1;
-        t.style.opacity = (0.55 + 0.45 * ((z / R) + 1) / 2).toFixed(2);
+        t.style.opacity = ((0.55 + 0.45 * ((z / R) + 1) / 2) * (1 - hp * 0.5)).toFixed(2);
       });
     };
     draw(0);

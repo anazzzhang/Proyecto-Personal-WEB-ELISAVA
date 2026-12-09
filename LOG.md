@@ -1,3 +1,12 @@
+## 2026-12-09 (13) — Portada sin el disco grande; los discos pequeños se mueven con el scroll (v2.6)
+
+- Petición de Ana: quitar el disco grande de la portada y que, al hacer scroll, se muevan los discos pequeños.
+- Fuera el vinilo grande, el sello «PERSONAL /// DATA DIARY» y el botón «PON UN DISCO». Queda solo el anillo de 18 vinilos pequeños (`.hero-ring`).
+- Con el scroll, cada disco gira sobre sí mismo, el anillo rota más deprisa, se abre (el radio crece hasta un 90 %), cambia de inclinación, sube y se desvanece al salir de la portada. Sin scroll gira muy despacio.
+- Móvil: el anillo se desplaza al borde derecho para no tapar el título. Arreglo: «Empieza el recorrido» y la nota vertical eran blancos en modo claro.
+
+---
+
 ## 2026-12-09 (12) — Sin símbolos ni formas decorativas (v2.5)
 
 - Petición de Ana: quitar los símbolos y las formas.
