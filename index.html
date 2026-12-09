@@ -14,18 +14,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2.8">
-  <script src="./data/echoes-data.js?v=2.8" defer></script>
-  <script src="./script.js?v=2.8" defer></script>
-  <script src="./data-views.js?v=2.8" defer></script>
-  <script src="./covers.js?v=2.8" defer></script>
-  <script src="./deck.js?v=2.8" defer></script>
-  <script src="./memory.js?v=2.8" defer></script>
-  <script src="./visual.js?v=2.8" defer></script>
-  <script src="./game.js?v=2.8" defer></script>
-  <script src="./portrait.js?v=2.8" defer></script>
-  <script src="./echo.js?v=2.8" defer></script>
-  <script src="./scroll.js?v=2.8" defer></script>
+  <link rel="stylesheet" href="./style.css?v=3.0">
+  <script src="./data/echoes-data.js?v=3.0" defer></script>
+  <script src="./script.js?v=3.0" defer></script>
+  <script src="./data-views.js?v=3.0" defer></script>
+  <script src="./covers.js?v=3.0" defer></script>
+  <script src="./deck.js?v=3.0" defer></script>
+  <script src="./memory.js?v=3.0" defer></script>
+  <script src="./visual.js?v=3.0" defer></script>
+  <script src="./game.js?v=3.0" defer></script>
+  <script src="./portrait.js?v=3.0" defer></script>
+  <script src="./echo.js?v=3.0" defer></script>
+  <script src="./scroll.js?v=3.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -77,18 +77,27 @@
       </div>
     </section>
 
-    <section class="traces section-pad" id="traces">
-      <div class="section-top"><span>02 / EL ARCHIVO</span><span>TRES VENTANAS</span></div>
-      <div class="traces-intro reveal">
-        <p class="micro-label">MI ARCHIVO DIGITAL · SPOTIFY · PINTEREST · INSTAGRAM</p>
-        <h2>Lo que escuché,<br>lo que guardé,<br><em>lo que miré.</em></h2>
+    <div class="story-line"><span class="sl-line" aria-hidden="true"></span><p>Empecé a buscar donde había dejado <em>rastro.</em></p></div>
+
+    <!-- 02 EL ARCHIVO · scroll horizontal: cuatro paneles (visual.js) -->
+    <section class="traces hscroll" id="traces">
+      <div class="section-top section-pad-x"><span>02 / EL ARCHIVO</span><span>DESLIZA HACIA ABAJO · AVANZA HACIA LA DERECHA</span></div>
+      <div class="hs-stage" id="hs-archive">
+        <div class="hs-sticky">
+          <div class="hs-track" id="hs-track">
+            <article class="hs-panel hs-intro"><p class="micro-label">MI ARCHIVO DIGITAL</p><h2>Tres sitios<br>donde dejé<br><em>rastro.</em></h2><span class="hs-arrow" aria-hidden="true">→</span></article>
+            <article class="hs-panel" data-panel="spotify"><p class="micro-label">SPOTIFY</p><h2>Escuché<em>.</em></h2><p class="hs-num"><b data-bind="hs-hours"></b> horas</p><div class="hs-items hs-artists" id="hs-artists"></div></article>
+            <article class="hs-panel" data-panel="pinterest"><p class="micro-label">PINTEREST</p><h2>Guardé<em>.</em></h2><p class="hs-num"><b data-bind="hs-pins"></b> imágenes</p><div class="hs-items hs-boards" id="hs-boards"></div></article>
+            <article class="hs-panel" data-panel="instagram"><p class="micro-label">INSTAGRAM</p><h2>Miré<em>.</em></h2><p class="hs-num"><b data-bind="hs-posts"></b> publicaciones · <b data-bind="hs-likes"></b> me gusta</p><div class="hs-items hs-tags" id="hs-tags"></div></article>
+          </div>
+          <div class="hs-progress" aria-hidden="true"><i id="hs-bar"></i></div>
+        </div>
       </div>
-      <!-- Archivo tipográfico: filas que se mueven con el scroll (visual.js) -->
-      <div class="type-archive" id="type-archive" aria-label="Nombres reales de mi archivo: artistas, tableros y etiquetas"></div>
-      <p class="interaction-hint ta-hint">↗ PASA POR ENCIMA</p>
-      <p class="privacy-note"><span>*</span> Solo cifras agregadas. Sin mensajes, contactos ni ubicaciones.</p>
+      <p class="privacy-note section-pad-x"><span>*</span> Solo cifras agregadas. Sin mensajes, contactos ni ubicaciones.</p>
     </section>
 
+
+    <div class="story-line"><span class="sl-line" aria-hidden="true"></span><p>Primero, cuánto tiempo <em>les di.</em></p></div>
 
     <!-- 03 EL RITMO · cuánto y cuándo (las tres plataformas mezcladas por tema) -->
     <section class="data-scroll section-pad" id="ritmo" aria-labelledby="ritmo-title">
@@ -113,6 +122,8 @@
       </div>
 
     </section>
+
+    <div class="story-line"><span class="sl-line" aria-hidden="true"></span><p>Después, cómo fui <em>cambiando.</em></p></div>
 
     <!-- 04 LO QUE CAMBIÓ -->
     <section class="data-scroll alt section-pad" id="cambio" aria-labelledby="cambio-title">
@@ -187,6 +198,8 @@
 
     </section>
 
+    <div class="story-line"><span class="sl-line" aria-hidden="true"></span><p>¿Me <em>reconocerías?</em></p></div>
+
     <!-- 05 JUEGA: ¿de qué año soy? (game.js) -->
     <section class="game section-pad" id="juego" aria-labelledby="juego-title">
       <div class="section-top"><span>05 / JUEGA</span><span>¿QUIÉN ERA YO?</span></div>
@@ -204,6 +217,8 @@
         </div>
       </div>
     </section>
+
+    <div class="story-line"><span class="sl-line" aria-hidden="true"></span><p>Al final, junté <em>las piezas.</em></p></div>
 
     <!-- 06 EL RETRATO: lo que el archivo ve de mí (portrait.js) -->
     <section class="recon section-pad" id="retrato" aria-labelledby="retrato-title">
@@ -244,6 +259,8 @@
       <div class="k-row k-a" aria-hidden="true"><span>OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> OLVIDAR <i>·</i> VOLVER <i>·</i> SER <i>·</i> </span></div>
       <div class="k-row k-b" aria-hidden="true"><span>who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — who I was, who I am — </span></div>
     </div>
+
+    <div class="story-line"><span class="sl-line" aria-hidden="true"></span><p>Ahora te toca <em>a ti.</em></p></div>
 
     <section class="archive section-pad" id="archive">
       <div class="section-top"><span>07 / Y TÚ</span><span>TU TURNO</span></div>

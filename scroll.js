@@ -58,7 +58,7 @@
   if (reduce) { document.body.classList.add('scroll-static'); return; }
 
   /* ------------------------------------------------ 1 + 2. titulares */
-  const heads = [...document.querySelectorAll('main h2, section h2')].filter(h => !h.closest('.deck, .wheel-card, .cal, .scrolly'));
+  const heads = [...document.querySelectorAll('main h2, section h2')].filter(h => !h.closest('.deck, .wheel-card, .cal, .scrolly, .hscroll'));
   const headData = heads.map(h => {
     const units = [];
     const wrapText = node => {

@@ -220,6 +220,7 @@ if (cursorLight && finePointer && !reduceMotion) {
 (() => {
   const chapters = [...document.querySelectorAll('section[id]')].filter(s => s.querySelector(':scope > .section-top'));
   const symbols = {};
+  if (true) return; // v2.9: sustituidos por las frases de narradora (.story-line)
   chapters.forEach((sec, i) => {
     const next = chapters[i + 1];
     if (!next) return;

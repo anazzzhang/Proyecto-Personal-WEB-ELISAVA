@@ -1,3 +1,12 @@
+## 2026-12-09 (15) — Una historia: scroll vertical y horizontal (v3.0)
+
+- Petición de Ana: jugar con el scroll horizontal y vertical, contar una historia.
+- El recorrido alterna direcciones: portada ↓ · 01 la pregunta se ilumina ↓ · **02 el archivo avanza en horizontal** → (cuatro paneles: «Tres sitios donde dejé rastro.» · «Escuché.» con 8 artistas en vinilos que giran · «Guardé.» con los tableros y sus pines · «Miré.» con publicaciones, me gusta y hashtags) · 03 los minutos ↓ · **04 el desfile de años en horizontal** → · tocadiscos, juego, retrato y «Y tú» ↓.
+- **Frases de narradora** entre capítulos, que entran de lado, se enfocan en el centro y se desenfocan al salir, con una línea que se dibuja: «Empecé a buscar donde había dejado rastro.» · «Primero, cuánto tiempo les di.» · «Después, cómo fui cambiando.» · «¿Me reconocerías?» · «Al final, junté las piezas.» · «Ahora te toca a ti.» Sustituyen a los conectores «SIGUE».
+- Sustituido el archivo tipográfico de filas por los paneles horizontales. Barra de progreso en el archivo horizontal.
+
+---
+
 ## 2026-12-09 (14) — Spotify, Pinterest e Instagram conectados (v2.7)
 
 - Petición de Ana: conectar todo lo de Spotify, Pinterest e Instagram.

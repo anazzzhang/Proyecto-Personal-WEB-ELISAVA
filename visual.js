@@ -137,6 +137,67 @@
     if (!reduce) tasks.push(move);
   }
 
+  /* =============================================================== 2b. archivo horizontal (v2.9)
+     Al bajar, la pista avanza hacia la derecha: intro → Escuché → Guardé → Miré.
+     En cada panel los elementos entran escalonados según su progreso. */
+  const hsStage = document.getElementById('hs-archive'), hsTrack = document.getElementById('hs-track');
+  if (hsStage && hsTrack) {
+    const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+    const set = (k, v) => document.querySelectorAll(`[data-bind="${k}"]`).forEach(n => { n.textContent = v; });
+    set('hs-hours', nf.format(Math.round(sp.totalHours))); set('hs-pins', nf.format(pt.totalPins));
+    set('hs-posts', nf.format(ig.posts)); set('hs-likes', nf.format(ig.liked));
+    const silence = /jeonjungkook|^jk$|정국|방탄|bangtan|taehyung|jimin|army/i;
+    const A = document.getElementById('hs-artists');
+    sp.allTime.slice(0, 8).forEach((t, i) => {
+      const it = document.createElement('span'); it.className = 'hs-it hs-artist'; it.style.setProperty('--k', i);
+      it.innerHTML = `<span class="hs-disc"></span><b>${esc(t.name)}</b><em>${nf.format(Math.round(t.hours))} h</em>`;
+      const c = artistPick[t.name]; if (c) paint(it.querySelector('.hs-disc'), c);
+      A.appendChild(it);
+    });
+    const B = document.getElementById('hs-boards');
+    pt.boards.filter(b => !b.numbered).sort((a, b) => b.pins - a.pins).slice(0, 9).forEach((b, i) => {
+      const it = document.createElement('span'); it.className = 'hs-it hs-board'; it.style.setProperty('--k', i);
+      it.innerHTML = `<b>${esc(b.name)}</b><sup>${nf.format(b.pins)}</sup>`; B.appendChild(it);
+    });
+    const T = document.getElementById('hs-tags');
+    ig.topHashtags.filter(t => !silence.test(t)).slice(0, 12).forEach((t, i) => {
+      const it = document.createElement('span'); it.className = 'hs-it hs-tag'; it.style.setProperty('--k', i);
+      it.textContent = '#' + t; T.appendChild(it);
+    });
+    const panels = [...hsTrack.children], bar = document.getElementById('hs-bar');
+    const discs = [...A.querySelectorAll('.hs-disc')];
+    const move = () => {
+      const r = hsStage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      const max = hsTrack.scrollWidth - innerWidth;
+      hsTrack.style.transform = `translate3d(${(-p * max).toFixed(1)}px,0,0)`;
+      if (bar) bar.style.transform = `scaleX(${p.toFixed(3)})`;
+      panels.forEach((pn, i) => {
+        // progreso local del panel: 0 cuando entra por la derecha, 1 cuando está centrado
+        const local = Math.min(1, Math.max(0, 1 - Math.abs((pn.getBoundingClientRect().left) / innerWidth)));
+        pn.style.setProperty('--in', local.toFixed(3));
+      });
+      discs.forEach((d, i) => { d.style.transform = `rotate(${(p * 720 + i * 45).toFixed(1)}deg)`; });
+    };
+    move();
+    if (!reduce) tasks.push(move); else hsStage.classList.add('static');
+  }
+
+  /* frases de narradora: entran de lado y se enfocan con el scroll */
+  const lines = [...document.querySelectorAll('.story-line')];
+  if (lines.length) {
+    const move = () => lines.forEach((l, i) => {
+      const r = l.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;  // 0 en el centro de la pantalla
+      const dir = i % 2 ? 1 : -1, k = Math.min(1, Math.abs(c) * 1.6);
+      l.style.setProperty('--x', (dir * c * 40).toFixed(1) + 'vw');
+      l.style.setProperty('--o', (1 - k).toFixed(2));
+      l.style.setProperty('--b', (k * 10).toFixed(1) + 'px');
+      l.style.setProperty('--draw', Math.min(1, Math.max(0, 1 - c * 1.5)).toFixed(2));
+    });
+    move(); if (!reduce) tasks.push(move);
+  }
+
   /* =============================================================== 3. desfile de discos */
   const parade = document.getElementById('parade'), track = document.getElementById('pd-track'), yearEl = document.getElementById('pd-year');
   if (parade && track) {
