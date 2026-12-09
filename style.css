@@ -1076,3 +1076,16 @@ html,body{overflow-x:clip}
 .wr-cells{display:grid;grid-template-columns:repeat(var(--cols,50),minmax(0,1fr));gap:3px}
 .wr-cells i{width:auto;max-width:18px}
 @media(max-width:700px){.wr-cells{grid-template-columns:repeat(calc(var(--cols,50) / 2),minmax(0,1fr))}}
+
+/* ===================================================================
+   v1.9 — Por temas: las tres plataformas mezcladas en cada capítulo
+   =================================================================== */
+[data-plat="spotify"]{--plat:"◉ SPOTIFY · "}[data-plat="pinterest"]{--plat:"▦ PINTEREST · "}[data-plat="instagram"]{--plat:"∞ INSTAGRAM · "}
+[data-plat] .wrapped>.micro-label:before{content:var(--plat);color:var(--ink);font-weight:600}
+.data-scroll.alt{background:var(--paper)}
+.blk{position:relative}
+.blk+.blk{margin-top:10vh}
+.sub-index a i{font-style:normal;font:300 14px var(--display);color:var(--muted);margin-right:-2px}
+.sub-index a:hover i{color:var(--bg)}
+.portrait.first{margin-top:6vh}
+.blk-recon .chart-head{margin-bottom:28px}

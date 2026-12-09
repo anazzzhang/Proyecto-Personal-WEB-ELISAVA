@@ -198,7 +198,7 @@ if (cursorLight && finePointer && !reduceMotion) {
 
 /* v1.6 · Etiqueta fija con la plataforma del capítulo que se está recorriendo */
 (() => {
-  const secs = [...document.querySelectorAll('section[data-plat]')];
+  const secs = [...document.querySelectorAll('.blk[data-plat]')];
   if (!secs.length) return;
   const info = { spotify: ['◉', 'SPOTIFY'], pinterest: ['▦', 'PINTEREST'], instagram: ['∞', 'INSTAGRAM'] };
   const tag = document.createElement('div');
@@ -208,9 +208,8 @@ if (cursorLight && finePointer && !reduceMotion) {
   const update = () => {
     const mid = innerHeight * .5;
     const sec = secs.find(s => { const r = s.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
-    const banner = sec && sec.querySelector('.plat-banner');
-    const show = !!sec && (!banner || banner.getBoundingClientRect().bottom < 0);
-    if (sec && sec.id !== cur) { cur = sec.id; const [sym, name] = info[sec.dataset.plat] || ['', '']; tag.innerHTML = `<b>${sym}</b><span>${name}</span>`; }
+    const show = !!sec;
+    if (sec && sec !== cur) { cur = sec; const [sym, name] = info[sec.dataset.plat] || ['', '']; tag.innerHTML = `<b>${sym}</b><span>${name}</span>`; }
     tag.classList.toggle('show', show);
   };
   addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
@@ -220,7 +219,7 @@ if (cursorLight && finePointer && !reduceMotion) {
 /* v1.7 · Hilo entre capítulos: al final de cada uno, una línea que se dibuja y lleva al siguiente */
 (() => {
   const chapters = [...document.querySelectorAll('section[id]')].filter(s => s.querySelector(':scope > .section-top'));
-  const symbols = { sound: '◉', images: '▦', feed: '∞', reconstruction: '◉ ▦ ∞' };
+  const symbols = { traces: '◉ ▦ ∞', ritmo: '◉ ▦ ∞', cambio: '◉ ▦', mirada: '∞ ◉', retrato: '◉ ▦ ∞', archive: '✳' };
   chapters.forEach((sec, i) => {
     const next = chapters[i + 1];
     if (!next) return;

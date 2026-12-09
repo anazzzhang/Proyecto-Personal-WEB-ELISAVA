@@ -1,3 +1,17 @@
+## 2026-12-09 (6) — Por temas, no por plataformas (v1.9)
+
+- Petición de Ana: en vez de un capítulo por plataforma, mezclarlas con coherencia para que esté más ordenado y no parezca un popurrí.
+- Nueva estructura por temas, con las tres plataformas mezcladas:
+  - **03 El ritmo** (cuánto y cuándo): A 72.000 minutos ◉ · B pines mes a mes ▦ · C Instagram mes a mes ∞ · D la hora ◉ · E un disco cada día ◉.
+  - **04 Lo que cambió** (2021 → 2026): A un disco por año (tocadiscos) ◉ · B río de voces ◉ · C vida de cada tablero ▦ · D canciones que se quedaron atrás ◉ · E versiones de mí ◉ ▦ ∞.
+  - **05 Cómo me ven**: A lo que muestro y lo que registran ∞ · B hashtags ∞ · C cómo me nombra Spotify ◉ · cierre con la pregunta del algoritmo.
+  - **06 El retrato**: lo que el archivo ve de mí ◉ ▦ ∞.
+- Cada bloque sigue diciendo de dónde viene: etiqueta «◉ SPOTIFY · 03A…», símbolo en el subíndice y etiqueta fija lateral que cambia según el bloque que se está viendo.
+- Fuera los rótulos grandes por plataforma (v1.6), que ya no tienen sentido. Las tarjetas de 02 indican en qué capítulos aparece cada plataforma.
+- Ids nuevos: `#ritmo`, `#cambio`, `#mirada`, `#retrato` (los de gráficos no cambian, así que los scripts no se tocan).
+
+---
+
 ## 2026-12-09 (5) — 72.000 minutos en 2026 (v1.8)
 
 - Dato aportado por Ana: este año ha escuchado música durante 72.000 minutos (Spotify Wrapped 2026). No viene de la exportación.
