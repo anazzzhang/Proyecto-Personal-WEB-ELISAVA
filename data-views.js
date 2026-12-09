@@ -154,7 +154,7 @@
       <ol class="yd-artists">${y.topArtists.map((a, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><b>${an(a.name)}</b><i style="--w:${(a.hours / y.topArtists[0].hours * 100).toFixed(1)}"></i><em>${nf.format(Math.round(a.hours))} h</em><small class="${isNow || a.nowHours >= 5 ? 'stay' : 'gone'}">${isNow ? 'AHORA' : a.nowHours >= 5 ? `SIGUE · ${nf.format(Math.round(a.nowHours))} H EN ${lastYear.year}` : 'EN SILENCIO'}</small></li>`).join('')}</ol>
       <dl class="yd-facts"><div><dt>HORAS</dt><dd>${nf.format(y.hours)}</dd></div><div><dt>ARTISTAS DISTINTOS</dt><dd>${nf.format(y.artists)}</dd></div><div><dt>CANCIONES SALTADAS</dt><dd>${y.skipShare ? Math.round(y.skipShare * 100) + '%' : '—'}</dd></div></dl>`;
   };
-  sp.years.forEach((y, i) => {
+  if (strip) sp.years.forEach((y, i) => {
     const b = el('button', 'year-col');
     b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'year-detail');
     b.style.setProperty('--h', (y.hours / maxH * 100).toFixed(1) + '%');
@@ -356,17 +356,17 @@
     const stay = Y.topArtists.filter(a => a.nowHours >= 5).length;
     const named = bs.filter(([b]) => !b.numbered).length;
     grid.innerHTML = `
-      <article class="recon-card"><span class="rc-top">ESCUCHABA <i>SPOTIFY</i></span>
+      <article class="recon-card"><span class="rc-top">ESCUCHABA <i>◉ SPOTIFY</i></span>
         <strong>${an(Y.topArtists[0].name)}</strong>
         <p>«${esc(Y.topTrack.name)}» · ${an(Y.topTrack.artist)}</p>
         <ul>${Y.topArtists.map(a => `<li class="${isNow || a.nowHours >= 5 ? '' : 'faded'}">${an(a.name)}<em>${nf.format(Math.round(a.hours))} h</em></li>`).join('')}</ul>
         <small>${isNow ? 'Así suena ahora.' : 'Lo atenuado ya no suena.'}</small></article>
-      <article class="recon-card"><span class="rc-top">GUARDABA <i>PINTEREST</i></span>
+      <article class="recon-card"><span class="rc-top">GUARDABA <i>▦ PINTEREST</i></span>
         <strong>${nf.format(pinsYear[yr] || 0)} <span>pines</span></strong>
         <p>${bs.length} tableros activos · ${named} con nombre</p>
         <ul>${bs.slice(0, 5).map(([b, n]) => `<li class="${b.numbered ? 'faded' : ''}">${esc(b.name)}<em>${n}</em></li>`).join('') || '<li>—</li>'}</ul>
         <small>Los tableros atenuados no tienen nombre: solo números.</small></article>
-      <article class="recon-card"><span class="rc-top">SEGUÍA <i>INSTAGRAM</i></span>
+      <article class="recon-card"><span class="rc-top">SEGUÍA <i>∞ INSTAGRAM</i></span>
         <strong>${follow[yr] || 0} <span>cuentas</span></strong>
         <div class="rc-meter" aria-hidden="true"><i style="width:${((follow[yr] || 0) / maxFollow * 100).toFixed(0)}%"></i></div>
         <p>${follow[yr] === maxFollow ? 'El año en que más cuentas empecé a seguir.' : 'Cuentas que empecé a seguir este año y que todavía sigo.'}</p>
@@ -377,6 +377,7 @@
 
   /* ================================================================== ECOS: lo que sigue ahí */
   const echo = $('#echo-grid');
+  if (!echo) return;
   const y0 = sp.years[0];
   const stay0 = y0.topArtists.filter(a => a.nowHours >= 5).length;
   const lastYr = String(lastYear.year);

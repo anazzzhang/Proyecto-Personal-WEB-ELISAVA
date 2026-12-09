@@ -1,3 +1,13 @@
+## 2026-12-09 (4) — El retrato: lo que el archivo ve de mí (v1.7)
+
+- Petición de Ana: quitar apartados que sobran, que todo conecte gráficamente y un apartado que reflexione sobre lo que dicen de ella todos los datos.
+- **Fuera:** 03C «Seis años» (repetía «Versiones de mí»), la ruleta (tercer sistema para explorar discos, junto al tocadiscos y el calendario) y «Ecos» (sus hallazgos pasan al retrato). También la frase de cierre de los tableros de Pinterest, que ahora es un rasgo del retrato.
+- **06 · El retrato** (antes «Reconstruir»): A «Versiones de mí, año a año» y B **«Lo que el archivo ve de mí»** (`portrait.js`). Son seis rasgos («Alguien que…»); cada uno abre LA PRUEBA (cifras calculadas desde `data/echoes-data.js`, nada escrito a mano) y MI LECTURA (interpretación). Los símbolos ◉ ▦ ∞ marcan qué plataformas confirman cada rasgo y unos hilos los unen. Cierra con «Un retrato posible» y «Lo que el archivo no sabe».
+- **Hilo entre capítulos:** al final de cada capítulo, una línea vertical se dibuja y lleva al siguiente con su símbolo («SIGUE · ∞ 05 MIRAR · INSTAGRAM»). Los símbolos aparecen también en las tarjetas de 02 y en «Versiones de mí».
+- Pendiente para Ana: revisar las frases de «MI LECTURA», que son un borrador de interpretación y deben sonar a ella.
+
+---
+
 ## 2026-12-09 (3) — Cada capítulo dice de qué plataforma viene (v1.6)
 
 - Petición de Ana: que se entienda que 03, 04 y 05 son apartados de plataformas distintas.

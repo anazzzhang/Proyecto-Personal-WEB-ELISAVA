@@ -216,3 +216,22 @@ if (cursorLight && finePointer && !reduceMotion) {
   addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   addEventListener('resize', update); update();
 })();
+
+/* v1.7 · Hilo entre capítulos: al final de cada uno, una línea que se dibuja y lleva al siguiente */
+(() => {
+  const chapters = [...document.querySelectorAll('section[id]')].filter(s => s.querySelector(':scope > .section-top'));
+  const symbols = { sound: '◉', images: '▦', feed: '∞', reconstruction: '◉ ▦ ∞' };
+  chapters.forEach((sec, i) => {
+    const next = chapters[i + 1];
+    if (!next) return;
+    const [num, ...rest] = next.querySelector('.section-top span').textContent.split('/');
+    const a = document.createElement('a');
+    a.className = 'next-ch'; a.href = '#' + next.id;
+    a.innerHTML = `<span class="nc-line" aria-hidden="true"></span><span class="nc-k">SIGUE</span><span class="nc-sym" aria-hidden="true">${symbols[next.id] || '·'}</span><span class="nc-t"><b>${num.trim()}</b> ${rest.join('/').trim()}</span><span class="nc-arrow" aria-hidden="true">↓</span>`;
+    sec.appendChild(a);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { a.classList.add('drawn'); io.disconnect(); } }), { threshold: .6 });
+      io.observe(a);
+    } else a.classList.add('drawn');
+  });
+})();
