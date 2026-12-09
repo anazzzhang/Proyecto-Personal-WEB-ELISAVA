@@ -25,6 +25,7 @@
 
   const seen = new Set();
   const records = D.spotify.albums.filter(a => !seen.has(a.year) && seen.add(a.year));
+  window.EchoesDeck = { records, load: i => load(i) };
 
   /* ---------------------------------------------------------- vúmetro: marcas */
   const ticks = $('vu-ticks');

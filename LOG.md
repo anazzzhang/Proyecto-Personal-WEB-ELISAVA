@@ -1,3 +1,15 @@
+## 2026-12-09 (7) — Más resumida y visual: portadas y tipografía en movimiento (v2.0)
+
+- Petición de Ana: mucho más resumida, interactiva, simplificada y visual; jugar con portadas de Spotify, el algoritmo de Instagram y los pines de Pinterest, y con la tipografía; que imágenes y texto se muevan al hacer scroll. Referencias: anillo de imágenes en 3D, carrusel circular de fotos, discos flotantes, índice tipográfico con imágenes en línea.
+- **Portada:** anillo de 18 portadas reales que orbita alrededor del disco y gira con el scroll (`visual.js`).
+- **02 · El archivo:** las tres tarjetas se sustituyen por un **archivo tipográfico**. Son cuatro filas de nombres reales (artistas con su portada ◉, tableros ▦, hashtags ∞ y etiquetas de daylists ◉) que se deslizan en direcciones opuestas con el scroll y se inclinan con la velocidad. Al pasar por encima aparece la portada o el dato.
+- **04 · Lo que cambió:** nuevo **desfile de discos**, uno por año. Las portadas pasan y giran al bajar, con el año gigante detrás, y al pulsar un disco se pone en el tocadiscos (`window.EchoesDeck.load`).
+- **Fuera, para resumir:** índice de 01, pines y Instagram por mes, río de voces, vida de cada tablero, hashtags (ahora en el archivo tipográfico) y la banda tipográfica de 02.
+- Pinterest e Instagram no exportan imágenes, así que aparecen como tipografía con su símbolo. Si Ana quiere imágenes reales de sus pines, tendría que aportarlas ella.
+- Versión anterior por temas: commit fad0a97.
+
+---
+
 ## 2026-12-09 (6) — Por temas, no por plataformas (v1.9)
 
 - Petición de Ana: en vez de un capítulo por plataforma, mezclarlas con coherencia para que esté más ordenado y no parezca un popurrí.

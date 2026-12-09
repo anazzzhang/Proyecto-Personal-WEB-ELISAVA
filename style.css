@@ -1089,3 +1089,65 @@ html,body{overflow-x:clip}
 .sub-index a:hover i{color:var(--bg)}
 .portrait.first{margin-top:6vh}
 .blk-recon .chart-head{margin-bottom:28px}
+
+/* ===================================================================
+   v2.0 — Más visual: anillo de portadas, archivo tipográfico, desfile de discos
+   =================================================================== */
+/* 1 · anillo de portadas alrededor del disco de la portada */
+.hero-record{right:5vw;width:min(54vh,32vw)}
+.cover-ring{position:absolute;inset:0;pointer-events:none;z-index:0;perspective:1600px}
+.hr-disc{z-index:2}
+.cr-tile{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;background:#1a1a1a;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28);will-change:transform;backface-visibility:hidden}
+.cr-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.cr-tile .cv-fallback{display:grid;place-items:center;height:100%;font:700 12px var(--display);color:#eee;padding:6px;text-align:center}
+.cr-tile .cv-fallback i{display:none}
+@media(max-width:800px){.hero-record{right:-8vw;width:62vw}.cr-tile{width:24%}}
+
+/* 2 · archivo tipográfico (referencia: índice con imágenes en línea) */
+.traces-intro h2{font-size:clamp(46px,6.4vw,104px)}
+.type-archive{margin:10vh -8vw 2vh;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:3vh 0}
+.ta-row{position:relative;padding:.4vh 0}
+.ta-plat{position:absolute;left:8vw;top:-2px;z-index:2;font:8px var(--mono);letter-spacing:.2em;color:var(--muted);background:var(--bg);padding:2px 6px}
+.ta-line{display:inline-block;white-space:nowrap;font:400 clamp(40px,5.6vw,92px)/1.12 var(--serif);letter-spacing:-.02em;will-change:transform}
+.ta-row:nth-child(2) .ta-line,.ta-row:nth-child(4) .ta-line{font-style:italic}
+.ta-row:nth-child(3) .ta-line{font-family:var(--display);font-weight:700;letter-spacing:-.06em}
+.ta-item{cursor:default;transition:opacity .4s}
+.type-archive:hover .ta-item{opacity:.35}
+.type-archive .ta-item:hover{opacity:1}
+.ta-thumb{display:inline-grid;place-items:center;width:.82em;height:.82em;margin:0 .14em 0 .22em;vertical-align:-.06em;overflow:hidden;background:var(--ink);color:var(--bg);font:300 .42em/1 var(--display)}
+.ta-thumb:not(.has-cover):before{content:attr(data-sym)}
+.ta-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ta-thumb .cv-fallback{font:700 .3em var(--display)}
+.ta-thumb .cv-fallback i{display:none}
+.ta-peek{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:220px;background:var(--bg);border:1px solid var(--ink);padding:8px;opacity:0;transition:opacity .25s;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.ta-peek.on{opacity:1}
+.ta-peek img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ta-peek b{display:grid;place-items:center;aspect-ratio:1;font:300 90px var(--display);background:var(--ink);color:var(--bg)}
+.ta-peek span{display:block;font:8px/1.5 var(--mono);letter-spacing:.12em;margin-top:8px;text-transform:uppercase}
+.ta-hint{margin-top:2vh}
+
+/* 3 · desfile de discos (referencia: discos flotantes) */
+.parade{height:340vh;position:relative}
+.pd-sticky{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden;display:flex;flex-direction:column}
+.pd-track{display:flex;gap:6vw;align-items:center;flex:1;will-change:transform;position:relative;z-index:1}
+.pd-item{appearance:none;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:22px;flex:none;--near:0}
+.pd-disc{position:relative;display:block;width:min(30vw,52vh);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#111;box-shadow:0 40px 80px -20px rgba(0,0,0,.5),0 0 calc(var(--near) * 90px) rgba(255,255,255,calc(var(--near) * .35));transform-style:preserve-3d;transition:box-shadow .4s}
+.pd-art,.pd-art img,.pd-art .cv-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:grid;place-items:center}
+.pd-art .cv-fallback{font:800 5vw var(--display);color:#eee}
+.pd-art .cv-fallback i{display:none}
+.pd-shine{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,255,255,.35) 14%,transparent 20% 55%,rgba(255,255,255,.22) 60%,transparent 66%),repeating-radial-gradient(circle,rgba(0,0,0,.08) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
+.pd-hole{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--bg) 0 28%,rgba(230,230,230,.92) 29% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 0 0 6px rgba(255,255,255,.12)}
+.pd-cap{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:calc(.35 + var(--near) * .65);max-width:min(30vw,52vh)}
+.pd-cap b{font:500 10px var(--mono);letter-spacing:.2em}
+.pd-cap i{font:italic 500 clamp(20px,2vw,30px)/1.15 var(--serif);margin:6px 0 4px}
+.pd-cap span{font:9px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.pd-item:hover .pd-disc,.pd-item:focus-visible .pd-disc{box-shadow:0 40px 80px -20px rgba(0,0,0,.5),0 0 100px rgba(255,255,255,.5)}
+.pd-year{position:absolute;left:50%;bottom:2vh;transform:translateX(-50%);margin:0;font:800 clamp(120px,24vw,380px)/.8 var(--display);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 35%,transparent);z-index:0;pointer-events:none}
+.parade.static{height:auto}.parade.static .pd-sticky{position:static;height:auto}.parade.static .pd-track{overflow-x:auto;padding:4vh 0}
+@media(max-width:800px){.pd-disc{width:68vw}.pd-cap{max-width:68vw}.parade{height:300vh}}
+.ta-thumb{position:relative}
+.ta-thumb img{position:absolute;inset:0}
+.parade{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.pd-sticky>.chart-head{margin:0 max(6vw,calc(50vw - 50% + 0px))}
+.pd-sticky>.chart-head{margin:0 8vw}
+@media(max-width:800px){.pd-sticky>.chart-head{margin:0 6vw}}

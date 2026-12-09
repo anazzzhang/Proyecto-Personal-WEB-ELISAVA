@@ -100,7 +100,7 @@
     const f = hover != null ? hover : riverFocus;
     riverPaths.forEach((p, i) => { p.classList.toggle('dim', f != null && i !== f); p.classList.toggle('hi', f === i); });
   }
-  riverSeries.forEach((s, i) => {
+  if (legend) riverSeries.forEach((s, i) => {
     const b = el('button', 'legend-item', `<i style="--o:${TONES[i]}"></i>${an(s.name)}`);
     b.type = 'button'; b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => { riverFocus = riverFocus === i ? null : i; legend.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === riverFocus))); applyRiverFocus(); });
@@ -349,7 +349,7 @@
   });
 
   const algoTags = ['fyp', 'explore', 'viral', 'reels', 'reel', 'trending', 'explorepage', 'relatable', 'aesthetic', 'foryou', 'foryoupage'];
-  const cloud = (ul, list) => list.forEach((t, i) => ul.appendChild(el('li', '', `#${esc(t)}`)).style.setProperty('--i', i));
+  const cloud = (ul, list) => ul && list.forEach((t, i) => ul.appendChild(el('li', '', `#${esc(t)}`)).style.setProperty('--i', i));
   cloud($('#tags-me'), ig.topHashtags.filter(t => !algoTags.includes(t)).slice(0, 22));
   cloud($('#tags-algo'), ig.topHashtags.filter(t => algoTags.includes(t)));
 
