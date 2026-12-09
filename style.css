@@ -1058,3 +1058,21 @@ html,body{overflow-x:clip}
   .pt-sum{grid-template-columns:1fr}
   .nc-line{height:10vh}
 }
+
+/* v1.8 — Spotify Wrapped del año: 72.000 minutos como días encendidos */
+.wrapped{margin:8vh 0 4vh;padding:28px 0 8px;border-top:1px solid var(--ink)}
+.wr-num{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:10px 0 28px}
+.wr-num .count{font:800 clamp(72px,11vw,170px)/.85 var(--display);letter-spacing:-.075em}
+.wr-unit{font:italic 500 clamp(28px,3.4vw,52px) var(--serif)}
+.wr-row{display:grid;grid-template-columns:56px minmax(0,1fr) 80px;align-items:center;gap:16px;margin-bottom:12px}
+.wr-y,.wr-d{font:500 10px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.wr-d{text-align:right}
+.wr-cells{display:flex;flex-wrap:wrap;gap:4px}
+.wr-cells i{width:clamp(10px,1.35vw,18px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:linear-gradient(90deg,var(--ink) calc(var(--fill) * 100%),transparent 0);opacity:.08;transition:opacity .5s var(--ease-soft) calc(var(--i) * 28ms),box-shadow .5s calc(var(--i) * 28ms)}
+.wrapped.lit .wr-cells i{opacity:1}
+.wrapped.lit .wr-row:last-child .wr-cells i{box-shadow:0 0 10px rgba(255,255,255,.35)}
+.wr-copy{font:italic 500 clamp(20px,2vw,28px)/1.4 var(--serif);max-width:40ch;margin:24px 0 10px}
+@media(max-width:700px){.wr-row{grid-template-columns:40px minmax(0,1fr);}.wr-d{grid-column:2;text-align:left}}
+.wr-cells{display:grid;grid-template-columns:repeat(var(--cols,50),minmax(0,1fr));gap:3px}
+.wr-cells i{width:auto;max-width:18px}
+@media(max-width:700px){.wr-cells{grid-template-columns:repeat(calc(var(--cols,50) / 2),minmax(0,1fr))}}

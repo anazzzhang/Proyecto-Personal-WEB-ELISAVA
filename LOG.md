@@ -1,3 +1,11 @@
+## 2026-12-09 (5) — 72.000 minutos en 2026 (v1.8)
+
+- Dato aportado por Ana: este año ha escuchado música durante 72.000 minutos (Spotify Wrapped 2026). No viene de la exportación.
+- Nuevo bloque al inicio de 03 · Spotify: «72.000 minutos», con dos filas de cuadrados, un cuadrado por día: 2021 (8 días, desde el 27.08, inicio del archivo) frente a 2026 (50 días). El texto aclara que 2021 es un año incompleto.
+- Nota de fuente: la exportación termina el 22.10.2026 y suma 1.144 h de ese año; Wrapped cuenta unas semanas más. El dato vive en `data-minutes` de `#wrapped` y los cálculos salen de ahí.
+
+---
+
 ## 2026-12-09 (4) — El retrato: lo que el archivo ve de mí (v1.7)
 
 - Petición de Ana: quitar apartados que sobran, que todo conecte gráficamente y un apartado que reflexione sobre lo que dicen de ella todos los datos.
