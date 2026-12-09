@@ -1,3 +1,13 @@
+## 2026-12-09 (8) — Menos texto, el scroll manda (v2.1)
+
+- Petición de Ana: mucho menos texto, jugar con el scroll, que sea interactivo.
+- **01 · La pregunta** ahora es una escena fija: la pregunta se ilumina palabra a palabra al bajar, mientras diez portadas se alejan, se desenfocan y pierden color (se olvidan). Fuera el texto largo, las cuatro subpreguntas y la cita.
+- **03A · 72.000 minutos:** el contador avanza con el scroll y los días se encienden uno a uno (2021 se llena enseguida; 2026, con todo el recorrido).
+- **Texto recortado:** fuera los párrafos de cabecera de cada capítulo, los textos de lectura de gráficos, casi todas las notas, los subíndices «En este capítulo», las frases de Ana en las preguntas de 07 y la nota de la cápsula. Se acortan la portada, la nota de privacidad, el retrato («Los datos dicen qué. Nunca por qué.»), los pasos para pedir datos y el cierre. Unas 700 palabras menos en pantalla.
+- Se mantienen las notas de fuente imprescindibles (Wrapped frente a la exportación).
+
+---
+
 ## 2026-12-09 (7) — Más resumida y visual: portadas y tipografía en movimiento (v2.0)
 
 - Petición de Ana: mucho más resumida, interactiva, simplificada y visual; jugar con portadas de Spotify, el algoritmo de Instagram y los pines de Pinterest, y con la tipografía; que imágenes y texto se muevan al hacer scroll. Referencias: anillo de imágenes en 3D, carrusel circular de fotos, discos flotantes, índice tipográfico con imágenes en línea.

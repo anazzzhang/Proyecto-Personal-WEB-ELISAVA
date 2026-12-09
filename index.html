@@ -14,17 +14,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2.0">
-  <script src="./data/echoes-data.js?v=2.0" defer></script>
-  <script src="./script.js?v=2.0" defer></script>
-  <script src="./data-views.js?v=2.0" defer></script>
-  <script src="./covers.js?v=2.0" defer></script>
-  <script src="./deck.js?v=2.0" defer></script>
-  <script src="./memory.js?v=2.0" defer></script>
-  <script src="./visual.js?v=2.0" defer></script>
-  <script src="./portrait.js?v=2.0" defer></script>
-  <script src="./echo.js?v=2.0" defer></script>
-  <script src="./scroll.js?v=2.0" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2.1">
+  <script src="./data/echoes-data.js?v=2.1" defer></script>
+  <script src="./script.js?v=2.1" defer></script>
+  <script src="./data-views.js?v=2.1" defer></script>
+  <script src="./covers.js?v=2.1" defer></script>
+  <script src="./deck.js?v=2.1" defer></script>
+  <script src="./memory.js?v=2.1" defer></script>
+  <script src="./visual.js?v=2.1" defer></script>
+  <script src="./portrait.js?v=2.1" defer></script>
+  <script src="./echo.js?v=2.1" defer></script>
+  <script src="./scroll.js?v=2.1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -63,36 +63,21 @@
           <span class="hr-cta">PON UN DISCO ↓</span>
         </a>
       <div class="hero-foot">
-        <p>Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.</p>
+        <p>Quién fui, según lo que guardaron por mí.</p>
         <a class="scroll-link" href="#question"><span>EMPIEZA EL RECORRIDO</span><b>↓</b></a>
         <span class="vertical-note">IDENTIDAD · MEMORIA · HUELLA DIGITAL</span>
       </div>
       <div class="hero-index">FIG. 001 <span>—</span> A STUDY OF THE SELF</div>
     </section>
 
-    <section class="question section-pad" id="question">
-      <div class="section-top"><span>01 / LA PREGUNTA</span><span>OBSERVAR PARA RECORDAR</span></div>
-      <div class="question-grid">
-        <div class="question-side reveal">
-          <span class="big-index">01</span>
-          <p class="micro-label">UNA INVESTIGACIÓN PERSONAL</p>
-          <div class="orbit-mark" aria-hidden="true"><span></span><span></span><span></span><b>?</b></div>
-        </div>
-        <div class="question-main reveal">
-          <h2>¿Y si las plataformas recordaran versiones de mí que <em><button class="word-trigger" type="button" data-note="Lo que una plataforma conserva no siempre coincide con lo que yo recuerdo.">yo ya he olvidado?</button></em></h2>
-          <div class="question-copy">
-            <p>Cada búsqueda, canción guardada o imagen que nos detiene deja un pequeño rastro. Con el tiempo, esos fragmentos forman un archivo involuntario: una memoria digital que conserva intereses, obsesiones y etapas que quizá ya no reconocemos como propias.</p>
-            <p class="muted-copy">¿Cómo pueden nuestros rastros digitales ayudarnos a reconstruir versiones anteriores de nuestra identidad y comprender cómo hemos evolucionado con el tiempo?</p>
-            <ol class="subquestions">
-              <li><span>Q.01</span>¿Cuánto de nuestro antiguo yo hemos olvidado?</li>
-              <li><span>Q.02</span>¿Hasta qué punto nuestras plataformas funcionan como archivos de nuestra memoria?</li>
-              <li><span>Q.03</span>¿Somos conscientes de cuánto influye el entorno digital en quiénes somos?</li>
-              <li><span>Q.04</span>¿Qué ocurre cuando descubrimos una versión de nosotros que ya no reconocemos del todo?</li>
-            </ol>
-          </div>
+    <section class="question scrolly" id="question">
+      <div class="section-top section-pad-x"><span>01 / LA PREGUNTA</span><span>BAJA DESPACIO</span></div>
+      <div class="sq-stage" id="sq-stage">
+        <div class="sq-sticky">
+          <div class="sq-covers" id="sq-covers" aria-hidden="true"></div>
+          <h2 class="sq-text" id="sq-text">¿Y si las plataformas recordaran versiones de mí que <em>yo ya he olvidado?</em></h2>
         </div>
       </div>
-      <div class="quote-strip"><span>MEMORY IS NOT A FIXED PLACE.</span><span>IT IS ALWAYS IN THE MAKING.</span><span>— NOTE 001</span></div>
     </section>
 
     <section class="traces section-pad" id="traces">
@@ -103,8 +88,8 @@
       </div>
       <!-- Archivo tipográfico: filas que se mueven con el scroll (visual.js) -->
       <div class="type-archive" id="type-archive" aria-label="Nombres reales de mi archivo: artistas, tableros y etiquetas"></div>
-      <p class="interaction-hint ta-hint">↗ PASA POR ENCIMA DE UN NOMBRE PARA VER SU PORTADA</p>
-      <p class="privacy-note"><span>*</span> Datos reales de mis exportaciones de Spotify, Pinterest e Instagram, reducidos a cifras agregadas. No se publican mensajes, contactos, ubicaciones ni categorías publicitarias personales.</p>
+      <p class="interaction-hint ta-hint">↗ PASA POR ENCIMA</p>
+      <p class="privacy-note"><span>*</span> Solo cifras agregadas. Sin mensajes, contactos ni ubicaciones.</p>
     </section>
 
 
@@ -114,19 +99,16 @@
       <div class="data-heading reveal">
         <p class="micro-label">EL TIEMPO QUE LES DI</p>
         <h2 id="ritmo-title">Cuánto tiempo<br><em>dejé en ellas.</em></h2>
-        <p><b><span class="count" data-count="sp-hours">0</span> horas</b> de música, <b><span class="count" data-count="pt-pins">0</span> imágenes</b> guardadas y <b><span data-bind="pr-likes"></span> me gusta</b>. Tres maneras de pasar el tiempo, medidas por alguien que no estaba ahí.</p>
       </div>
-      <nav class="sub-index reveal" data-label="◉ SPOTIFY · EN ESTE CAPÍTULO" aria-label="En este capítulo"><a href="#wrapped"><b>A</b><i>◉</i>72.000 minutos</a><a href="#c-heat"><b>B</b><i>◉</i>La hora</a><a href="#cal-block"><b>C</b><i>◉</i>Un disco cada día</a></nav>
-
       <div class="blk" data-plat="spotify">
       <!-- Dato de la autora: Spotify Wrapped 2026 (no viene de la exportación) -->
-      <div class="wrapped reveal" id="wrapped" data-minutes="72000" data-year="2026">
+      <div class="wr-scrub" id="wr-scrub"><div class="wrapped" id="wrapped" data-minutes="72000" data-year="2026">
         <p class="micro-label">03A · SOLO ESTE AÑO</p>
-        <p class="wr-num"><span class="count" data-count="wr-min">72.000</span><span class="wr-unit">minutos</span></p>
+        <p class="wr-num"><span class="wr-count" id="wr-count">0</span><span class="wr-unit">minutos</span></p>
         <div class="wr-days" id="wr-days" aria-hidden="true"></div>
-        <p class="wr-copy" id="wr-copy">Son 1.200 horas: 50 días enteros de música, uno detrás de otro.</p>
+        <p class="wr-copy" id="wr-copy">50 días enteros de música.</p>
         <p class="data-note" id="wr-note">Dato de mi Spotify Wrapped 2026.</p>
-      </div>
+      </div></div>
       </div>
 
       <div class="blk" data-plat="spotify">
@@ -157,7 +139,6 @@
           <div class="cal-light" aria-hidden="true"></div>
         </div>
         <div class="cal-detail" id="cal-detail" aria-live="polite"></div>
-        <p class="data-note">Cada día guarda el disco que más sonó. Las portadas llegan desde Spotify.</p>
       </div>
       </div>
 
@@ -169,10 +150,7 @@
       <div class="data-heading reveal">
         <p class="micro-label">DE QUIEN FUI A QUIEN SOY</p>
         <h2 id="cambio-title">Casi todo<br><em>cambió de forma.</em></h2>
-        <p>El archivo empieza con <strong data-bind="sp-first"></strong>. Desde entonces, casi todo cambió de voz.</p>
       </div>
-      <nav class="sub-index reveal" data-label="◉ ▦ ∞ · EN ESTE CAPÍTULO" aria-label="En este capítulo"><a href="#parade"><b>A</b><i>◉</i>Un disco por año</a><a href="#listening"><b>B</b><i>◉</i>Sala de escucha</a><a href="#c-forgotten"><b>C</b><i>◉</i>Lo que se quedó atrás</a><a href="#c-versions"><b>D</b><i>◉▦∞</i>Versiones de mí</a></nav>
-
       <div class="blk" data-plat="spotify">
       <!-- Desfile de discos: uno por año, se mueven y giran con el scroll (visual.js) -->
       <div class="parade" id="parade">
@@ -234,7 +212,6 @@
       <div class="forgotten reveal" id="c-forgotten">
         <div class="forgotten-head"><p class="micro-label">04C · CANCIONES QUE SE QUEDARON ATRÁS</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
         <ol class="forgotten-list" id="forgotten-list"></ol>
-        <p class="data-note">Sonaron muchas veces y, desde antes de junio de 2024, no han vuelto a sonar. Acerca el cursor o tócalas para traerlas de vuelta.</p>
       </div>
       </div>
 
@@ -255,10 +232,7 @@
       <div class="data-heading reveal">
         <p class="micro-label">LA MIRADA DEL ALGORITMO</p>
         <h2 id="mirada-title">Publico poco.<br><em>Miro mucho.</em></h2>
-        <p>Mi perfil casi no habla. Lo que las plataformas recuerdan de mí no es lo que publico, sino lo que miro, lo que guardo y lo que escucho. Y con eso me ponen nombre.</p>
       </div>
-      <nav class="sub-index reveal" data-label="∞ ◉ · EN ESTE CAPÍTULO" aria-label="En este capítulo"><a href="#c-ledger"><b>A</b><i>∞</i>Lo que muestro, lo que registran</a><a href="#c-daylist"><b>B</b><i>◉</i>Cómo me nombra Spotify</a></nav>
-
       <div class="blk" data-plat="instagram">
       <div class="ledger reveal" id="c-ledger">
         <div class="ledger-col"><p class="micro-label">05A · LO QUE YO MUESTRO</p><dl id="ledger-me"></dl></div>
@@ -285,7 +259,7 @@
         <div class="portrait-head reveal">
           <p class="micro-label">LAS TRES PLATAFORMAS JUNTAS</p>
           <h2 id="retrato-title">Si solo me conocieras<br><em>por mis datos.</em></h2>
-          <p>Después de <b data-bind="pr-hours"></b> horas de música, <b data-bind="pr-pins"></b> imágenes guardadas y <b data-bind="pr-likes"></b> me gusta, el archivo dibuja a alguien. Estos son sus rasgos. Cada uno lleva su prueba y, aparte, mi lectura: los datos dicen <i>qué</i>, nunca <i>por qué</i>.</p>
+          <p class="pt-lead">Los datos dicen <i>qué</i>. Nunca <i>por qué</i>.</p>
         </div>
         <div class="pt-board reveal">
           <div class="pt-cols" aria-hidden="true"><span>RASGO</span><span title="Spotify">◉</span><span title="Pinterest">▦</span><span title="Instagram">∞</span></div>
@@ -320,8 +294,7 @@
 
     <section class="archive section-pad" id="archive">
       <div class="section-top"><span>07 / Y TÚ</span><span>TU TURNO</span></div>
-      <div class="archive-heading reveal"><p class="micro-label">A PERSONAL DATA DIARY</p><h2>No todo lo que<br>queda <em><button class="word-trigger" type="button" data-note="Los datos hablan de acciones e intereses, pero no explican por completo quiénes somos.">nos define.</button></em></h2><p>Un archivo digital no es una biografía exacta. Es una colección de señales: algunas dicen mucho, otras se quedan en silencio. Ahora te toca a ti: ¿qué guardan de ti tus plataformas?</p></div>
-      <nav class="sub-index reveal" aria-label="En este capítulo"><a href="#your-year"><b>A</b>Tus respuestas</a><a href="#my-echo"><b>B</b>Tu eco</a><a href="#own-archive"><b>C</b>Empieza tu archivo</a></nav>
+      <div class="archive-heading reveal"><p class="micro-label">A PERSONAL DATA DIARY</p><h2>No todo lo que<br>queda <em><button class="word-trigger" type="button" data-note="Los datos hablan de acciones e intereses, pero no explican por completo quiénes somos.">nos define.</button></em></h2></div>
       <!-- 07 · Tu turno: los fragmentos preguntan al visitante (echo.js). Nada sale de su navegador. -->
       <div class="your-year reveal" id="your-year">
         <p class="yy-q">Mi archivo empieza en <b>2021</b>. <em>¿Y el tuyo?</em></p>
@@ -331,26 +304,23 @@
         <article class="q-card q-a reveal" data-key="cancion">
           <span class="q-top">FRAGMENT 001 · LO QUE ESCUCHO</span>
           <span class="fragment-graphic wave-mini" aria-hidden="true"></span>
-          <p class="q-mine">Una canción puede devolvernos a un momento que creíamos olvidado.</p>
           <label class="q-ask" for="q-cancion">¿Qué canción ya no escuchas, pero aún te sabes de memoria?</label>
           <input class="q-input" id="q-cancion" type="text" maxlength="70" autocomplete="off" placeholder="Escribe y deja que vuelva…">
         </article>
         <article class="q-card q-b reveal" data-key="imagen">
           <span class="q-top">FRAGMENT 002 · LO QUE GUARDO</span>
           <span class="fragment-graphic grid-mini" aria-hidden="true"></span>
-          <p class="q-mine">Guardar una imagen también puede ser guardar una posibilidad de quién queríamos ser.</p>
           <label class="q-ask" for="q-imagen">¿Qué guardabas para ser alguien que todavía no eras?</label>
           <input class="q-input" id="q-imagen" type="text" maxlength="70" autocomplete="off" placeholder="Escribe y deja que vuelva…">
         </article>
         <article class="q-card q-c reveal" data-key="algoritmo">
           <span class="q-top">FRAGMENT 003 · LO QUE ME MUESTRAN</span>
           <span class="fragment-graphic loop-mini" aria-hidden="true">∞</span>
-          <p class="q-mine">El algoritmo selecciona fragmentos, pero no conoce toda la historia que hay detrás.</p>
           <label class="q-ask" for="q-algoritmo">¿Qué crees que el algoritmo piensa de ti?</label>
           <input class="q-input" id="q-algoritmo" type="text" maxlength="70" autocomplete="off" placeholder="Escribe y deja que vuelva…">
         </article>
       </div>
-      <p class="interaction-hint">↗ TUS RESPUESTAS SE QUEDAN EN TU NAVEGADOR · NADIE MÁS LAS VE</p>
+      <p class="interaction-hint">↗ SOLO EN TU NAVEGADOR</p>
 
       <div class="my-echo reveal" id="my-echo">
         <div class="me-stage">
@@ -365,7 +335,6 @@
             <button type="button" class="me-btn" id="me-capsule">RECUÉRDAMELO DENTRO DE UN AÑO ◷</button>
             <button type="button" class="me-link" id="me-clear">BORRAR MIS RESPUESTAS</button>
           </div>
-          <p class="me-note">La cápsula descarga un recordatorio para tu calendario: dentro de un año volverás a leer lo que has escrito hoy y verás quién eras.</p>
         </div>
       </div>
 
@@ -373,9 +342,9 @@
         <p class="micro-label">EMPIEZA TU PROPIO ARCHIVO</p>
         <h3 class="oa-title">Tus plataformas también te recuerdan. <em>Pídeles lo que guardan.</em></h3>
         <ol class="oa-steps">
-          <li><b>Spotify</b><span>Cuenta → Privacidad de la cuenta → Descargar tus datos. Marca el historial de reproducción ampliado.</span><i>TARDA HASTA 30 DÍAS</i></li>
-          <li><b>Instagram</b><span>Centro de cuentas → Tu información y permisos → Descargar tu información.</span><i>FORMATO JSON</i></li>
-          <li><b>Pinterest</b><span>Configuración → Privacidad y datos → Solicitar tus datos.</span><i>LLEGA POR CORREO</i></li>
+          <li><b>Spotify</b><span>Cuenta → Privacidad → Descargar tus datos</span></li>
+          <li><b>Instagram</b><span>Centro de cuentas → Descargar tu información</span></li>
+          <li><b>Pinterest</b><span>Configuración → Privacidad → Solicitar tus datos</span></li>
         </ol>
       </div>
     </section>
@@ -384,7 +353,7 @@
       <div class="ending-top"><span>END OF THIS CHAPTER</span><span>TO BE CONTINUED ↗</span></div>
       <p class="micro-label">ECHOES OF WHO I WAS</p>
       <h2>Not who<br>I <em><button class="word-trigger" type="button" data-note="Una versión anterior de mí, vista desde el presente.">was.</button></em><br>Not yet who<br>I <em><button class="word-trigger" type="button" data-note="La identidad no es un resultado cerrado: sigue cambiando.">will be.</button></em></h2>
-      <p class="ending-copy">No somos un archivo cerrado. Somos una historia que cambia cada vez que la recordamos.<br><i>Somewhere in our digital past, a version of ourselves is still waiting to be found.</i></p>
+      <p class="ending-copy">No somos un archivo cerrado.</p>
       <a class="top-link" href="#top">VOLVER AL PRINCIPIO <span>↑</span></a>
       <div class="ending-asterisk" aria-hidden="true">*</div>
     </section>

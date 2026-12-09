@@ -145,3 +145,66 @@
     if (!reduce) tasks.push(move); else parade.classList.add('static');
   }
 })();
+
+/* =============================================================== 4. scroll que manda (v2.1) */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D = window.ECHOES_DATA, C = window.EchoesCovers;
+  const prog = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
+  const loop = [];
+  const tick = () => { loop.forEach(f => f()); requestAnimationFrame(tick); };
+
+  /* 01 · la pregunta se ilumina palabra a palabra; las portadas se alejan y se desenfocan (se olvidan) */
+  const stage = document.getElementById('sq-stage'), text = document.getElementById('sq-text'), box = document.getElementById('sq-covers');
+  if (stage && text) {
+    const words = [];
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; } const sp = document.createElement('span'); sp.className = 'sqw'; sp.textContent = w; words.push(sp); frag.appendChild(sp); });
+        n.replaceWith(frag);
+      } else walk(n);
+    });
+    walk(text);
+    const seen = new Set(), list = [];
+    if (D) [...(D.spotify.wheel || []), ...(D.spotify.albums || [])].forEach(a => { if (a.uri && !seen.has(a.album)) { seen.add(a.album); list.push(a); } });
+    const spots = [[8, 14], [80, 10], [16, 72], [86, 66], [44, 6], [62, 82], [4, 42], [92, 38], [30, 88], [70, 30]];
+    const tiles = box ? list.slice(0, spots.length).map((a, i) => {
+      const t = document.createElement('span'); t.className = 'sq-tile';
+      t.style.left = spots[i][0] + '%'; t.style.top = spots[i][1] + '%';
+      C ? C.paint(t, a) : null; box.appendChild(t); return t;
+    }) : [];
+    const draw = () => {
+      const r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = prog(stage);
+      const lit = p * 1.25 * words.length;
+      words.forEach((w, i) => w.style.opacity = Math.min(1, Math.max(0.1, lit - i)).toFixed(2));
+      tiles.forEach((t, i) => {
+        const [x, y] = spots[i], dx = (x - 50) / 50, dy = (y - 50) / 50;
+        t.style.transform = `translate(-50%,-50%) translate(${(dx * p * 30).toFixed(1)}vw,${(dy * p * 24).toFixed(1)}vh) scale(${(1 - p * .35).toFixed(3)}) rotate(${((i % 2 ? 1 : -1) * p * 14).toFixed(1)}deg)`;
+        t.style.filter = `blur(${(p * 14).toFixed(1)}px) grayscale(${p.toFixed(2)})`;
+        t.style.opacity = (1 - p * 0.75).toFixed(2);
+      });
+    };
+    draw(); if (reduce) words.forEach(w => w.style.opacity = 1); else loop.push(draw);
+  }
+
+  /* 03A · los 72.000 minutos se cuentan y los días se encienden al ritmo del scroll */
+  const scrub = document.getElementById('wr-scrub'), count = document.getElementById('wr-count'), wr = document.getElementById('wrapped');
+  if (scrub && count && wr) {
+    const total = +wr.dataset.minutes, nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+    const draw = () => {
+      const r = scrub.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = reduce ? 1 : Math.min(1, prog(scrub) * 1.15);
+      count.textContent = nf.format(Math.round(total * p / 100) * 100);
+      const rows = wr.querySelectorAll('.wr-row');
+      rows.forEach((row, ri) => {
+        const cells = row.querySelectorAll('.wr-cells i');
+        const share = ri === rows.length - 1 ? p : Math.min(1, p * 6);  // 2021 se llena enseguida; 2026, con todo el scroll
+        cells.forEach((c, i) => c.classList.toggle('on', i < share * cells.length));
+      });
+    };
+    draw(); if (!reduce) loop.push(draw);
+  }
+  if (!reduce) requestAnimationFrame(tick);
+})();

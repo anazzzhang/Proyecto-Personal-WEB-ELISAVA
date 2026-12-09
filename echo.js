@@ -98,10 +98,8 @@
     ctx.fillText('ECHOES OF WHO I WAS · ANAZZZHANG.GITHUB.IO/PROYECTO-PERSONAL-WEB-ELISAVA', C, W - 64);
     ctx.globalAlpha = 1; ctx.textAlign = 'left';
     // texto lateral
-    copy.textContent = filled === 0
-      ? 'Responde a los fragmentos y tu disco irá apareciendo: el año en que empieza tu archivo en la etiqueta y tus respuestas grabadas en los surcos.'
-      : filled < 4 ? `Tu disco va apareciendo: ${filled} de 4 huellas. Cada respuesta enciende un poco más la luz.`
-      : 'Tu disco está completo. Guárdalo, o envíatelo al futuro: dentro de un año quizá ya no te reconozcas del todo en él.';
+    copy.textContent = filled === 0 ? 'Responde y tu disco aparecerá.'
+      : filled < 4 ? `${filled} de 4 huellas.` : 'Tu disco está completo.';
     box.classList.toggle('complete', filled === 4);
   }
   function arcText(str, cx, cy, r, start, color, font) {

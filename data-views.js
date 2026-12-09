@@ -80,8 +80,8 @@
     const rows = [[y0.year, d0], [wy, days]];
     $('#wr-days').style.setProperty('--cols', Math.ceil(Math.max(...rows.map(r => r[1]))));
     $('#wr-days').innerHTML = rows.map(([y, n], r) => `<div class="wr-row"><span class="wr-y">${y}</span><span class="wr-cells">${Array.from({ length: Math.ceil(n) }, (_, i) => `<i style="--i:${i + r * 4};--fill:${Math.min(1, n - i).toFixed(2)}"></i>`).join('')}</span><span class="wr-d">${nf.format(Math.round(n))} días</span></div>`).join('');
-    $('#wr-copy').textContent = `Son ${nf.format(Math.round(hrs))} horas: ${nf.format(Math.round(days))} días enteros de música, uno detrás de otro. En ${y0.year}, desde que empieza mi archivo (${fmtDate(sp.range[0]).slice(0, 5)}), fueron ${nf.format(Math.round(d0))}.`;
-    if (yW) $('#wr-note').textContent = `Dato de mi Spotify Wrapped ${wy}. Mi exportación termina el ${fmtDate(sp.range[1])} y suma ${nf.format(Math.round(yW.hours))} h de ese año; Wrapped cuenta unas semanas más.`;
+    $('#wr-copy').textContent = `${nf.format(Math.round(days))} días enteros de música.`;
+    if (yW) $('#wr-note').textContent = `Spotify Wrapped ${wy}. Mi exportación (hasta el ${fmtDate(sp.range[1])}) suma ${nf.format(Math.round(yW.hours))} h.`;
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { wrEl.classList.add('lit'); o.disconnect(); } }), { threshold: .4 }).observe(wrEl);
   }
   bind('sp-partial', `${firstYear.year} empieza el ${fmtDate(sp.range[0])} y ${lastYear.year} termina el ${fmtDate(sp.range[1])}, fecha de la exportación: son años incompletos.`);
