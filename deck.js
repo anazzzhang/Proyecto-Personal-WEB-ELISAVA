@@ -61,18 +61,17 @@
      Els de dalt pengen cap avall i els de baix s'aixequen, com si els miressis des del mig de la pila. */
   function layoutStack() {
     if (!crate.classList.contains('stack')) return;
-    const n = sleeves.length, plinth = deck.querySelector('.tt-plinth');
-    const avail = innerWidth < 900 ? Math.min(620, innerWidth * 1.45) : Math.max(320, (plinth ? plinth.getBoundingClientRect().height : 600) * 1.12);
-    const BAR = 24, ang = sleeves.map((_, i) => { const k = n > 1 ? (i - (n - 1) / 2) / ((n - 1) / 2) : 0; return { k, a: 87 - 22 * Math.abs(k) }; });
-    const S = ang.reduce((t, o) => t + Math.cos(o.a * Math.PI / 180), 0);
-    const W = Math.max(160, Math.min(crate.clientWidth, (avail - n * BAR) / S));
+    // v6.5: tots els vinils amb la mateixa inclinació i la barra just a sobre del seu disc: es llegeix com una pila
+    const n = sleeves.length, plinth = deck.querySelector('.tt-plinth'), A = 76, BAR = 24, GAP = 10;
+    const avail = innerWidth < 900 ? Math.min(760, innerWidth * 1.7) : Math.max(360, (plinth ? plinth.getBoundingClientRect().height : 600) * 1.18);
+    const c = Math.cos(A * Math.PI / 180);
+    const W = Math.max(170, Math.min(crate.clientWidth * 0.92, innerWidth < 900 ? 300 : 420, (avail - n * (BAR + GAP)) / (n * c)));
     crate.style.setProperty('--w', W.toFixed(0) + 'px');
-    sleeves.forEach((s, i) => {
-      const { k, a } = ang[i];
-      s.classList.toggle('down', k > 0);
-      s.style.setProperty('--a', (k > 0 ? a : -a).toFixed(1) + 'deg');
-      s.style.setProperty('--h', (Math.cos(a * Math.PI / 180) * W).toFixed(1) + 'px');
-      s.style.zIndex = String(n - Math.round(Math.abs(k) * n));
+    sleeves.forEach(s => {
+      s.classList.remove('down');
+      s.style.setProperty('--a', A + 'deg');
+      s.style.setProperty('--h', (c * W).toFixed(1) + 'px');
+      s.style.zIndex = '';
     });
   }
   layoutStack(); addEventListener('resize', layoutStack); setTimeout(layoutStack, 400);
@@ -98,12 +97,13 @@
     sleeves[current].classList.remove('out');
     current = -1; vinyl.remove(); deck.classList.remove('has-disc'); describe();
   }
+  // v6.5: sense repetir el que ja diu la barra de la col·lecció ni el reproductor de Spotify
+  const yInfo = Object.fromEntries((D.spotify.years || []).map(y => [y.year, y]));
   function describe() {
-    if (current < 0) { now.innerHTML = '<b>EL PLAT ÉS BUIT</b><em>TRIA UN DISC DE LA COL·LECCIÓ</em>'; return; }
-    const r = records[current];
-    now.innerHTML = playing
-      ? `<span class="now-dot"></span><b>SONA · ${r.year}</b> «${esc(r.track)}» — ${esc(r.artist)}<em>DEL DISC «${esc(r.album)}» · ${nf1.format(r.hours)} H AQUELL ANY</em>`
-      : `<b>${r.year}</b> «${esc(r.album)}» — ${esc(r.artist)}<em>BAIXA EL BRAÇ O PREM START</em>`;
+    if (current < 0) { now.innerHTML = '<b>EL PLAT ÉS BUIT</b>'; return; }
+    const r = records[current], Y = yInfo[r.year] || {};
+    const facts = `${Y.hours ? `${Math.round(Y.hours).toLocaleString('ca-ES')} H DE MÚSICA` : ''}${Y.topTrack ? ` · LA CANÇÓ DE L’ANY: «${esc(Y.topTrack.name)}»` : ''}`;
+    now.innerHTML = `${playing ? '<span class="now-dot"></span><b>SONA</b> ' : ''}<b>${r.year}</b> ${facts}`;
   }
 
   /* ---------------------------------------------------------- arrastrar fundas (con disco fantasma) */

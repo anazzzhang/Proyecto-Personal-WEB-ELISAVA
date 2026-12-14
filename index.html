@@ -14,23 +14,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=6.4">
-  <script src="./data/echoes-data.js?v=6.4" defer></script>
-  <script src="./script.js?v=6.4" defer></script>
-  <script src="./data-views.js?v=6.4" defer></script>
-  <script src="./covers.js?v=6.4" defer></script>
-  <script src="./deck.js?v=6.4" defer></script>
-  <script src="./memory.js?v=6.4" defer></script>
-  <script src="./ascii.js?v=6.4" defer></script>
-  <script src="./sky.js?v=6.4" defer></script>
-  <script src="./sky-cosmos.js?v=6.4" defer></script>
-  <script src="./visual.js?v=6.4" defer></script>
-  <script src="./game.js?v=6.4" defer></script>
-  <script src="./portrait.js?v=6.4" defer></script>
-  <script src="./echo.js?v=6.4" defer></script>
-  <script src="./bg-cosmos.js?v=6.4" defer></script>
-  <script src="./sound.js?v=6.4" defer></script>
-  <script src="./scroll.js?v=6.4" defer></script>
+  <link rel="stylesheet" href="./style.css?v=6.5">
+  <script src="./data/echoes-data.js?v=6.5" defer></script>
+  <script src="./script.js?v=6.5" defer></script>
+  <script src="./data-views.js?v=6.5" defer></script>
+  <script src="./covers.js?v=6.5" defer></script>
+  <script src="./deck.js?v=6.5" defer></script>
+  <script src="./memory.js?v=6.5" defer></script>
+  <script src="./ascii.js?v=6.5" defer></script>
+  <script src="./sky.js?v=6.5" defer></script>
+  <script src="./sky-cosmos.js?v=6.5" defer></script>
+  <script src="./visual.js?v=6.5" defer></script>
+  <script src="./game.js?v=6.5" defer></script>
+  <script src="./portrait.js?v=6.5" defer></script>
+  <script src="./echo.js?v=6.5" defer></script>
+  <script src="./bg-cosmos.js?v=6.5" defer></script>
+  <script src="./sound.js?v=6.5" defer></script>
+  <script src="./scroll.js?v=6.5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Salta al contingut</a>
@@ -105,7 +105,7 @@
       <div class="hs-stage" id="hs-archive">
         <div class="hs-sticky">
           <div class="hs-track" id="hs-track">
-            <article class="hs-panel hs-intro"><p class="micro-label">EL MEU ARXIU · SPOTIFY 2021—2026</p><h2>Cinc anys<br>dins dels meus<br><em>auriculars.</em></h2><span class="hs-arrow" aria-hidden="true">→</span></article>
+            <article class="hs-panel hs-intro"><h2>Cinc anys<br>dins dels meus<br><em>auriculars.</em></h2><span class="hs-arrow" aria-hidden="true">→</span></article>
             <article class="hs-panel" data-panel="escuche"><p class="micro-label">EL QUE MÉS VA SONAR</p><h2>Escoltar<em>.</em></h2><p class="hs-num"><b data-bind="hs-hours"></b> hores</p><div class="hs-items hs-artists" id="hs-artists"></div></article>
             <article class="hs-panel" data-panel="noche"><p class="micro-label">ENTRE LES 0 I LES 5 DE LA MATINADA</p><h2>De nit<em>.</em></h2><p class="hs-num" id="hs-night-num"></p><div class="hs-items hs-nights" id="hs-nights"></div></article>
             <article class="hs-panel" data-panel="volvi"><p class="micro-label">EL QUE NO SE’N VA ANAR MAI</p><h2>Tornar<em>.</em></h2><p class="hs-num" id="hs-back-num"></p><div class="hs-items hs-backs" id="hs-backs"></div></article>
@@ -123,7 +123,6 @@
     <section class="data-scroll section-pad" id="ritmo" aria-labelledby="ritmo-title">
       <div class="section-top"><span>03 / EL RITME</span><span>QUANT I QUAN</span></div>
       <div class="data-heading reveal">
-        <p class="micro-label">EL TEMPS QUE HI VAIG PASSAR</p>
         <h2 id="ritmo-title">Quant temps<br><em>hi vaig deixar.</em></h2>
       </div>
       <div class="blk">
@@ -146,24 +145,12 @@
     <section class="data-scroll alt section-pad" id="cambio" aria-labelledby="cambio-title">
       <div class="section-top"><span>04 / EL QUE VA CANVIAR</span><span>2021 → 2026</span></div>
       <div class="data-heading reveal">
-        <p class="micro-label">DE QUI ERA A QUI SÓC</p>
         <h2 id="cambio-title">Gairebé tot<br><em>va canviar de forma.</em></h2>
       </div>
       <div class="blk">
-      <!-- Desfile de discos: uno por año, se mueven y giran con el scroll (visual.js) -->
-      <div class="parade" id="parade">
-        <div class="pd-sticky">
-          <div class="chart-head"><p class="micro-label">04A · UN DISC PER ANY</p><span class="chart-hint">BAIXA I MIRA PASSAR ELS ANYS · PREM-NE UN PER POSAR-LO</span></div>
-          <div class="pd-track" id="pd-track"></div>
-          <p class="pd-year" id="pd-year" aria-hidden="true"></p>
-        </div>
-      </div>
-      </div>
-
-      <div class="blk">
       <!-- 03A SALA DE ESCUCHA — tocadiscos (deck.js) -->
       <div class="listen reveal" id="listening">
-        <div class="chart-head"><p class="micro-label">04B · SALA D’ESCOLTA</p><span class="chart-hint">TRIA UN DISC DE LA COL·LECCIÓ · BAIXA EL BRAÇ</span></div>
+        <div class="chart-head"><p class="micro-label">04A · UN DISC PER ANY</p><span class="chart-hint">TRIA UN DISC · BAIXA EL BRAÇ</span></div>
         <div class="listen-grid">
           <div class="tt" id="deck" aria-label="Tocadiscos: arrossega un disc al plat i baixa el braç perquè soni">
             <div class="tt-plinth">
@@ -194,10 +181,9 @@
             </div>
           </div>
           <div class="listen-side">
-            <div class="coll-head"><p class="micro-label">LA COL·LECCIÓ · UN DISC PER ANY</p><span>TRIA’N UN O ARROSSEGA’L AL PLAT</span></div>
             <div class="crate stack" id="crate" role="list" aria-label="La col·lecció: un disc per cada any"></div>
             <p class="deck-now" id="deck-now" aria-live="polite"></p>
-            <div class="deck-embed" id="deck-embed"><div id="deck-embed-slot"></div><p class="deck-embed-note">VIA SPOTIFY · 30 S SENSE SESSIÓ · SENCERES AMB SESSIÓ</p></div>
+            <div class="deck-embed" id="deck-embed"><div id="deck-embed-slot"></div><p class="deck-embed-note">30 S SENSE SESSIÓ DE SPOTIFY</p></div>
           </div>
         </div>
       </div>
@@ -205,7 +191,7 @@
 
       <div class="blk">
       <div class="forgotten reveal" id="c-forgotten">
-        <div class="forgotten-head"><p class="micro-label">04C · CANÇONS QUE ES VAN QUEDAR ENRERE</p><span>L’ÚLTIMA VEGADA QUE VAN SONAR</span></div>
+        <div class="forgotten-head"><p class="micro-label">04B · CANÇONS QUE ES VAN QUEDAR ENRERE</p><span>L’ÚLTIMA VEGADA QUE VAN SONAR</span></div>
         <ol class="forgotten-list" id="forgotten-list"></ol>
       </div>
       </div>
@@ -239,7 +225,6 @@
       <div class="section-top"><span>06 / EL RETRAT</span><span>EL QUE L’ARXIU VEU DE MI</span></div>
       <div class="portrait first" id="portrait">
         <div class="portrait-head reveal">
-          <p class="micro-label">EL QUE L’ARXIU VEU DE MI</p>
           <h2 id="retrato-title">Si només em coneguessis<br><em>per les meves dades.</em></h2>
           <p class="pt-lead">Les dades diuen <i>què</i>. Mai <i>per què</i>.</p>
         </div>
@@ -269,7 +254,7 @@
 
     <section class="archive section-pad" id="archive">
       <div class="section-top"><span>07 / I TU</span><span>EL TEU TORN</span></div>
-      <div class="archive-heading reveal"><p class="micro-label">UN DIARI DE DADES PERSONALS</p><h2>No tot el que<br>queda <em><button class="word-trigger" type="button" data-note="Les dades parlen d’accions i d’interessos, però no expliquen del tot qui som.">ens defineix.</button></em></h2></div>
+      <div class="archive-heading reveal"><h2>No tot el que<br>queda <em><button class="word-trigger" type="button" data-note="Les dades parlen d’accions i d’interessos, però no expliquen del tot qui som.">ens defineix.</button></em></h2></div>
       <!-- 07 · Tu turno: los fragmentos preguntan al visitante (echo.js). Nada sale de su navegador. -->
       <div class="your-year reveal" id="your-year">
         <p class="yy-q">El meu arxiu comença el <b>2021</b>. <em>I el teu?</em></p>
@@ -319,7 +304,6 @@
 
     <section class="ending" id="ending">
       <div class="ending-top"><span>FI D’AQUEST CAPÍTOL</span><span>CONTINUARÀ ↗</span></div>
-      <p class="micro-label">ECHOES OF WHO I WAS</p>
       <h2>Ja no qui<br><em><button class="word-trigger" type="button" data-note="Una versió anterior de mi, vista des del present.">era.</button></em><br>Encara no qui<br><em><button class="word-trigger" type="button" data-note="La identitat no és un resultat tancat: continua canviant.">seré.</button></em></h2>
       <p class="ending-copy">No som un arxiu tancat.</p>
       <a class="top-link" href="#top">TORNA A L’INICI <span>↑</span></a>

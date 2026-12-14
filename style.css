@@ -1831,3 +1831,14 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .stack .sleeve.out .sl-cover{opacity:1}
 .stack .sleeve.lifting .sl-vinyl{opacity:.35}
 @media(prefers-reduced-motion:reduce){.stack .sl-spin{animation:none}}
+
+/* ===================================================== v6.5 · col·lecció més neta */
+.crate.stack{gap:10px;padding-top:0}
+.stack .sleeve{flex-direction:column}
+.stack .sl-meta{width:100%}
+.listen .deck-now{min-height:0}
+.stack .sleeve.out .sl-vinyl{outline:none;background:radial-gradient(closest-side,transparent 96%,rgba(235,230,218,.28) 97% 100%,transparent 100%)}
+.stack .sl-vinyl{transform:perspective(1800px) rotateX(var(--a))}
+.stack .sleeve:hover .sl-vinyl,.stack .sleeve:focus-visible .sl-vinyl{transform:perspective(1800px) rotateX(calc(var(--a) * .6))}
+.stack .sleeve.out:hover .sl-vinyl{transform:perspective(1800px) rotateX(var(--a))}
+.stack .sl-vinyl{left:5%;right:5%}

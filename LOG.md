@@ -1,3 +1,16 @@
+## 2026-12-14 (15) — Colección más clara y menos repeticiones (v6.5)
+
+- Ana: la colección no se veía bien y pidió reducir las cosas repetitivas.
+- **Colección:** todos los vinilos tienen ahora la misma inclinación, en una pila ordenada de 2021 a 2026, y cada barra queda justo debajo de su disco. Antes cambiaba el ángulo según la posición y los del medio quedaban de canto, así que no se sabía qué barra iba con qué disco. Discos más anchos, perspectiva más suave, y el hueco del disco que está en el plato es ahora un anillo fino.
+- **Repeticiones eliminadas:**
+  - El **desfile de discos (04A)** mostraba los mismos 6 discos por año que la colección. Se elimina. Sus datos («LA CANÇÓ DE L’ANY» y las horas de música del año) pasan a la línea de debajo del tocadiscos cuando pones un disco. Se renumera: 04A Un disc per any (tocadiscos + colección) y 04B Cançons que es van quedar enrere.
+  - La cabecera de la colección («LA COL·LECCIÓ · TRIA’N UN O ARROSSEGA’L AL PLAT») repetía la del bloque. Fuera.
+  - La línea del tocadiscos repetía la canción que ya muestra el reproductor de Spotify y el «BAIXA EL BRAÇ» de la cabecera. Ahora dice solo el año, las horas y la canción del año (con «SONA» cuando suena).
+  - La nota de Spotify se acorta: «30 S SENSE SESSIÓ DE SPOTIFY».
+  - Antetítulos que repetían la cabecera de su capítulo: «EL MEU ARXIU · SPOTIFY 2021—2026» (02), «EL TEMPS QUE HI VAIG PASSAR» (03), «DE QUI ERA A QUI SÓC» (04), «EL QUE L’ARXIU VEU DE MI» (06, salía dos veces), «UN DIARI DE DADES PERSONALS» (07) y «ECHOES OF WHO I WAS» del final (ya está en el pie).
+
+---
+
 ## 2026-12-14 (14) — La colección: vinilos en lugar de portadas planas (v6.4)
 
 - Petición de Ana: «haz que sean vinilos».
