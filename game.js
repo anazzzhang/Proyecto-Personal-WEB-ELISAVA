@@ -62,7 +62,7 @@
     disc.classList.remove('in', 'hit', 'miss'); void disc.offsetWidth; disc.classList.add('in');
     art.innerHTML = '';
     if (q.type === 'board') art.innerHTML = `<span class="gm-board"><i>TABLERO</i><b>${esc(q.b.name)}</b><em>${q.b.pins} pines</em></span>`;
-    else if (C) C.paint(art, q.a); else art.textContent = q.a.album;
+    else if (window.EchoesAscii) EchoesAscii.attach(art, q.a); else if (C) C.paint(art, q.a); else art.textContent = q.a.album;
     paintDots();
   }
   function answer(y, b) {

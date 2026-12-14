@@ -61,10 +61,12 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'star k-' + kind;
     b.innerHTML = svgFor(kind, rays);
-    b.style.setProperty('--size', (8 + r * 4.2).toFixed(1) + 'px');
+    const vary = 0.55 + hash(s.name + 'v') * 0.9;                 // tamaños distintos, algunas diminutas
+    b.style.setProperty('--size', ((3 + r * 2.3) * vary).toFixed(1) + 'px');
+    if (i < 10) b.classList.add('bright');                          // las 10 más escuchadas: más luz
     b.style.setProperty('--spin', (40 + hash(s.artist) * 90).toFixed(0) + 's');
     b.style.setProperty('--dir', hash(s.name + 'd') > 0.5 ? 'normal' : 'reverse');
-    b.style.setProperty('--br', (3 + hash(s.name + 'b') * 4).toFixed(2) + 's');
+    b.style.setProperty('--br', (3.5 + hash(s.name + 'b') * 6).toFixed(2) + 's');
     b.style.left = x + '%'; b.style.top = y + '%';
     b.style.setProperty('--r', r.toFixed(2) + 'px');
     b.style.setProperty('--age', age.toFixed(2));
@@ -172,7 +174,7 @@
         <p class="sc-l">El que veus és la seva llum d’aleshores: va trigar ${viaje(s.first)} a arribar.</p>
         <div class="sz-actions">${id ? `<a class="sz-btn" href="https://open.spotify.com/track/${id}" target="_blank" rel="noopener">ESCOLTA-LA A SPOTIFY ↗</a>` : ''}<button type="button" class="sz-btn ghost" id="sz-close">TORNA AL CEL ×</button></div>
       </div>`;
-    if (C && s.uri) C.paint(zoom.querySelector('.sz-art'), { uri: s.uri, album: s.album || s.name, artist: s.artist });
+    if (C && s.uri) (window.EchoesAscii ? EchoesAscii.attach : C.paint)(zoom.querySelector('.sz-art'), { uri: s.uri, album: s.album || s.name, artist: s.artist });
     zoom.hidden = false;
     requestAnimationFrame(() => zoom.classList.add('on'));
     zoom.querySelector('#sz-close').addEventListener('click', close);

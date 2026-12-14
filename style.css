@@ -1684,3 +1684,37 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
   .sky-foot{bottom:3vh}
   .sky-card{bottom:calc(26% + 2vh)}
 }
+
+/* =====================================================================
+   v5.5 — Estrellas pequeñas que se encienden y se apagan · discos limpios en ASCII
+   ===================================================================== */
+/* estrellas: halo suave detrás del dibujo y titileo largo (fade in / fade out) */
+.star{width:max(18px,var(--size));height:max(18px,var(--size));margin:calc(max(18px,var(--size)) / -2) 0 0 calc(max(18px,var(--size)) / -2)}
+.star:before{display:block!important;content:"";position:absolute;left:50%;top:50%;width:calc(var(--size) * 2.4);height:calc(var(--size) * 2.4);transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(235,230,218,.42),rgba(235,230,218,.1) 38%,transparent 68%);opacity:0;pointer-events:none;transition:opacity 1.6s}
+.star.on:before{animation:halo var(--br) ease-in-out var(--td) infinite}
+.star.bright:before{width:calc(var(--size) * 3.4);height:calc(var(--size) * 3.4)}
+@keyframes halo{0%,100%{opacity:calc(.85 - var(--age) * .4)}50%{opacity:0}}
+.star.on .glyph{animation:fade var(--br) ease-in-out var(--td) infinite}
+@keyframes fade{0%,100%{opacity:calc(1 - var(--age) * .35);transform:scale(1)}50%{opacity:.06;transform:scale(.7)}}
+.star .glyph path{stroke-width:1}
+.star.bright .glyph path{stroke-width:1.25}
+.star.hover:before{opacity:1;animation:none;width:calc(var(--size) * 5);height:calc(var(--size) * 5)}
+.star.hover .glyph{transform:scale(3.2)}
+@media(max-width:800px){.star .glyph{width:var(--size);height:var(--size);margin:calc(var(--size) / -2) 0 0 calc(var(--size) / -2)}}
+
+/* discos: limpios, un anillo fino y un agujero pequeño; sin brillos ni sombras */
+.pd-disc,.gm-disc,.sz-disc,.hs-disc,.sq-tile{background:transparent!important;box-shadow:inset 0 0 0 1px var(--line),0 0 0 1px var(--line)!important;filter:none!important}
+.pd-shine,.gm-shine,.cr-tile:before,.sq-tile:before{display:none!important}
+.pd-hole,.gm-hole,.sz-hole,.hs-disc:after,.sq-tile:after{width:9%!important;background:var(--bg)!important;box-shadow:0 0 0 1px var(--line)!important}
+.pd-item:hover .pd-disc,.gm-disc.hit{box-shadow:inset 0 0 0 1px var(--ink),0 0 0 1px var(--ink)!important}
+.gm-disc.miss{filter:none!important;opacity:.45}
+/* ASCII encima; la portada normal aparece al pasar el cursor */
+.ascii-on{position:relative}
+.ascii-on>img{opacity:0;transition:opacity .45s ease}
+.ascii-on>canvas.ascii{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s ease;pointer-events:none}
+.ascii-on:hover>img,.pd-item:hover .ascii-on>img,.pd-item:focus-visible .ascii-on>img,.hs-artist:hover .ascii-on>img{opacity:1}
+.ascii-on:hover>canvas.ascii,.pd-item:hover .ascii-on>canvas.ascii,.pd-item:focus-visible .ascii-on>canvas.ascii,.hs-artist:hover .ascii-on>canvas.ascii{opacity:0}
+.ascii-on>img{border-radius:50%}
+.pd-art,.gm-art,.sz-art{border-radius:50%;overflow:hidden}
+.hs-artist{cursor:default}

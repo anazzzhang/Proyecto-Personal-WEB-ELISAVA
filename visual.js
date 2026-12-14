@@ -97,7 +97,7 @@
     sp.allTime.slice(0, 8).forEach((t, i) => {
       const it = document.createElement('span'); it.className = 'hs-it hs-artist'; it.style.setProperty('--k', i);
       it.innerHTML = `<span class="hs-disc"></span><b>${esc(t.name)}</b><em>${nf.format(Math.round(t.hours))} h</em>`;
-      const c = artistPick[t.name]; if (c) paint(it.querySelector('.hs-disc'), c);
+      const c = artistPick[t.name]; if (c) (window.EchoesAscii ? EchoesAscii.attach : paint)(it.querySelector('.hs-disc'), c);
       A.appendChild(it);
     });
     // De noche: de cada 100 canciones, cuántas sonaron entre las 0 y las 5 (un punto por canción)
@@ -174,7 +174,7 @@
           <span class="pd-l"><i>LA CANÇÓ DE L’ANY</i><b>${Y.topTrack ? esc(Y.topTrack.name) : '—'}</b><em>${Y.topTrack ? esc(Y.topTrack.artist) : ''}</em></span>
           <span class="pd-l"><i>HORES DE MÚSICA</i><b>${(Y.hours || 0).toLocaleString('ca-ES')} h</b>${dots(Math.round((Y.hours || 0) / 25), 'pin')}</span>
         </span>`;
-      paint(b.querySelector('.pd-art'), r);
+      (window.EchoesAscii ? EchoesAscii.attach : paint)(b.querySelector('.pd-art'), r);
       b.addEventListener('click', () => {
         document.getElementById('listening')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
         setTimeout(() => window.EchoesDeck && window.EchoesDeck.load(i), reduce ? 0 : 700);
@@ -230,7 +230,7 @@
     const tiles = box ? list.slice(0, spots.length).map((a, i) => {
       const t = document.createElement('span'); t.className = 'sq-tile';
       t.style.left = spots[i][0] + '%'; t.style.top = spots[i][1] + '%';
-      C ? C.paint(t, a) : null; box.appendChild(t); return t;
+      box.appendChild(t); if (window.EchoesAscii) EchoesAscii.attach(t, a); else if (C) C.paint(t, a); return t;
     }) : [];
     const draw = () => {
       const r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;

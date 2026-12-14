@@ -1,3 +1,13 @@
+## 2026-12-14 (5) — Estrellas que se encienden y se apagan · discos en ASCII (v5.5)
+
+- Petición de Ana: en la portada, estrellas más pequeñas que se iluminen, con fade in y fade out y tamaños distintos; discos más limpios o futuristas; jugar con ASCII art que se mueva y que, al pasar el cursor, se vea la imagen normal.
+- **Estrellas:** tamaño reducido (unos 3–25 px) y variado (factor 0,55–1,45 por canción), con un halo de luz detrás. Cada estrella se apaga casi del todo y se vuelve a encender en ciclos de 3,5–9,5 s, desfasados. Las 10 canciones más escuchadas tienen más luz y un trazo algo más grueso.
+- **Discos limpios:** fuera brillos, sombras y degradados. Un anillo fino, el agujero pequeño y el contenido en ASCII. En el desfile (04A), el juego (05), el zoom de cada estrella, los artistas de «Escoltar.» (02) y las portadas que se olvidan en la pregunta (01).
+- **ASCII (`ascii.js`):** cada portada se lee en un canvas (22–56 columnas según el tamaño) y se redibuja con «.·:-=+*#%@» dentro del disco. Los caracteres titilan y un anillo de luz recorre el disco del centro hacia fuera (unos 12 fotogramas por segundo, solo los discos visibles). Al pasar el cursor, la portada normal aparece con un fundido. Si la imagen no permite leer sus píxeles (CORS), se queda la portada normal.
+- Probado con portadas de prueba (mismo origen) en escritorio y móvil, sin errores. Pendiente comprobar en el navegador de Ana que las portadas de Spotify (i.scdn.co) permiten el ASCII.
+
+---
+
 ## 2026-12-14 (4) — Estrellas de líneas que se mueven (v5.4)
 
 - Petición de Ana (referencias: hoja de estrellas de rayos y estrellas de líneas, anillo de puntos): usar estrellas así y que se vayan moviendo.
