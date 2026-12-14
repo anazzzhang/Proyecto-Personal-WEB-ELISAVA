@@ -20,7 +20,7 @@
   const startBtn = $('tt-start'), pitch = $('tt-pitch'), pitchV = $('tt-pitch-v'), soundBtn = $('deck-sound');
   const needle = $('vu-needle'), peak = $('vu-peak'), heroRec = $('hero-record');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const nf1 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+  const nf1 = new Intl.NumberFormat('ca-ES', { maximumFractionDigits: 1 });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const seen = new Set();
@@ -50,12 +50,32 @@
     s.type = 'button'; s.className = 'sleeve'; s.dataset.i = i;
     s.setAttribute('role', 'listitem');
     s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Posa’l al plat.`);
-    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-cover"></span><span class="sl-meta"><b>${r.year}</b><i>${esc(r.artist)}</i></span>`;
+    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-slab"><span class="sl-cover"></span></span><span class="sl-meta"><span><b>${esc(r.album)}</b> ${esc(r.artist)}</span><u>${r.year}</u></span>`;
     C && C.paint(s.querySelector('.sl-cover'), r);
     crate.appendChild(s);
     bindDrag(s, i);
     return s;
   });
+
+  /* ---------------------------------------------------------- v6.3 · la col·lecció: discos apilats en perspectiva.
+     Els de dalt pengen cap avall i els de baix s'aixequen, com si els miressis des del mig de la pila. */
+  function layoutStack() {
+    if (!crate.classList.contains('stack')) return;
+    const n = sleeves.length, plinth = deck.querySelector('.tt-plinth');
+    const avail = innerWidth < 900 ? Math.min(620, innerWidth * 1.45) : Math.max(320, (plinth ? plinth.getBoundingClientRect().height : 600) * 1.12);
+    const BAR = 24, ang = sleeves.map((_, i) => { const k = n > 1 ? (i - (n - 1) / 2) / ((n - 1) / 2) : 0; return { k, a: 87 - 22 * Math.abs(k) }; });
+    const S = ang.reduce((t, o) => t + Math.cos(o.a * Math.PI / 180), 0);
+    const W = Math.max(160, Math.min(crate.clientWidth, (avail - n * BAR) / S));
+    crate.style.setProperty('--w', W.toFixed(0) + 'px');
+    sleeves.forEach((s, i) => {
+      const { k, a } = ang[i];
+      s.classList.toggle('down', k > 0);
+      s.style.setProperty('--a', (k > 0 ? a : -a).toFixed(1) + 'deg');
+      s.style.setProperty('--h', (Math.cos(a * Math.PI / 180) * W).toFixed(1) + 'px');
+      s.style.zIndex = String(n - Math.round(Math.abs(k) * n));
+    });
+  }
+  layoutStack(); addEventListener('resize', layoutStack); setTimeout(layoutStack, 400);
 
   let current = -1;
   function load(i) {
@@ -79,10 +99,10 @@
     current = -1; vinyl.remove(); deck.classList.remove('has-disc'); describe();
   }
   function describe() {
-    if (current < 0) { now.innerHTML = '<b>EL PLAT ÉS BUIT</b><em>TREU UN DISC DE LA CAIXA</em>'; return; }
+    if (current < 0) { now.innerHTML = '<b>EL PLAT ÉS BUIT</b><em>TRIA UN DISC DE LA COL·LECCIÓ</em>'; return; }
     const r = records[current];
     now.innerHTML = playing
-      ? `<span class="now-dot"></span><b>SUENA · ${r.year}</b> «${esc(r.track)}» — ${esc(r.artist)}<em>DEL ÁLBUM «${esc(r.album)}» · ${nf1.format(r.hours)} H ESE AÑO</em>`
+      ? `<span class="now-dot"></span><b>SONA · ${r.year}</b> «${esc(r.track)}» — ${esc(r.artist)}<em>DEL DISC «${esc(r.album)}» · ${nf1.format(r.hours)} H AQUELL ANY</em>`
       : `<b>${r.year}</b> «${esc(r.album)}» — ${esc(r.artist)}<em>BAIXA EL BRAÇ O PREM START</em>`;
   }
 
@@ -207,8 +227,10 @@
     vuT -= dt;
     if (vuT <= 0) { vuT = .08 + Math.random() * .12; vu = playing ? .45 + Math.random() * .5 : 0; }
     vuCur += (vu - vuCur) * Math.min(1, dt * (playing ? 9 : 3));
-    needle.setAttribute('transform', `rotate(${-60 + vuCur * 120} 100 104)`);
-    peak.classList.toggle('on', vuCur > .86);
+    if (needle) needle.setAttribute('transform', `rotate(${-60 + vuCur * 120} 100 104)`);
+    if (peak) peak.classList.toggle('on', vuCur > .86);
+    // v6.3: la col·lecció «respira» amb la música: el disc que sona brilla
+    if (crate) crate.style.setProperty('--vu', vuCur.toFixed(3));
     // Disco gigante de la portada
     if (heroRec && !reduce) { heroRot = (heroRot + (playing ? 60 : 5) * dt) % 360; heroRec.style.setProperty('--hr', heroRot + 'deg'); }
     requestAnimationFrame(tick);

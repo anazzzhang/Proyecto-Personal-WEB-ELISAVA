@@ -148,7 +148,7 @@
     card.classList.remove('on'); constellation(null); sky.classList.remove('hovering');
   }
   items.forEach(it => {
-    it.b.addEventListener('pointerenter', () => show(it));
+    it.b.addEventListener('pointerenter', () => { show(it); window.EchoesSound && EchoesSound.ding(it.y / 70, it.x / 100, it.kind === 'gone'); });   // v6.3: ding celestial
     it.b.addEventListener('focus', () => show(it));
     it.b.addEventListener('click', () => open(it));
   });

@@ -1738,3 +1738,70 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 /* ===================================================== v6.2 · fons de tota la web: estrelles de píxel, caselles i pols (bg-cosmos.js) */
 .bg-cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
 .traces{background:transparent!important}
+
+/* ===================================================== v6.3 · tocadiscos ajustat a la pantalla */
+.listen-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+.listen .tt{width:min(100%,calc((100svh - 230px) * 1.42));margin-inline:auto}
+
+/* ===================================================== v6.3 · la col·lecció (substitueix el vúmetre) */
+.coll-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.coll-head .micro-label{margin:0}
+.coll-head span{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.crate.stack{display:flex;flex-direction:column;align-items:center;gap:0;margin:0;padding:6px 0 0;--vu:0}
+.stack .sleeve{display:flex;flex-direction:column;width:var(--w);max-width:100%;cursor:grab;position:relative;transition:transform .5s var(--ease-soft,cubic-bezier(.2,.7,.1,1))}
+.stack .sleeve.down{flex-direction:column-reverse}
+.stack .sl-disc{display:none}
+.stack .sl-slab{position:relative;display:block;height:var(--h);overflow:visible}
+.stack .sl-cover{position:absolute;left:0;right:0;top:0;aspect-ratio:1;height:auto;border-radius:0!important;transform-origin:50% 0;
+  transform:perspective(900px) rotateX(var(--a));box-shadow:0 0 0 1px rgba(255,255,255,.06);filter:grayscale(.55) brightness(.82);
+  transition:transform .7s var(--ease-soft,cubic-bezier(.2,.7,.1,1)),filter .5s,opacity .5s}
+.stack .sleeve.down .sl-cover{top:auto;bottom:0;transform-origin:50% 100%}
+.stack .sl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.stack .sl-cover .cv-fallback{position:absolute;inset:0;display:grid;place-items:center;background:#1c1c1a;color:var(--ink);font:400 clamp(18px,2vw,30px) var(--serif)}
+.stack .sl-cover .cv-fallback i{display:none}
+.stack .sl-meta{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;height:24px;padding:0 10px;
+  background:#e9e5da;color:#121211;font:400 11px/1 var(--sans);letter-spacing:0;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.stack .sl-meta > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stack .sl-meta b{font-weight:600;color:#121211}
+.stack .sl-meta u{white-space:nowrap;flex:none;text-decoration:none;font:500 9px var(--mono);letter-spacing:.08em;color:#55534d}
+.stack .sleeve:hover,.stack .sleeve:focus-visible{z-index:20!important}
+.stack .sleeve:hover .sl-cover,.stack .sleeve:focus-visible .sl-cover{filter:none;transform:perspective(900px) rotateX(calc(var(--a) * .55))}
+.stack .sleeve:focus-visible .sl-meta{outline:1px solid var(--ink);outline-offset:3px}
+.stack .sleeve.out .sl-cover{opacity:.18}
+.stack .sleeve.out .sl-meta{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.stack .sleeve.out .sl-meta b{color:var(--ink)}
+.stack .sleeve.out .sl-meta u{color:var(--ink)}
+.stack .sleeve.out .sl-meta u:after{content:" · AL PLAT"}
+.listen:has(.is-playing) .stack .sleeve.out .sl-meta{box-shadow:inset 0 0 0 1px var(--ink),0 0 calc(var(--vu) * 24px) rgba(235,230,218,.35)}
+.stack .sleeve.lifting .sl-cover{opacity:.35}
+@media(max-width:900px){.listen .tt{width:100%}.coll-head{flex-direction:column;gap:4px}}
+
+/* ===================================================== v6.3 · so: controls a la cantonada */
+.header-tools{position:relative}
+.snd{position:relative;display:flex;align-items:center;gap:10px;padding:5px 6px 5px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(13,13,12,.6)}
+.snd button{appearance:none;border:0;background:none;color:var(--ink);cursor:pointer;padding:0;font:9px var(--mono);letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.snd-play[aria-pressed="false"]{color:var(--muted)}
+.snd-eq{display:flex;align-items:flex-end;gap:2px;height:10px}
+.snd-eq b{width:2px;height:3px;background:currentColor;border-radius:1px}
+.snd.live .snd-play[aria-pressed="true"] .snd-eq b{animation:sndEq 1.1s ease-in-out infinite}
+.snd-eq b:nth-child(2){animation-delay:-.4s!important}.snd-eq b:nth-child(3){animation-delay:-.75s!important}.snd-eq b:nth-child(4){animation-delay:-.2s!important}
+@keyframes sndEq{0%,100%{height:3px}50%{height:10px}}
+.snd-vol{appearance:none;-webkit-appearance:none;width:64px;height:2px;border-radius:2px;margin:0;cursor:pointer;
+  background:linear-gradient(90deg,var(--ink) var(--v,60%),rgba(235,230,218,.22) var(--v,60%))}
+.snd-vol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--ink);border:0}
+.snd-vol::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--ink);border:0}
+.snd-mute{width:26px;height:26px;justify-content:center;border-radius:50%!important;border:1px solid var(--line)!important}
+.snd-mute svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.snd-mute .spk{fill:currentColor;stroke:none}
+.snd-mute .x{display:none}
+.snd.muted .snd-mute .wave{display:none}.snd.muted .snd-mute .x{display:block}
+.snd.muted{opacity:.7}
+.snd-hint{position:absolute;right:0;top:calc(100% + 10px);white-space:nowrap;font:9px var(--mono);letter-spacing:.1em;color:var(--ink);
+  padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(13,13,12,.85);opacity:0;transform:translateY(-4px);
+  transition:opacity .4s,transform .4s;pointer-events:none}
+.snd-hint.on{opacity:1;transform:none}
+@media(max-width:1180px){.header-tools .edition{display:none}}
+@media(max-width:800px){.snd-vol{display:none}.snd{padding:4px 5px 4px 10px}.snd-play span{display:none}}
+.stack .sleeve.out .sl-meta b:after{content:none}
+@media(max-width:900px){.listen-grid{grid-template-columns:1fr}.listen .listen-side{display:flex;flex-direction:column}.crate.stack{padding-top:12px}}
+.crate.stack,.listen .listen-side,.coll-head{width:100%}

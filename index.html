@@ -14,22 +14,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=6.2">
-  <script src="./data/echoes-data.js?v=6.2" defer></script>
-  <script src="./script.js?v=6.2" defer></script>
-  <script src="./data-views.js?v=6.2" defer></script>
-  <script src="./covers.js?v=6.2" defer></script>
-  <script src="./deck.js?v=6.2" defer></script>
-  <script src="./memory.js?v=6.2" defer></script>
-  <script src="./ascii.js?v=6.2" defer></script>
-  <script src="./sky.js?v=6.2" defer></script>
-  <script src="./sky-cosmos.js?v=6.2" defer></script>
-  <script src="./visual.js?v=6.2" defer></script>
-  <script src="./game.js?v=6.2" defer></script>
-  <script src="./portrait.js?v=6.2" defer></script>
-  <script src="./echo.js?v=6.2" defer></script>
-  <script src="./bg-cosmos.js?v=6.2" defer></script>
-  <script src="./scroll.js?v=6.2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=6.3">
+  <script src="./data/echoes-data.js?v=6.3" defer></script>
+  <script src="./script.js?v=6.3" defer></script>
+  <script src="./data-views.js?v=6.3" defer></script>
+  <script src="./covers.js?v=6.3" defer></script>
+  <script src="./deck.js?v=6.3" defer></script>
+  <script src="./memory.js?v=6.3" defer></script>
+  <script src="./ascii.js?v=6.3" defer></script>
+  <script src="./sky.js?v=6.3" defer></script>
+  <script src="./sky-cosmos.js?v=6.3" defer></script>
+  <script src="./visual.js?v=6.3" defer></script>
+  <script src="./game.js?v=6.3" defer></script>
+  <script src="./portrait.js?v=6.3" defer></script>
+  <script src="./echo.js?v=6.3" defer></script>
+  <script src="./bg-cosmos.js?v=6.3" defer></script>
+  <script src="./sound.js?v=6.3" defer></script>
+  <script src="./scroll.js?v=6.3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Salta al contingut</a>
@@ -48,6 +49,12 @@
       <a href="#archive"><b>07</b> I tu</a>
     </nav>
     <div class="header-tools">
+      <div class="snd" id="snd" role="group" aria-label="So de la web">
+        <button class="snd-play" id="snd-play" type="button" aria-pressed="true" title="Música ambient: sí / no"><i class="snd-eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>MÚSICA</span></button>
+        <input class="snd-vol" id="snd-vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volum">
+        <button class="snd-mute" id="snd-mute" type="button" aria-pressed="false" aria-label="Silencia el so" title="Silenci"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+        <span class="snd-hint" id="snd-hint" role="status" aria-live="polite"></span>
+      </div>
       <span class="edition">ELISAVA · 2026</span>
     </div>
   </header>
@@ -156,7 +163,7 @@
       <div class="blk">
       <!-- 03A SALA DE ESCUCHA — tocadiscos (deck.js) -->
       <div class="listen reveal" id="listening">
-        <div class="chart-head"><p class="micro-label">04B · SALA D’ESCOLTA</p><span class="chart-hint">TREU UN DISC DE LA CAIXA · BAIXA EL BRAÇ</span></div>
+        <div class="chart-head"><p class="micro-label">04B · SALA D’ESCOLTA</p><span class="chart-hint">TRIA UN DISC DE LA COL·LECCIÓ · BAIXA EL BRAÇ</span></div>
         <div class="listen-grid">
           <div class="tt" id="deck" aria-label="Tocadiscos: arrossega un disc al plat i baixa el braç perquè soni">
             <div class="tt-plinth">
@@ -187,15 +194,12 @@
             </div>
           </div>
           <div class="listen-side">
-            <div class="vu" aria-hidden="true">
-              <svg viewBox="0 0 200 110"><path class="vu-arc" d="M30 92 A80 80 0 0 1 170 92"></path><path class="vu-hot" d="M146 50 A80 80 0 0 1 170 92"></path><g class="vu-ticks" id="vu-ticks"></g><text x="100" y="80" class="vu-label">VU</text><line class="vu-needle" id="vu-needle" x1="100" y1="104" x2="100" y2="26"></line><circle cx="100" cy="104" r="5" class="vu-hub"></circle></svg>
-              <span class="vu-peak" id="vu-peak">PEAK</span>
-            </div>
+            <div class="coll-head"><p class="micro-label">LA COL·LECCIÓ · UN DISC PER ANY</p><span>TRIA’N UN O ARROSSEGA’L AL PLAT</span></div>
+            <div class="crate stack" id="crate" role="list" aria-label="La col·lecció: un disc per cada any"></div>
             <p class="deck-now" id="deck-now" aria-live="polite"></p>
             <div class="deck-embed" id="deck-embed"><div id="deck-embed-slot"></div><p class="deck-embed-note">VIA SPOTIFY · 30 S SENSE SESSIÓ · SENCERES AMB SESSIÓ</p></div>
           </div>
         </div>
-        <div class="crate" id="crate" role="list" aria-label="Discos per any: un per cada any"></div>
       </div>
       </div>
 

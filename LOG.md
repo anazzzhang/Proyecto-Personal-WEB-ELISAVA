@@ -1,3 +1,25 @@
+## 2026-12-14 (13) — Sonido, ding de estrellas, controles, tocadiscos ajustado y colección de vinilos (v6.3)
+
+- Petición de Ana: música en toda la web, un «ding» celestial al pasar el cursor por las estrellas, botones en la esquina (subir el volumen, silenciar) con pequeñas indicaciones, el tocadiscos mejor adaptado a la pantalla y, en lugar del vúmetro, una colección de vinilos apilados (referencia de portadas en perspectiva).
+- `sound.js` (nuevo): **música ambiente generada en directo** con Web Audio. No es ninguna canción ni archivo, así que no hay problemas de derechos ni de peso.
+  - Acordes lentos en Re (Dmaj9 · Bm11 · Gmaj7 · A6sus) con osciladores ligeramente desafinados, notas sueltas de la pentatónica, filtro paso bajo y una reverb larga.
+  - Los navegadores no dejan sonar nada hasta el primer clic o tecla, así que se activa entonces.
+  - Se calla cuando la pestaña está oculta y **baja hasta callar cuando suena el tocadiscos** (Spotify); vuelve al parar.
+- **Ding celestial**: campana de parciales inarmónicos con reverb. La nota depende de la altura de la estrella en el cielo (cuanto más arriba, más aguda) y el panorama, de su posición horizontal. Las estrellas «ja no sona» suenan más flojo.
+- **Controles en la esquina** (cabecera, arriba a la derecha):
+  - MÚSICA (sí/no, con ecualizador animado), volumen y silencio. Se recuerdan entre visitas.
+  - Indicaciones pequeñas: «CLICA ON VULGUIS PER ACTIVAR EL SO ♪», «PASSA EL CURSOR PER LES ESTRELLES ✶» (la primera vez en el cielo) y «LA MÚSICA CALLA MENTRE SONA EL TOCADISCOS».
+  - En el móvil se queda el ecualizador y el silencio.
+- **Tocadiscos ajustado**: el ancho se limita a la altura de la pantalla (cabe entero sin hacer scroll) y queda centrado con la columna de la derecha.
+- **La colección** sustituye al vúmetro: los 6 discos (uno por año) apilados en perspectiva, como la referencia.
+  - Los de arriba cuelgan hacia abajo y los de abajo se levantan; los del medio quedan casi de canto.
+  - Cada uno tiene una barra clara con el disco, el artista y el año.
+  - Al pasar el cursor el disco se abre y recupera el color. Al hacer clic o arrastrarlo, va al plato y en la pila queda marcado como «AL PLAT», con un brillo que sigue la música.
+  - La caja de fundas de debajo del tocadiscos se elimina (ahora es la colección).
+- Textos del tocadiscos que seguían en castellano, pasados al catalán: «SONA», «DEL DISC», «AQUELL ANY».
+
+---
+
 ## 2026-12-14 (12) — Fondo de toda la web: estrellas de píxel y casillas (v6.2)
 
 - Petición de Ana: que haya elementos de fondo por toda la web para que todo conecte (píxeles, estrellas…).
