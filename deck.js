@@ -50,7 +50,7 @@
     s.type = 'button'; s.className = 'sleeve'; s.dataset.i = i;
     s.setAttribute('role', 'listitem');
     s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Posa’l al plat.`);
-    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-slab"><span class="sl-cover"></span></span><span class="sl-meta"><span><b>${esc(r.album)}</b> ${esc(r.artist)}</span><u>${r.year}</u></span>`;
+    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-slab"><span class="sl-vinyl"><span class="sl-spin"><span class="v-grooves"></span><span class="sl-cover"></span><span class="sl-hole"></span></span><span class="sl-sheen"></span></span></span><span class="sl-meta"><span><b>${esc(r.album)}</b> ${esc(r.artist)}</span><u>${r.year}</u></span>`;
     C && C.paint(s.querySelector('.sl-cover'), r);
     crate.appendChild(s);
     bindDrag(s, i);

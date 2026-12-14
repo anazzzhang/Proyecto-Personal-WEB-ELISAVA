@@ -1,3 +1,12 @@
+## 2026-12-14 (14) — La colección: vinilos en lugar de portadas planas (v6.4)
+
+- Petición de Ana: «haz que sean vinilos».
+- Cada disco de la pila es ahora un **vinilo** en perspectiva: negro, con surcos, un brillo que cruza la superficie y la portada como etiqueta redonda en el centro, con el agujero.
+- Al pasar el cursor, el vinilo se inclina hacia ti, **gira** y la etiqueta recupera el color.
+- El disco que está en el plato deja un **hueco** en la pila: una elipse discontinua con la barra «AL PLAT».
+
+---
+
 ## 2026-12-14 (13) — Sonido, ding de estrellas, controles, tocadiscos ajustado y colección de vinilos (v6.3)
 
 - Petición de Ana: música en toda la web, un «ding» celestial al pasar el cursor por las estrellas, botones en la esquina (subir el volumen, silenciar) con pequeñas indicaciones, el tocadiscos mejor adaptado a la pantalla y, en lugar del vúmetro, una colección de vinilos apilados (referencia de portadas en perspectiva).
