@@ -25,7 +25,7 @@ La web es una historia que alterna scroll vertical y horizontal, hecha solo con 
 
 | | Capítulo | Scroll | Qué pasa |
 |---|---|---|---|
-| — | Portada | — | Cielo nocturno: 180 estrellas = 180 canciones, y una galaxia de letras (nebulosas, galaxia espiral, cometa, Saturno, estrella) que se aparta del cursor. Al pasar por una estrella, su dato y un «ding»; al pulsar, zoom con la portada. |
+| — | Portada | — | Cielo nocturno: 60 estrellas = las 60 canciones más escuchadas, y una galaxia de letras (nebulosas, galaxia espiral, cometa, Saturno, estrella) que se aparta del cursor. Al pasar por una estrella, su dato y un «ding»; al pulsar, zoom con la portada. |
 | 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra dentro de un anillo de canciones olvidadas que se borran. |
 | 02 | L’arxiu | → horizontal | Cuatro paneles: «Cinc anys dins dels meus auriculars», Escoltar, De nit, Tornar. |
 | 03 | El ritme | ↓ fijo | 72.000 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. |

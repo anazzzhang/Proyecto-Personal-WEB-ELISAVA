@@ -1,15 +1,17 @@
 /* El cielo — portada de ECHOES OF WHO I WAS (v4.0)
    Idea: la luz de una estrella tarda años en llegar; cuando la miramos, vemos su pasado.
-   Cada estrella es una de las 180 canciones que más escuché (spotify.stars, datos agregados).
+   Cada estrella es una de las 60 canciones que más escuché (spotify.stars, datos agregados).
    · Posición: por año (2021 a la izquierda → 2026 a la derecha), estable para cada canción.
    · Tamaño: horas escuchadas. Las más antiguas, más pequeñas y azuladas (más lejanas).
    · Al cargar se encienden en orden cronológico. Cursor encima: crece, muestra su dato y dibuja la
-     constelación de su año. Clic: zoom hacia la estrella y su portada. */
+     constelación de su año. Clic: zoom hacia la estrella y su portada.
+   · Memoria: las estrellas solo existen en el DOM mientras la sección del cielo está en pantalla.
+     Al salir se vacían; al volver se construyen de nuevo, como en una carga nueva. */
 (() => {
   const D = window.ECHOES_DATA, C = window.EchoesCovers;
   const sky = document.getElementById('top');
   if (!D || !sky || !sky.classList.contains('sky')) return;
-  const sp = D.spotify, stars = sp.stars || [];
+  const sp = D.spotify, stars = (sp.stars || []).slice(0, 60);
   const field = document.getElementById('sky-field'), box = document.getElementById('sky-stars'), lines = document.getElementById('sky-lines');
   const card = document.getElementById('sky-card'), zoom = document.getElementById('sky-zoom'), dust = document.getElementById('sky-dust');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +36,6 @@
        night rayos con el centro vacío: sonaba de madrugada
        gone  rayitas sueltas en círculo: ya no suena (una luz que se apaga)
        new   anillo de puntos: nueva este año, todavía formándose */
-  const lastDay = sp.range[1];
   const kindOf = s => s.night >= 0.2 ? 'night' : s.last < '2025-06-01' ? 'gone' : s.first >= `${yN}-01-01` ? 'new' : 'lit';
   const P = (a, r1, r2) => { const c = Math.cos(a), si = Math.sin(a); return `M${(c * r1).toFixed(2)} ${(si * r1).toFixed(2)}L${(c * r2).toFixed(2)} ${(si * r2).toFixed(2)}`; };
   const glyphs = {
@@ -47,52 +48,26 @@
     : `<svg class="glyph" viewBox="-20 -20 40 40" aria-hidden="true"><path d="${glyphs[kind](n)}"/></svg>`;
   window.EchoesStarSVG = svgFor;
 
-  /* ------------------------------------------------ colocar las estrellas */
+  const HIT_PAD = 16;                                             // px de margen invisible alrededor de cada estrella: área de acierto más grande
   const maxH = Math.max(...stars.map(s => s.hours));
-  const items = stars.map((s, i) => {
-    const col = years.indexOf(s.year), n = years.length;
-    const hx = hash(s.name + s.artist), hy = hash(s.artist + s.name + '·');
-    const x = ((col + 0.08 + hx * 0.84) / n) * 100;             // % dentro de la franja de su año
-    const narrow = innerWidth < 800;                              // en móvil, las estrellas quedan por encima del título
-    const y = 6 + Math.pow(hy, 0.85) * (narrow ? 40 : 62);        // % de alto del cielo
-    const age = (yN - s.year) / Math.max(1, yN - y0);            // 0 = este año, 1 = el más antiguo
-    const r = (1.4 + Math.sqrt(s.hours / maxH) * 4.6) * (1 - age * 0.3);
-    const kind = kindOf(s), rays = s.plays > 120 ? 12 : 8;
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'star k-' + kind;
-    b.innerHTML = svgFor(kind, rays);
-    const vary = 0.55 + hash(s.name + 'v') * 0.9;                 // tamaños distintos, algunas diminutas
-    b.style.setProperty('--size', ((3 + r * 2.3) * vary).toFixed(1) + 'px');
-    if (i < 10) b.classList.add('bright');                          // las 10 más escuchadas: más luz
-    b.style.setProperty('--spin', (40 + hash(s.artist) * 90).toFixed(0) + 's');
-    b.style.setProperty('--dir', hash(s.name + 'd') > 0.5 ? 'normal' : 'reverse');
-    b.style.setProperty('--br', (3.5 + hash(s.name + 'b') * 6).toFixed(2) + 's');
-    b.style.left = x + '%'; b.style.top = y + '%';
-    b.style.setProperty('--r', r.toFixed(2) + 'px');
-    b.style.setProperty('--age', age.toFixed(2));
-    b.style.setProperty('--tw', (2.4 + hash(s.name) * 4).toFixed(2) + 's');
-    b.style.setProperty('--td', (-hash(s.album || s.name) * 6).toFixed(2) + 's');
-    b.setAttribute('aria-label', `${s.name}, de ${s.artist}. ${nf.format(s.hours)} hores. Va sonar per primer cop el ${fecha(s.first)}.`);
-    box.appendChild(b);
-    return { s, b, x, y, i, kind };
-  });
-
-  /* encendido cronológico: primero lo más antiguo */
-  const order = [...items].sort((a, b) => a.s.first.localeCompare(b.s.first));
-  const count = document.getElementById('sky-count');
-  const lit = n => { if (count) count.textContent = `${n} ${n === 1 ? 'cançó encesa' : 'cançons enceses'}`; };
-  if (reduce) { items.forEach(it => it.b.classList.add('on')); lit(items.length); }
-  else order.forEach((it, k) => setTimeout(() => { it.b.classList.add('on'); lit(k + 1); }, 500 + k * (5200 / order.length)));
-
-  /* etiquetas de año sobre el horizonte */
   const yl = document.getElementById('sky-years');
   if (yl) yl.innerHTML = years.map(y => `<span data-y="${y}">${y}</span>`).join('');
+  const count = document.getElementById('sky-count');
+  const legend = document.getElementById('sky-legend');
+  const lit = n => { if (count) count.textContent = `${n} ${n === 1 ? 'cançó encesa' : 'cançons enceses'}`; };
+
+  /* las estrellas vivas (se llenan en build() y se vacían en teardown()) */
+  let items = [], timers = [], built = false;
 
   /* ------------------------------------------------ constelación de un año */
   const NS = 'http://www.w3.org/2000/svg';
+  const AREA_PAD = 60;                  // px de margen alrededor de la constelación (su área de acierto)
+  let drawn = null, area = null;        // año dibujado ahora mismo y su área [x0, y0, x1, y1]
   function constellation(year) {
+    if (year === drawn) return;         // misma constelación: no se redibuja ni se vuelve a animar
     lines.innerHTML = '';
     yl && yl.querySelectorAll('span').forEach(s => s.classList.toggle('on', +s.dataset.y === year));
+    drawn = year; area = null;
     if (year == null) return;
     const W = field.clientWidth, H = field.clientHeight;
     lines.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -108,6 +83,8 @@
       pool.forEach((q, i) => { const d = Math.hypot(q.p[0] - lx, q.p[1] - ly); if (d < bd) { bd = d; bi = i; } });
       pts.push(pool.splice(bi, 1)[0].p);
     }
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    area = [Math.min(...xs) - AREA_PAD, Math.min(...ys) - AREA_PAD, Math.max(...xs) + AREA_PAD, Math.max(...ys) + AREA_PAD];
     if (pts.length < 2) return;
     const pl = document.createElementNS(NS, 'polyline');
     pl.setAttribute('points', pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '));
@@ -143,17 +120,13 @@
     card.classList.add('on');
     constellation(s.year);
   }
-  function hide() {
+  function unhover() {                  // oculta la tarjeta; la constelación se queda hasta salir de su área
     current && current.b.classList.remove('hover'); current = null;
-    card.classList.remove('on'); constellation(null); sky.classList.remove('hovering');
+    card.classList.remove('on'); sky.classList.remove('hovering');
   }
-  items.forEach(it => {
-    it.b.addEventListener('pointerenter', () => { show(it); window.EchoesSound && EchoesSound.ding(it.y / 70, it.x / 100, it.kind === 'gone'); });   // v6.3: ding celestial
-    it.b.addEventListener('focus', () => show(it));
-    it.b.addEventListener('click', () => open(it));
-  });
-  box.addEventListener('pointerleave', hide);
-  sky.addEventListener('pointerdown', e => { if (!e.target.closest('.star, .sky-card, .sky-zoom')) hide(); });
+  function hide() {
+    unhover(); constellation(null);
+  }
 
   /* ------------------------------------------------ zoom hacia la estrella */
   function open(it) {
@@ -182,10 +155,94 @@
   }
   function close() {
     sky.classList.remove('zoomed'); zoom.classList.remove('on');
-    setTimeout(() => { zoom.hidden = true; }, 500);
+    zoom.hidden = true;
     current && current.b.focus({ preventScroll: true });
   }
   addEventListener('keydown', e => { if (e.key === 'Escape' && sky.classList.contains('zoomed')) close(); });
+
+  /* ------------------------------------------------ construir / vaciar las estrellas (memoria) */
+  function build() {
+    if (built) return;
+    built = true;
+    box.innerHTML = '';
+    items = stars.map((s, i) => {
+      const col = years.indexOf(s.year), n = years.length;
+      const hx = hash(s.name + s.artist), hy = hash(s.artist + s.name + '·');
+      const x = ((col + 0.08 + hx * 0.84) / n) * 100;             // % dentro de la franja de su año
+      const narrow = innerWidth < 800;                              // en móvil, las estrellas quedan por encima del título
+      const y = 6 + Math.pow(hy, 0.85) * (narrow ? 40 : 62);        // % de alto del cielo
+      const age = (yN - s.year) / Math.max(1, yN - y0);            // 0 = este año, 1 = el más antiguo
+      const r = (1.4 + Math.sqrt(s.hours / maxH) * 4.6) * (1 - age * 0.3);
+      const kind = kindOf(s), rays = s.plays > 120 ? 12 : 8;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'star k-' + kind;
+      b.innerHTML = svgFor(kind, rays);
+      const hit = document.createElement('span');                     // área de acierto invisible, más grande que la estrella
+      hit.className = 'hit'; hit.setAttribute('aria-hidden', 'true');
+      hit.style.cssText = `position:absolute;inset:-${HIT_PAD}px;border-radius:50%;`;
+      b.appendChild(hit);
+      const vary = 0.55 + hash(s.name + 'v') * 0.9;                 // tamaños distintos, algunas diminutas
+      b.style.setProperty('--size', ((3 + r * 2.3) * vary).toFixed(1) + 'px');
+      if (i < 10) b.classList.add('bright');                          // las 10 más escuchadas: más luz
+      b.style.setProperty('--spin', (40 + hash(s.artist) * 90).toFixed(0) + 's');
+      b.style.setProperty('--dir', hash(s.name + 'd') > 0.5 ? 'normal' : 'reverse');
+      b.style.setProperty('--br', (3.5 + hash(s.name + 'b') * 6).toFixed(2) + 's');
+      b.style.left = x + '%'; b.style.top = y + '%';
+      b.style.setProperty('--r', r.toFixed(2) + 'px');
+      b.style.setProperty('--age', age.toFixed(2));
+      b.style.setProperty('--tw', (2.4 + hash(s.name) * 4).toFixed(2) + 's');
+      b.style.setProperty('--td', (-hash(s.album || s.name) * 6).toFixed(2) + 's');
+      b.setAttribute('aria-label', `${s.name}, de ${s.artist}. ${nf.format(s.hours)} hores. Va sonar per primer cop el ${fecha(s.first)}.`);
+      box.appendChild(b);
+      return { s, b, x, y, i, kind };
+    });
+
+    /* encendido cronológico, como en una carga nueva: primero lo más antiguo */
+    const order = [...items].sort((a, b) => a.s.first.localeCompare(b.s.first));
+    if (reduce) { items.forEach(it => it.b.classList.add('on')); lit(items.length); }
+    else order.forEach((it, k) => timers.push(setTimeout(() => { it.b.classList.add('on'); lit(k + 1); }, 500 + k * (5200 / order.length))));
+
+    items.forEach(it => {
+      it.b.addEventListener('pointerenter', () => { show(it); window.EchoesSound && EchoesSound.ding(it.y / 70, it.x / 100, it.kind === 'gone'); });   // v6.3: ding celestial
+      it.b.addEventListener('pointerleave', e => {
+        // si pasa a otra estrella, show() de esa estrella se encarga de la tarjeta
+        if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.star')) return;
+        if (current === it) unhover();
+      });
+      it.b.addEventListener('focus', () => show(it));
+      it.b.addEventListener('click', () => open(it));
+    });
+
+    /* leyenda de formas */
+    if (legend) {
+      const names = { lit: 'encara sona', night: 'de matinada', gone: 'ja no sona', new: 'nova d’aquest any' };
+      const n = k => items.filter(it => it.kind === k).length;
+      legend.innerHTML = ['lit', 'night', 'gone', 'new'].map(k => `<span class="lg k-${k}">${svgFor(k, 8)}<b>${names[k]}</b><i>${n(k)}</i></span>`).join('');
+    }
+  }
+
+  function teardown() {
+    if (!built) return;
+    built = false;
+    timers.forEach(clearTimeout); timers = [];
+    if (sky.classList.contains('zoomed')) { sky.classList.remove('zoomed'); zoom.classList.remove('on'); zoom.hidden = true; }
+    unhover(); constellation(null);
+    box.innerHTML = '';
+    items = [];
+    lit(0);
+    if (legend) legend.innerHTML = '';
+  }
+
+  /* la sección del cielo entra o sale de la pantalla: se construye o se vacía */
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? build() : teardown()), { threshold: 0 }).observe(sky);
+
+  sky.addEventListener('pointermove', e => {
+    if (drawn == null) return;
+    const F = field.getBoundingClientRect(), x = e.clientX - F.left, y = e.clientY - F.top;
+    if (!area || x < area[0] || x > area[2] || y < area[1] || y > area[3]) constellation(null);
+  });
+  sky.addEventListener('pointerleave', hide);
+  sky.addEventListener('pointerdown', e => { if (!e.target.closest('.star, .sky-card, .sky-zoom')) hide(); });
 
   /* ------------------------------------------------ polvo de estrellas (decorativo, no son datos) */
   if (dust) {
@@ -213,21 +270,7 @@
     if (!reduce) { let last = 0; const loop = t => { if (t - last > 90 && sky.getBoundingClientRect().bottom > 0) { draw(t); last = t; } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }
 
-  /* ------------------------------------------------ el cielo sigue suavemente al cursor */
-  if (!reduce && matchMedia('(pointer: fine)').matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0;
-    sky.addEventListener('pointermove', e => { const R = sky.getBoundingClientRect(); tx = ((e.clientX - R.left) / R.width - 0.5) * -18; ty = ((e.clientY - R.top) / R.height - 0.5) * -12; });
-    const loop = () => { cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05; box.style.transform = `translate(${cx.toFixed(2)}px,${cy.toFixed(2)}px)`; lines.style.transform = box.style.transform; requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-  }
-
-  /* leyenda de formas */
-  const legend = document.getElementById('sky-legend');
-  if (legend) {
-    const names = { lit: 'encara sona', night: 'de matinada', gone: 'ja no sona', new: 'nova d’aquest any' };
-    const n = k => items.filter(it => it.kind === k).length;
-    legend.innerHTML = ['lit', 'night', 'gone', 'new'].map(k => `<span class="lg k-${k}">${svgFor(k, 8)}<b>${names[k]}</b><i>${n(k)}</i></span>`).join('');
-  }
+  /* leyenda de formas: se rellena en build() */
 
   /* ------------------------------------------------ al bajar: el cielo sube despacio; el header se vuelve noche */
   const head = document.documentElement;

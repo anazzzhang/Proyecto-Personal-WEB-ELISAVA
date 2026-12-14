@@ -1,3 +1,17 @@
+## 2026-12-14 (19) — Portada: versión de `sky.js` de Ana (v6.9)
+
+- Ana subió su propia versión de `sky.js` y se integra tal cual en `js/cel/sky.js`. Cambios respecto a la anterior:
+  - **60 estrellas** en lugar de 180 (las 60 canciones más escuchadas). La leyenda queda así: encara sona 49 · de matinada 8 · ja no sona 2 · nova d’aquest any 1.
+  - **Memoria:** las estrellas solo existen en la página mientras el cielo está en pantalla. Al salir se vacían y al volver se encienden otra vez en orden cronológico, como en una carga nueva.
+  - **Área de acierto invisible** de 16 px alrededor de cada estrella: es más fácil pasar el cursor por encima.
+  - **La constelación se queda** mientras el cursor sigue dentro de su zona (con un margen de 60 px) y no se vuelve a dibujar si pasas a otra estrella del mismo año.
+  - El zoom se cierra al momento y ya no hay paralaje de las estrellas con el cursor.
+- Se mantiene el «ding» de la v6.3, que ya venía en su archivo.
+- `index.html` (etiqueta accesible «60 estrelles») y README actualizados. Los datos siguen guardando 180 canciones porque el retrato (06) usa la lista completa para «la canción que más repito».
+- Comprobado en escritorio y móvil: 60 estrellas, tarjeta, zoom, vaciado al salir y nuevo encendido al volver, sin errores.
+
+---
+
 ## 2026-12-14 (18) — Cabecera mágica (v6.8)
 
 - Petición de Ana: un «magic header» que desaparezca al hacer scroll hacia abajo.
