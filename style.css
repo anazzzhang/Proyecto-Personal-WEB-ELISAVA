@@ -1645,3 +1645,42 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .sq-text{font-size:clamp(48px,6.8vw,116px);max-width:17ch}
 .ending-asterisk{font-size:clamp(80px,9vw,140px)!important;line-height:1;right:var(--m)!important;bottom:6vh!important;top:auto!important;opacity:.6}
 @media(max-width:800px){.sq-text{font-size:12vw}}
+
+/* =====================================================================
+   v5.3 — Estrellas de líneas que giran y respiran (referencias: estrellas de rayos y anillo de puntos)
+   ===================================================================== */
+.star{width:max(22px,var(--size));height:max(22px,var(--size));margin:calc(max(22px,var(--size)) / -2) 0 0 calc(max(22px,var(--size)) / -2);color:var(--ink)}
+.star:after{display:none!important}
+.star .glyph{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);margin:calc(var(--size) / -2) 0 0 calc(var(--size) / -2);overflow:visible;
+  opacity:0;transform:scale(.2);transition:opacity 1.4s ease,transform .7s cubic-bezier(.2,.7,.1,1)}
+.star .glyph path{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.star .glyph circle{fill:currentColor}
+.star .glyph g,.star .glyph path{transform-origin:0 0;animation:spin var(--spin) linear infinite;animation-direction:var(--dir)}
+.star.on .glyph{opacity:calc(.92 - var(--age) * .45);transform:scale(1);animation:breathe var(--br) ease-in-out var(--td) infinite}
+.star.k-gone .glyph path{stroke-width:1}
+.star.k-gone.on .glyph{opacity:calc(.6 - var(--age) * .25)}
+@keyframes spin{to{rotate:360deg}}
+@keyframes breathe{50%{transform:scale(.78);opacity:calc(.55 - var(--age) * .25)}}
+.star.hover,.star:focus-visible{z-index:4}
+.star.hover .glyph,.star:focus-visible .glyph{opacity:1;transform:scale(2.6);animation:none}
+.star.hover .glyph g,.star.hover .glyph path{animation-duration:6s}
+.star.hover .glyph path{stroke-width:1.2}
+/* leyenda */
+.sky-foot{flex-wrap:wrap;gap:14px 28px}
+.sky-legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.lg .glyph{width:16px;height:16px;overflow:visible}
+.lg .glyph path{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.lg .glyph circle{fill:var(--ink)}
+.lg b{font-weight:400}
+.lg i{font-style:normal;color:var(--ink)}
+@media(max-width:800px){.sky-legend{order:3;width:100%;gap:12px}.sky-foot{bottom:2.5vh}.lg{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.star .glyph,.star .glyph g,.star .glyph path{animation:none!important}}
+@media(max-width:800px){
+  .star .glyph{width:calc(var(--size) * .62);height:calc(var(--size) * .62);margin:calc(var(--size) * -.31) 0 0 calc(var(--size) * -.31)}
+  .sky-field{inset:0 0 26% 0}
+  .sky-years{bottom:calc(26% - 4px)}
+  .sky-head{bottom:calc(26% + 5vh)}
+  .sky-foot{bottom:3vh}
+  .sky-card{bottom:calc(26% + 2vh)}
+}

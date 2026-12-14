@@ -28,6 +28,25 @@
     return [yy && `${yy} ${yy === 1 ? 'any' : 'anys'}`, mm && `${mm} ${mm === 1 ? 'mes' : 'mesos'}`].filter(Boolean).join(' i ') || 'uns dies';
   };
 
+  /* ------------------------------------------------ formas de estrella (v5.3)
+     Cada forma dice algo de la canción:
+       lit   asterisco lleno: todavía suena
+       night rayos con el centro vacío: sonaba de madrugada
+       gone  rayitas sueltas en círculo: ya no suena (una luz que se apaga)
+       new   anillo de puntos: nueva este año, todavía formándose */
+  const lastDay = sp.range[1];
+  const kindOf = s => s.night >= 0.2 ? 'night' : s.last < '2025-06-01' ? 'gone' : s.first >= `${yN}-01-01` ? 'new' : 'lit';
+  const P = (a, r1, r2) => { const c = Math.cos(a), si = Math.sin(a); return `M${(c * r1).toFixed(2)} ${(si * r1).toFixed(2)}L${(c * r2).toFixed(2)} ${(si * r2).toFixed(2)}`; };
+  const glyphs = {
+    lit: n => Array.from({ length: n }, (_, k) => P(k * Math.PI * 2 / n, 0, k % 2 ? 13 : 19)).join(''),
+    night: n => Array.from({ length: n }, (_, k) => P(k * Math.PI * 2 / n, 7, k % 2 ? 14 : 19)).join(''),
+    gone: n => Array.from({ length: n }, (_, k) => P(k * Math.PI * 2 / n, 13, 18)).join(''),
+  };
+  const svgFor = (kind, n) => kind === 'new'
+    ? `<svg class="glyph" viewBox="-20 -20 40 40" aria-hidden="true"><g>${Array.from({ length: 10 }, (_, k) => `<circle cx="${(Math.cos(k * Math.PI / 5) * 15).toFixed(2)}" cy="${(Math.sin(k * Math.PI / 5) * 15).toFixed(2)}" r="1.9"/>`).join('')}<circle r="2.2"/></g></svg>`
+    : `<svg class="glyph" viewBox="-20 -20 40 40" aria-hidden="true"><path d="${glyphs[kind](n)}"/></svg>`;
+  window.EchoesStarSVG = svgFor;
+
   /* ------------------------------------------------ colocar las estrellas */
   const maxH = Math.max(...stars.map(s => s.hours));
   const items = stars.map((s, i) => {
@@ -38,8 +57,14 @@
     const y = 6 + Math.pow(hy, 0.85) * (narrow ? 40 : 62);        // % de alto del cielo (encima del skyline)
     const age = (yN - s.year) / Math.max(1, yN - y0);            // 0 = este año, 1 = el más antiguo
     const r = (1.4 + Math.sqrt(s.hours / maxH) * 4.6) * (1 - age * 0.3);
+    const kind = kindOf(s), rays = s.plays > 120 ? 12 : 8;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'star';
+    b.type = 'button'; b.className = 'star k-' + kind;
+    b.innerHTML = svgFor(kind, rays);
+    b.style.setProperty('--size', (8 + r * 4.2).toFixed(1) + 'px');
+    b.style.setProperty('--spin', (40 + hash(s.artist) * 90).toFixed(0) + 's');
+    b.style.setProperty('--dir', hash(s.name + 'd') > 0.5 ? 'normal' : 'reverse');
+    b.style.setProperty('--br', (3 + hash(s.name + 'b') * 4).toFixed(2) + 's');
     b.style.left = x + '%'; b.style.top = y + '%';
     b.style.setProperty('--r', r.toFixed(2) + 'px');
     b.style.setProperty('--age', age.toFixed(2));
@@ -47,7 +72,7 @@
     b.style.setProperty('--td', (-hash(s.album || s.name) * 6).toFixed(2) + 's');
     b.setAttribute('aria-label', `${s.name}, de ${s.artist}. ${nf.format(s.hours)} hores. Va sonar per primer cop el ${fecha(s.first)}.`);
     box.appendChild(b);
-    return { s, b, x, y, i };
+    return { s, b, x, y, i, kind };
   });
 
   /* encendido cronológico: primero lo más antiguo */
@@ -109,8 +134,8 @@
     card.hidden = false;
     if (innerWidth < 800) { card.style.left = ''; card.style.top = ''; card.classList.add('on'); constellation(s.year); return; }
     const cw = card.offsetWidth, ch = card.offsetHeight;
-    let left = R.left - F.left + 22, top = R.top - F.top - ch / 2;
-    if (left + cw > F.width - 16) left = R.left - F.left - cw - 22;
+    let left = R.left - F.left + R.width / 2 + 48, top = R.top - F.top - ch / 2;
+    if (left + cw > F.width - 16) left = R.left - F.left + R.width / 2 - cw - 48;
     top = Math.max(76, Math.min(F.height - ch - 16, top));
     card.style.left = left + 'px'; card.style.top = top + 'px';
     card.classList.add('on');
@@ -201,6 +226,22 @@
       x += w; k++;
     }
     city.innerHTML = html;
+  }
+
+  /* ------------------------------------------------ el cielo sigue suavemente al cursor */
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    sky.addEventListener('pointermove', e => { const R = sky.getBoundingClientRect(); tx = ((e.clientX - R.left) / R.width - 0.5) * -18; ty = ((e.clientY - R.top) / R.height - 0.5) * -12; });
+    const loop = () => { cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05; box.style.transform = `translate(${cx.toFixed(2)}px,${cy.toFixed(2)}px)`; lines.style.transform = box.style.transform; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+
+  /* leyenda de formas */
+  const legend = document.getElementById('sky-legend');
+  if (legend) {
+    const names = { lit: 'encara sona', night: 'de matinada', gone: 'ja no sona', new: 'nova d’aquest any' };
+    const n = k => items.filter(it => it.kind === k).length;
+    legend.innerHTML = ['lit', 'night', 'gone', 'new'].map(k => `<span class="lg k-${k}">${svgFor(k, 8)}<b>${names[k]}</b><i>${n(k)}</i></span>`).join('');
   }
 
   /* ------------------------------------------------ al bajar: el cielo sube despacio; el header se vuelve noche */

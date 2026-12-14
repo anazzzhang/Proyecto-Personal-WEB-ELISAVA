@@ -1,3 +1,18 @@
+## 2026-12-14 (4) — Estrellas de líneas que se mueven (v5.4)
+
+- Petición de Ana (referencias: hoja de estrellas de rayos y estrellas de líneas, anillo de puntos): usar estrellas así y que se vayan moviendo.
+- Cada estrella del cielo es ahora un dibujo de líneas (SVG, trazo fino que no engorda al escalar). La forma depende de la canción:
+  - asterisco lleno (rayos desde el centro): todavía suena (136);
+  - rayos con el centro vacío: sonaba de madrugada, ≥ 20 % de escuchas entre las 0 y las 5 (31);
+  - rayitas sueltas en círculo: ya no suena, sin escuchas desde junio de 2025 (8);
+  - anillo de puntos: nueva este año (5).
+  Las canciones con más de 120 reproducciones tienen 12 rayos; el resto, 8.
+- Movimiento: cada estrella gira a su ritmo (40–130 s, en un sentido u otro) y respira (crece y se encoge); todo el cielo sigue suavemente al cursor (parallax). Al pasar por encima, la estrella crece y gira más rápido. Se respeta «reducir movimiento».
+- Leyenda mínima en el pie del cielo con las cuatro formas y cuántas hay de cada una.
+- En móvil las estrellas son más pequeñas y la leyenda va en su propia fila. La tarjeta se separa más de la estrella.
+
+---
+
 ## 2026-12-14 (3) — Tamaños para Instrument Serif (v5.2)
 
 - Ana enseña cómo es Instrument Serif (estrecha y alta). En el entorno de pruebas no se puede descargar de Google Fonts; la web la enlaza correctamente y se carga en el navegador.
