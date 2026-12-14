@@ -321,3 +321,4 @@ Añadir una línea cada vez que se complete una vuelta de trabajo. Mantener los 
 | 2026-12-14 | 01 | Anillo de canciones olvidadas que se borran letra a letra con el scroll, destello y luz detrás de la pregunta | Petición de la autora; commit v5.6 | Implementado y probado en escritorio y móvil |
 | 2026-12-14 | 01 | Canciones olvidadas como recuerdos que se desenfocan con el scroll; frase final, luz cálida, viñeta y grano | Petición de la autora («más nostálgico y poético»); commit v5.7 | Implementado y probado en escritorio y móvil |
 | 2026-12-14 | 01 | Se descarta la v5.7; vuelve el anillo de la v5.6 con la luz cálida que respira | Decisión de la autora; commit v5.8 | Implementado y probado |
+| 2026-12-14 | Portada | Peces de letras en casillas (uno por año, canción más escuchada) que nadan entre las estrellas y se apartan del cursor | Referencia de Pinterest (koi ASCII); commit v5.9 | Implementado y probado en escritorio y móvil |

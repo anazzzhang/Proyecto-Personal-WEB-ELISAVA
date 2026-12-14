@@ -1,3 +1,14 @@
+## 2026-12-14 (9) — Portada: peces de letras entre las estrellas (v5.9)
+
+- Inspiración de Ana: imagen de Pinterest de koi hechos de caracteres en casillas de una retícula. Pidió usarla en la portada (el cielo), sobre el fondo oscuro.
+- `sky-koi.js` (nuevo): 6 peces de letras nadan por el cielo, uno por año. Cada uno es la canción que más escuché ese año: 2021 FEVER, 2022 Maps, 2023 Like Crazy, 2024 CHIHIRO, 2025 BAILE INoLVIDABLE, 2026 WILDFLOWER.
+- Cómo se dibujan: cada pez se pinta en una retícula fija, con un carácter dentro de cada casilla tintada. En la parte más densa del cuerpo salen letras del título de la canción y en el resto, una rampa de densidad (`.:;+*xXZ%#`). Tienen cabeza, cuerpo que ondula, aletas y cola.
+- Color: si Spotify deja leer la portada, el pez toma dos tonos de ella. Si no, usa una paleta de koi apagada (óxido, dorado, gris, crema).
+- Comportamiento: nadan despacio y dan vueltas, no pasan por encima del título y se separan entre ellos. **Se apartan del cursor**, como en la referencia. Al acercar el cursor aparece una etiqueta discreta con el año y la canción.
+- Bajan de intensidad al pasar por una estrella y desaparecen con el zoom. En el móvil hay solo 3 peces, más tenues. Con movimiento reducido se quedan quietos.
+
+---
+
 ## 2026-12-14 (8) — 01: vuelve el anillo, con la luz cálida (v5.8)
 
 - A Ana no le gustó la v5.7 (las canciones como recuerdos flotando). Pidió volver al anillo de la v5.6 y quedarse solo con la luz cálida.

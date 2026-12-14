@@ -42,7 +42,7 @@ Entre capítulos hay frases de narradora que entran con el scroll. Todo sigue la
 - `script.js`: tema claro/oscuro, notas de palabras, etiqueta de plataforma y utilidades.
 - `scroll.js`: titulares que se enfocan, números de capítulo y mapa lateral del recorrido.
 - `ascii.js`: portadas convertidas en ASCII animado dentro de discos (al pasar el cursor, la portada normal).
-- `sky.js`: el cielo de la portada (estrellas, tarjeta, constelaciones, zoom, skyline).
+- `sky.js, sky-koi.js`: el cielo de la portada (estrellas, tarjeta, constelaciones, zoom, skyline).
 - `visual.js`: anillo de portadas, pregunta que se ilumina, archivo horizontal, contador del año, desfile de años y frases de narradora. Reparte las portadas para que no se repitan.
 - `covers.js`: portadas de Spotify (oEmbed desde el navegador de quien visita; no se guardan en el repositorio).
 - `deck.js`: tocadiscos de la Sala de escucha (Spotify Embed).
