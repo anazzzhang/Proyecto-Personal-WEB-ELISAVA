@@ -88,7 +88,7 @@
     // etiqueta
     ctx.beginPath(); ctx.arc(C, cy, R * .33, 0, Math.PI * 2); ctx.fillStyle = '#E9E8E3'; ctx.fill();
     ctx.fillStyle = '#111'; ctx.textAlign = 'center';
-    ctx.font = 'italic 500 64px "Playfair Display", serif'; ctx.fillText(state.year ? String(state.year) : '¿?', C, cy - 6);
+    ctx.font = 'italic 400 80px "Instrument Serif", Georgia, serif'; ctx.fillText(state.year ? String(state.year) : '¿?', C, cy - 6);
     ctx.font = '500 15px "DM Mono", monospace'; ctx.fillText('CARA A · QUI VAIG SER', C, cy + 34);
     ctx.font = '500 13px "DM Mono", monospace'; ctx.fillText(`CARA B · QUI SÓC · ${now}`, C, cy + 58);
     ctx.beginPath(); ctx.arc(C, cy, 7, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();

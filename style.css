@@ -50,7 +50,7 @@ body.cursor-active .cursor-light{opacity:1}
 
 /* ===================================================================
    v0.5 — Datos reales (Spotify, Pinterest, Instagram) y ecos
-   Mismo sistema: monocromo, Manrope / Playfair / DM Mono.
+   (v5: Instrument Serif / Instrument Sans / DM Mono.)
    =================================================================== */
 .platform-foot a{font:inherit;letter-spacing:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 .platform-foot a:hover{opacity:.6}
@@ -1620,3 +1620,28 @@ footer{padding-left:var(--m);padding-right:var(--m)}
 em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:inherit!important;text-shadow:none!important;filter:none!important}
 .word-trigger{text-shadow:none!important}
 .ending-asterisk{color:var(--ink);opacity:.9}
+
+/* v5.2 · Instrument Serif es estrecha y alta: los títulos pueden (y deben) ir más grandes */
+.sky-title{font-size:clamp(76px,12.5vw,210px);line-height:.88}
+.sq-text{font-size:clamp(54px,8.4vw,140px);max-width:14ch;line-height:.98!important}
+.story-line p{font-size:clamp(50px,7vw,116px);max-width:16ch}
+.hs-panel h2{font-size:clamp(96px,14vw,240px)}
+.hs-intro h2{font-size:clamp(80px,11vw,190px)}
+.data-heading h2,.archive-heading h2,.portrait-head h2{font-size:clamp(56px,7.6vw,128px)}
+.gm-q,.me-title{font-size:clamp(54px,6.6vw,110px)}
+.ending h2{font-size:clamp(80px,13vw,220px);line-height:.9!important}
+.sz-t{font-size:clamp(48px,5.6vw,92px)}
+.sc-t{font-size:36px}
+.pt-t{font-size:clamp(24px,2.6vw,40px)}
+.hs-boards,.pd-l b{font-size:clamp(22px,2vw,32px)}
+.wr-count,.wr-num .count{font-size:clamp(100px,15vw,250px)!important;line-height:.85}
+@media(max-width:800px){.sky-title{font-size:19vw}.hs-panel h2{font-size:24vw}.story-line p{font-size:12vw}.sq-text{font-size:13vw}}
+.sky-title{font-size:clamp(72px,10.5vw,176px);line-height:.9}
+.sky-title em{display:block}
+.hs-panel:not(.hs-intro) h2{white-space:nowrap;font-size:clamp(90px,12.5vw,220px)}
+@media(max-width:800px){.sky-title{font-size:17vw}.hs-panel:not(.hs-intro) h2{font-size:22vw}}
+.sky-head{max-width:min(1040px,88vw)}
+.sky-hint{max-width:40ch}
+.sq-text{font-size:clamp(48px,6.8vw,116px);max-width:17ch}
+.ending-asterisk{font-size:clamp(80px,9vw,140px)!important;line-height:1;right:var(--m)!important;bottom:6vh!important;top:auto!important;opacity:.6}
+@media(max-width:800px){.sq-text{font-size:12vw}}

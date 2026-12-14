@@ -1,3 +1,12 @@
+## 2026-12-14 (3) — Tamaños para Instrument Serif (v5.2)
+
+- Ana enseña cómo es Instrument Serif (estrecha y alta). En el entorno de pruebas no se puede descargar de Google Fonts; la web la enlaza correctamente y se carga en el navegador.
+- Títulos más grandes para una letra estrecha: portada siempre en dos líneas («Echoes» / *of who I was*), paneles horizontales de una palabra sin partir, pregunta del 01, cierre, retrato y juego.
+- El disco de «El teu eco» dibuja el año con Instrument Serif (antes, Playfair). Preconnect a fonts.googleapis.com y fonts.gstatic.com.
+- Vista previa hecha con una serif estrecha local para comprobar anchos y saltos de línea.
+
+---
+
 ## 2026-12-14 (2) — v5: minimalista, en catalán, de noche, con retícula
 
 - Petición de Ana (con dos referencias: web «Constellations and Absence» y un mapa de estrellas bordado): más minimalista, todo en catalán, sin skyline, tipografía más fina y elegante (Instrument Serif, también la cursiva), puntos más sencillos, un * al pasar el cursor, que toda la página conecte y una buena retícula.
