@@ -1730,7 +1730,7 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .sq-glow{width:min(110vh,100vw);height:min(110vh,100vw);
   background:radial-gradient(circle,rgba(255,226,186,.13) 0%,rgba(255,214,170,.05) 34%,transparent 66%)!important;filter:blur(10px)}
 
-/* ===================================================== v5.9 · portada: peixos de lletres que neden entre les estrelles */
-.sky-koi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s}
-.sky.hovering .sky-koi{opacity:.35}
-.sky.zoomed .sky-koi{opacity:0}
+/* ===================================================== v6.0 · portada: galàxia de lletres (nebuloses, galàxies, estrelles…) */
+.sky-cosmos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s}
+.sky.hovering .sky-cosmos{opacity:.35}
+.sky.zoomed .sky-cosmos{opacity:0}

@@ -1,3 +1,20 @@
+## 2026-12-14 (10) — Portada: galaxia de letras en lugar de peces (v6.0)
+
+- A Ana no le gustaron los peces. Pidió una galaxia con nebulosas, estrellas y cosas así, con el mismo movimiento que los peces, colores más galácticos y Saturno.
+- `sky-koi.js` → `sky-cosmos.js`. Hay 6 cuerpos hechos de caracteres en casillas sobre una retícula fija, uno por año. Cada uno sigue siendo la canción que más escuché ese año:
+  - 2021: nebulosa violeta, magenta y cian
+  - 2022: galaxia espiral que gira despacio
+  - 2023: cometa de hielo
+  - 2024: nebulosa azul y turquesa
+  - 2025: Saturno, con bandas doradas y anillos que pasan por delante del planeta
+  - 2026: estrella blanca azulada que late
+- Movimiento heredado de los peces: derivan, no pasan por encima del título, no se amontonan y se apartan del cursor. La nebulosa y el cometa se curvan siguiendo su camino. La galaxia, Saturno y la estrella mantienen la forma. Cada cuerpo tiene su rincón del cielo y vuelve a él con suavidad.
+- Signos: la galaxia está hecha de polvo de estrellas (`.·:+*✶`), el anillo de Saturno de rayas (`-─=═`) y el resto usa la rampa y letras del título de la canción. Cada cuerpo tiene un halo suave y los colores se suman, como la luz.
+- Ya no se usan los colores de las portadas: la paleta es fija y galáctica.
+- En el móvil hay 3 cuerpos (galaxia, Saturno y estrella), más tenues y en la parte de arriba.
+
+---
+
 ## 2026-12-14 (9) — Portada: peces de letras entre las estrellas (v5.9)
 
 - Inspiración de Ana: imagen de Pinterest de koi hechos de caracteres en casillas de una retícula. Pidió usarla en la portada (el cielo), sobre el fondo oscuro.
