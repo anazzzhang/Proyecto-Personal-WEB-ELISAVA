@@ -7,11 +7,11 @@ La propuesta explora cómo los rastros que dejamos en plataformas digitales part
 
 > Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.
 
-## Estado del proyecto (2026-12-14 · v4)
+## Estado del proyecto (2026-12-14 · v5)
 
 **Publicada** en GitHub Pages: https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/
 
-La web es una historia que alterna scroll vertical y horizontal, hecha solo con datos reales y agregados de Spotify (desde la v4 se descartan Pinterest e Instagram). La portada es un cielo nocturno: cada estrella es una canción. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
+La web es una historia que alterna scroll vertical y horizontal, hecha solo con datos reales y agregados de Spotify (desde la v4 se descartan Pinterest e Instagram). La portada es un cielo nocturno: cada estrella es una canción. Desde la v5, la web está en catalán, es minimalista (Instrument Serif/Sans, siempre de noche) y sigue una retícula de 12 columnas; añade `?grid` a la URL para verla. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
 
 ## Checklist de entrega
 

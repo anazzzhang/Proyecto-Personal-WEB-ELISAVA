@@ -90,7 +90,7 @@
      En cada panel los elementos entran escalonados según su progreso. */
   const hsStage = document.getElementById('hs-archive'), hsTrack = document.getElementById('hs-track');
   if (hsStage && hsTrack) {
-    const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+    const nf = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
     const set = (k, val) => document.querySelectorAll(`[data-bind="${k}"]`).forEach(n => { n.textContent = val; });
     set('hs-hours', nf.format(Math.round(sp.totalHours)));
     const A = document.getElementById('hs-artists');
@@ -103,7 +103,7 @@
     // De noche: de cada 100 canciones, cuántas sonaron entre las 0 y las 5 (un punto por canción)
     const ys = sp.years, pct = x => Math.round(x * 100);
     const nn = document.getElementById('hs-night-num');
-    if (nn) nn.innerHTML = `de <b>${pct(ys[0].nightShare)}</b> a <b>${pct(ys.at(-1).nightShare)}</b> de cada 100 canciones`;
+    if (nn) nn.innerHTML = `de <b>${pct(ys[0].nightShare)}</b> a <b>${pct(ys.at(-1).nightShare)}</b> de cada 100 cançons`;
     const N = document.getElementById('hs-nights');
     ys.forEach((y, i) => {
       const it = document.createElement('span'); it.className = 'hs-it hs-row'; it.style.setProperty('--k', i);
@@ -115,7 +115,7 @@
     const bn = document.getElementById('hs-back-num'), B = document.getElementById('hs-backs');
     if (always.length && B) {
       const who = always[0];
-      bn.innerHTML = `a <b>${esc(who)}</b>, los ${ys.length} años`;
+      bn.innerHTML = `a <b>${esc(who)}</b>, els ${ys.length} anys`;
       const hs = ys.map(y => y.topArtists.find(a => a.name === who).hours), mx = Math.max(...hs);
       ys.forEach((y, i) => {
         const it = document.createElement('span'); it.className = 'hs-it hs-row'; it.style.setProperty('--k', i);
@@ -167,12 +167,12 @@
       const Y = yInfo[r.year] || {};
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'pd-item';
-      b.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Ponerlo en el tocadiscos.`);
+      b.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Posa’l al tocadiscos.`);
       b.innerHTML = `<span class="pd-disc"><span class="pd-art"></span><span class="pd-shine"></span><span class="pd-hole"></span></span>
         <span class="pd-side">
-          <span class="pd-l"><i>EL DISCO</i><b>${esc(r.album)}</b><em>${esc(r.artist)}</em></span>
-          <span class="pd-l"><i>LA CANCIÓN DEL AÑO</i><b>${Y.topTrack ? esc(Y.topTrack.name) : '—'}</b><em>${Y.topTrack ? esc(Y.topTrack.artist) : ''}</em></span>
-          <span class="pd-l"><i>HORAS DE MÚSICA</i><b>${(Y.hours || 0).toLocaleString('es-ES')} h</b>${dots(Math.round((Y.hours || 0) / 25), 'pin')}</span>
+          <span class="pd-l"><i>EL DISC</i><b>${esc(r.album)}</b><em>${esc(r.artist)}</em></span>
+          <span class="pd-l"><i>LA CANÇÓ DE L’ANY</i><b>${Y.topTrack ? esc(Y.topTrack.name) : '—'}</b><em>${Y.topTrack ? esc(Y.topTrack.artist) : ''}</em></span>
+          <span class="pd-l"><i>HORES DE MÚSICA</i><b>${(Y.hours || 0).toLocaleString('ca-ES')} h</b>${dots(Math.round((Y.hours || 0) / 25), 'pin')}</span>
         </span>`;
       paint(b.querySelector('.pd-art'), r);
       b.addEventListener('click', () => {
@@ -250,7 +250,7 @@
   /* 03A · los 72.000 minutos se cuentan y los días se encienden al ritmo del scroll */
   const scrub = document.getElementById('wr-scrub'), count = document.getElementById('wr-count'), wr = document.getElementById('wrapped');
   if (scrub && count && wr) {
-    const total = +wr.dataset.minutes, nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+    const total = +wr.dataset.minutes, nf = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
     const draw = () => {
       const r = scrub.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const p = reduce ? 1 : Math.min(1, prog(scrub) * 1.15);

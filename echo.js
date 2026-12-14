@@ -56,7 +56,7 @@
     return lines;
   }
   function draw() {
-    const answers = [['LO QUE ESCUCHO', state.cancion], ['LO QUE GUARDO', state.imagen], ['LO QUE ME MUESTRAN', state.algoritmo]];
+    const answers = [['EL QUE ESCOLTAVA', state.cancion], ['EL QUE POSAVA', state.imagen], ['EL QUE EM MOSTREN', state.algoritmo]];
     const filled = answers.filter(a => a[1].trim()).length + (state.year ? 1 : 0);
     const bg = dark() ? '#141414' : '#F2F1EC', ink = dark() ? '#F1F1ED' : '#111111';
     ctx.clearRect(0, 0, W, W);
@@ -89,16 +89,16 @@
     ctx.beginPath(); ctx.arc(C, cy, R * .33, 0, Math.PI * 2); ctx.fillStyle = '#E9E8E3'; ctx.fill();
     ctx.fillStyle = '#111'; ctx.textAlign = 'center';
     ctx.font = 'italic 500 64px "Playfair Display", serif'; ctx.fillText(state.year ? String(state.year) : '¿?', C, cy - 6);
-    ctx.font = '500 15px "DM Mono", monospace'; ctx.fillText('SIDE A · QUIEN FUI', C, cy + 34);
-    ctx.font = '500 13px "DM Mono", monospace'; ctx.fillText(`SIDE B · QUIEN SOY · ${now}`, C, cy + 58);
+    ctx.font = '500 15px "DM Mono", monospace'; ctx.fillText('CARA A · QUI VAIG SER', C, cy + 34);
+    ctx.font = '500 13px "DM Mono", monospace'; ctx.fillText(`CARA B · QUI SÓC · ${now}`, C, cy + 58);
     ctx.beginPath(); ctx.arc(C, cy, 7, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
     // pie
     ctx.fillStyle = ink; ctx.globalAlpha = .6; ctx.font = '500 16px "DM Mono", monospace';
     ctx.fillText('ECHOES OF WHO I WAS', C, W - 96);
     ctx.globalAlpha = 1; ctx.textAlign = 'left';
     // texto lateral
-    copy.textContent = filled === 0 ? 'Responde y tu disco aparecerá.'
-      : filled < 4 ? `${filled} de 4 huellas.` : 'Tu disco está completo.';
+    copy.textContent = filled === 0 ? 'Respon i el teu disc apareixerà.'
+      : filled < 4 ? `${filled} de 4 empremtes.` : 'El teu disc és complet.';
     box.classList.toggle('complete', filled === 4);
   }
   function arcText(str, cx, cy, r, start, color, font) {
@@ -119,7 +119,7 @@
     canvas.toBlob(b => {
       if (!b) return;
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(b); a.download = `mi-eco-${state.year || 'archivo'}.png`;
+      a.href = URL.createObjectURL(b); a.download = `el-meu-eco-${state.year || 'arxiu'}.png`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }, 'image/png');
@@ -132,19 +132,19 @@
     const end = new Date(d); end.setDate(end.getDate() + 1);
     const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
     const body = [
-      `Hace un año escribiste esto en ECHOES OF WHO I WAS:`,
-      `Tu archivo empezaba en: ${state.year || '—'}`,
-      `Lo que escuchabas: ${state.cancion || '—'}`,
-      `Lo que guardabas: ${state.imagen || '—'}`,
-      `Lo que creías que el algoritmo pensaba de ti: ${state.algoritmo || '—'}`,
-      ``, `¿Sigues reconociéndote?`, location.href.split('#')[0],
+      `Fa un any vas escriure això a ECHOES OF WHO I WAS:`,
+      `El teu arxiu començava el: ${state.year || '—'}`,
+      `La cançó que ja no escoltaves: ${state.cancion || '—'}`,
+      `La cançó que posaves per ser algú altre: ${state.imagen || '—'}`,
+      `El que creies que l’algoritme pensava de tu: ${state.algoritmo || '—'}`,
+      ``, `Encara et reconeixes?`, location.href.split('#')[0],
     ].join('\n');
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Echoes of who I was//ES', 'BEGIN:VEVENT',
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Echoes of who I was//CA', 'BEGIN:VEVENT',
       `UID:${Date.now()}@echoes`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
       `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(end)}`,
-      'SUMMARY:Relee tu eco · Echoes of who I was', `DESCRIPTION:${esc(body)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      'SUMMARY:Rellegeix el teu eco · Echoes of who I was', `DESCRIPTION:${esc(body)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'capsula-mi-eco.ics';
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'capsula-el-meu-eco.ics';
     document.body.appendChild(a); a.click(); a.remove();
   });
 

@@ -36,7 +36,7 @@
     }).filter(Boolean);
     if (secs.length < 3) return;
     const nav = document.createElement('nav');
-    nav.className = 'route'; nav.setAttribute('aria-label', 'Mapa del recorrido');
+    nav.className = 'route'; nav.setAttribute('aria-label', 'Mapa del recorregut');
     nav.innerHTML = '<span class="route-title">RECORRIDO</span><ol>' + secs.map(s =>
       `<li class="${s.num.includes('.') ? 'sub' : 'main'}"><a href="#${s.sec.id}"><b>${s.num}</b><span>${s.title}</span></a></li>`).join('') + '</ol>';
     document.body.appendChild(nav);

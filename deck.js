@@ -49,7 +49,7 @@
     const s = document.createElement('button');
     s.type = 'button'; s.className = 'sleeve'; s.dataset.i = i;
     s.setAttribute('role', 'listitem');
-    s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Ponerlo en el plato.`);
+    s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Posa’l al plat.`);
     s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-cover"></span><span class="sl-meta"><b>${r.year}</b><i>${esc(r.artist)}</i></span>`;
     C && C.paint(s.querySelector('.sl-cover'), r);
     crate.appendChild(s);
@@ -79,11 +79,11 @@
     current = -1; vinyl.remove(); deck.classList.remove('has-disc'); describe();
   }
   function describe() {
-    if (current < 0) { now.innerHTML = '<b>EL PLATO ESTÁ VACÍO</b><em>SACA UN DISCO DE LA CAJA</em>'; return; }
+    if (current < 0) { now.innerHTML = '<b>EL PLAT ÉS BUIT</b><em>TREU UN DISC DE LA CAIXA</em>'; return; }
     const r = records[current];
     now.innerHTML = playing
       ? `<span class="now-dot"></span><b>SUENA · ${r.year}</b> «${esc(r.track)}» — ${esc(r.artist)}<em>DEL ÁLBUM «${esc(r.album)}» · ${nf1.format(r.hours)} H ESE AÑO</em>`
-      : `<b>${r.year}</b> «${esc(r.album)}» — ${esc(r.artist)}<em>BAJA EL BRAZO O PULSA START</em>`;
+      : `<b>${r.year}</b> «${esc(r.album)}» — ${esc(r.artist)}<em>BAIXA EL BRAÇ O PREM START</em>`;
   }
 
   /* ---------------------------------------------------------- arrastrar fundas (con disco fantasma) */
@@ -160,7 +160,7 @@
     if (!fromDrag && angle >= PLAY_MIN && current < 0) { hint(); setTimeout(() => setArm(0), 260); }
   }
   function hint() {
-    now.innerHTML = '<b>PRIMERO, UN DISCO</b><em>ARRÁSTRALO DESDE LA CAJA O PÚLSALO</em>';
+    now.innerHTML = '<b>PRIMER, UN DISC</b><em>ARROSSEGA’L DES DE LA CAIXA O PREM-LO</em>';
     crate.classList.remove('nudge'); void crate.offsetWidth; crate.classList.add('nudge');
   }
   const svgPoint = e => { const r = armSvg.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 142, y: (e.clientY - r.top) / r.height * 100 }; };
@@ -226,7 +226,7 @@
   /* ---------------------------------------------------------- crujido sintetizado */
   let ctx, src, gain, soundOn = true;
   try { soundOn = localStorage.getItem('echoes-crackle') !== 'off'; } catch (e) {}
-  const paintSound = () => { soundBtn.setAttribute('aria-pressed', String(soundOn)); soundBtn.textContent = `CRUJIDO · ${soundOn ? 'ON' : 'OFF'}`; };
+  const paintSound = () => { soundBtn.setAttribute('aria-pressed', String(soundOn)); soundBtn.textContent = `CRUIXIT · ${soundOn ? 'ON' : 'OFF'}`; };
   paintSound();
   soundBtn.addEventListener('click', () => {
     soundOn = !soundOn; paintSound();
@@ -324,7 +324,7 @@
     watchdog = setTimeout(() => {
       if (playing && spPaused) {
         embedBox.classList.add('needs-tap');
-        now.innerHTML = '<b>PULSA ▶ EN EL REPRODUCTOR</b><em>EL NAVEGADOR PIDE UN CLIC DIRECTO LA PRIMERA VEZ</em>';
+        now.innerHTML = '<b>PREM ▶ AL REPRODUCTOR</b><em>EL NAVEGADOR DEMANA UN CLIC DIRECTE LA PRIMERA VEGADA</em>';
         log('bloqueado por el navegador: se pide clic en el reproductor');
       }
     }, 2500);

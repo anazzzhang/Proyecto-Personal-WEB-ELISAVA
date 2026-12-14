@@ -54,8 +54,8 @@
   function show() {
     locked = false;
     const q = deck[round];
-    roundEl.textContent = `RONDA ${round + 1} / ${ROUNDS} · ${q.type === 'board' ? 'PINTEREST' : 'SPOTIFY'}`;
-    title.innerHTML = q.type === 'board' ? '¿En qué año<br><em>abrí este tablero?</em>' : '¿En qué año<br><em>lo escuchaba?</em>';
+    roundEl.textContent = `RONDA ${round + 1} / ${ROUNDS}`;
+    title.innerHTML = q.type === 'board' ? 'En quin any<br><em>vaig obrir aquest tauler?</em>' : 'En quin any<br><em>l’escoltava?</em>';
     disc.classList.toggle('is-board', q.type === 'board');
     fb.innerHTML = ''; next.hidden = true;
     btns.forEach(b => { b.disabled = false; b.className = 'gm-y'; });
@@ -73,23 +73,23 @@
     if (!ok) b.classList.add('wrong');
     disc.classList.add(ok ? 'hit' : 'miss');
     flash.classList.remove('go'); void flash.offsetWidth; if (ok) flash.classList.add('go');
-    const when = [...q.ys].sort().join(' y ');
-    fb.innerHTML = `<b>${ok ? 'Sí.' : `Era ${when}.`}</b> ` + (q.type === 'board' ? `Tablero «${esc(q.b.name)}» · Pinterest` : `«${esc(q.a.album)}» · ${esc(q.a.artist)}`);
+    const when = [...q.ys].sort().join(' i el ');
+    fb.innerHTML = `<b>${ok ? 'Sí.' : `Era el ${when}.`}</b> ` + (q.type === 'board' ? `Tablero «${esc(q.b.name)}» · Pinterest` : `«${esc(q.a.album)}» · ${esc(q.a.artist)}`);
     paintDots();
     next.hidden = false;
-    next.textContent = round === ROUNDS - 1 ? 'VER RESULTADO →' : 'SIGUIENTE →';
+    next.textContent = round === ROUNDS - 1 ? 'MIRA EL RESULTAT →' : 'SEGÜENT →';
     next.focus({ preventScroll: true });
   }
   function finish() {
     root.classList.add('done');
-    roundEl.textContent = 'RESULTADO';
-    const line = score === ROUNDS ? 'Me conoces mejor que mi propio archivo.'
-      : score >= 4 ? 'Reconoces a casi todas mis versiones.'
-      : score >= 2 ? 'Algunas versiones de mí ya no se reconocen.'
-      : 'Quien fui también es una desconocida.';
+    roundEl.textContent = 'RESULTAT';
+    const line = score === ROUNDS ? 'Em coneixes millor que el meu propi arxiu.'
+      : score >= 4 ? 'Reconeixes gairebé totes les meves versions.'
+      : score >= 2 ? 'Algunes versions de mi ja no es reconeixen.'
+      : 'Qui vaig ser també és una desconeguda.';
     fb.innerHTML = `<b class="gm-big">${score} / ${ROUNDS}</b>${line}`;
     btns.forEach(b => { b.disabled = true; });
-    next.hidden = false; next.textContent = 'JUGAR OTRA VEZ ↻';
+    next.hidden = false; next.textContent = 'TORNA A JUGAR ↻';
   }
   next.addEventListener('click', () => {
     if (root.classList.contains('done')) return start();

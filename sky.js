@@ -14,9 +14,9 @@
   const card = document.getElementById('sky-card'), zoom = document.getElementById('sky-zoom'), dust = document.getElementById('sky-dust');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always', maximumFractionDigits: 1 });
-  const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  const fecha = iso => { const [y, m, d] = iso.split('-'); return `${+d} de ${MES[+m - 1]} de ${y}`; };
+  const nf = new Intl.NumberFormat('ca-ES', { useGrouping: 'always', maximumFractionDigits: 1 });
+  const MES = ['de gener', 'de febrer', 'de març', 'd’abril', 'de maig', 'de juny', 'de juliol', 'd’agost', 'de setembre', 'd’octubre', 'de novembre', 'de desembre'];
+  const fecha = iso => { const [y, m, d] = iso.split('-'); return `${+d} ${MES[+m - 1]} de ${y}`; };
   const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
   const years = sp.years.map(y => y.year), y0 = years[0], yN = years[years.length - 1];
 
@@ -25,7 +25,7 @@
     const a = new Date(iso + 'T12:00:00'), b = new Date();
     let m = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth();
     const yy = Math.floor(m / 12), mm = m % 12;
-    return [yy && `${yy} ${yy === 1 ? 'año' : 'años'}`, mm && `${mm} ${mm === 1 ? 'mes' : 'meses'}`].filter(Boolean).join(' y ') || 'unos días';
+    return [yy && `${yy} ${yy === 1 ? 'any' : 'anys'}`, mm && `${mm} ${mm === 1 ? 'mes' : 'mesos'}`].filter(Boolean).join(' i ') || 'uns dies';
   };
 
   /* ------------------------------------------------ colocar las estrellas */
@@ -45,7 +45,7 @@
     b.style.setProperty('--age', age.toFixed(2));
     b.style.setProperty('--tw', (2.4 + hash(s.name) * 4).toFixed(2) + 's');
     b.style.setProperty('--td', (-hash(s.album || s.name) * 6).toFixed(2) + 's');
-    b.setAttribute('aria-label', `${s.name}, de ${s.artist}. ${nf.format(s.hours)} horas. Sonó por primera vez el ${fecha(s.first)}.`);
+    b.setAttribute('aria-label', `${s.name}, de ${s.artist}. ${nf.format(s.hours)} hores. Va sonar per primer cop el ${fecha(s.first)}.`);
     box.appendChild(b);
     return { s, b, x, y, i };
   });
@@ -53,7 +53,7 @@
   /* encendido cronológico: primero lo más antiguo */
   const order = [...items].sort((a, b) => a.s.first.localeCompare(b.s.first));
   const count = document.getElementById('sky-count');
-  const lit = n => { if (count) count.textContent = `${n} ${n === 1 ? 'canción encendida' : 'canciones encendidas'}`; };
+  const lit = n => { if (count) count.textContent = `${n} ${n === 1 ? 'cançó encesa' : 'cançons enceses'}`; };
   if (reduce) { items.forEach(it => it.b.classList.add('on')); lit(items.length); }
   else order.forEach((it, k) => setTimeout(() => { it.b.classList.add('on'); lit(k + 1); }, 500 + k * (5200 / order.length)));
 
@@ -87,6 +87,8 @@
     const len = pts.reduce((s, p, i) => i ? s + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0);
     pl.style.strokeDasharray = len; pl.style.strokeDashoffset = len;
     lines.appendChild(pl);
+    // nodos: pequeños círculos huecos, como en un mapa de estrellas bordado
+    pts.forEach((p, i) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); c.setAttribute('r', i === 0 ? 4 : 2.4); c.style.animationDelay = (0.25 + i * 0.07).toFixed(2) + 's'; lines.appendChild(c); });
     requestAnimationFrame(() => { pl.style.strokeDashoffset = 0; });
   }
 
@@ -95,13 +97,14 @@
   function show(it) {
     if (current === it) return;
     current && current.b.classList.remove('hover');
-    current = it; it.b.classList.add('hover');
+    current = it; it.b.classList.add('hover'); sky.classList.add('hovering');
     const s = it.s;
-    card.innerHTML = `<p class="sc-k">${s.year} · ${it.s.night >= 0.2 ? 'SONABA DE MADRUGADA' : `SONABA HACIA LAS ${s.topHour} H`}</p>
+    const code = `E${String(s.year).slice(2)}·${String(it.i + 1).padStart(3, '0')}`;
+    card.innerHTML = `<p class="sc-k"><span class="sc-code">${code}</span> ${s.year} · ${it.s.night >= 0.2 ? 'SONAVA DE MATINADA' : `SONAVA CAP A LES ${s.topHour} H`}</p>
       <p class="sc-t">${esc(s.name)}</p><p class="sc-a">${esc(s.artist)}</p>
-      <p class="sc-n"><b>${nf.format(s.hours)} h</b> · ${nf.format(s.plays)} veces</p>
-      <p class="sc-l">Su luz salió el ${fecha(s.first)}.<br>Ha tardado ${viaje(s.first)} en llegar hasta aquí.</p>
-      <p class="sc-hint">PULSA PARA ACERCARTE</p>`;
+      <p class="sc-n"><b>${nf.format(s.hours)} h</b> · ${nf.format(s.plays)} vegades</p>
+      <p class="sc-l">La seva llum va sortir el ${fecha(s.first)}.<br>Ha trigat ${viaje(s.first)} a arribar fins aquí.</p>
+      <p class="sc-hint">PREM PER ACOSTAR-T’HI</p>`;
     const F = sky.getBoundingClientRect(), R = it.b.getBoundingClientRect();
     card.hidden = false;
     if (innerWidth < 800) { card.style.left = ''; card.style.top = ''; card.classList.add('on'); constellation(s.year); return; }
@@ -115,7 +118,7 @@
   }
   function hide() {
     current && current.b.classList.remove('hover'); current = null;
-    card.classList.remove('on'); constellation(null);
+    card.classList.remove('on'); constellation(null); sky.classList.remove('hovering');
   }
   items.forEach(it => {
     it.b.addEventListener('pointerenter', () => show(it));
@@ -136,13 +139,13 @@
         <p class="sc-k">${s.year} · ESTRELLA ${String(it.i + 1).padStart(3, '0')} DE ${items.length}</p>
         <p class="sz-t">${esc(s.name)}</p><p class="sc-a">${esc(s.artist)}${s.album ? ` · <i>${esc(s.album)}</i>` : ''}</p>
         <ul class="sz-facts">
-          <li><b>${nf.format(s.hours)} h</b>escuchándola</li>
-          <li><b>${nf.format(s.plays)}</b>veces</li>
-          <li><b>${fecha(s.first)}</b>la primera vez</li>
-          <li><b>${fecha(s.last)}</b>la última vez</li>
+          <li><b>${nf.format(s.hours)} h</b>escoltant-la</li>
+          <li><b>${nf.format(s.plays)}</b>vegades</li>
+          <li><b>${fecha(s.first)}</b>la primera vegada</li>
+          <li><b>${fecha(s.last)}</b>l’última vegada</li>
         </ul>
-        <p class="sc-l">Lo que ves es su luz de entonces: tardó ${viaje(s.first)} en llegar.</p>
-        <div class="sz-actions">${id ? `<a class="sz-btn" href="https://open.spotify.com/track/${id}" target="_blank" rel="noopener">ESCUCHAR EN SPOTIFY ↗</a>` : ''}<button type="button" class="sz-btn ghost" id="sz-close">VOLVER AL CIELO ×</button></div>
+        <p class="sc-l">El que veus és la seva llum d’aleshores: va trigar ${viaje(s.first)} a arribar.</p>
+        <div class="sz-actions">${id ? `<a class="sz-btn" href="https://open.spotify.com/track/${id}" target="_blank" rel="noopener">ESCOLTA-LA A SPOTIFY ↗</a>` : ''}<button type="button" class="sz-btn ghost" id="sz-close">TORNA AL CEL ×</button></div>
       </div>`;
     if (C && s.uri) C.paint(zoom.querySelector('.sz-art'), { uri: s.uri, album: s.album || s.name, artist: s.artist });
     zoom.hidden = false;

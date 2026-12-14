@@ -1,4 +1,5 @@
 const root = document.documentElement;
+document.documentElement.dataset.theme = 'dark'; // v5: la web es siempre de noche (sin selector de tema)
 const themeToggle = document.querySelector('#theme-toggle');
 const themeLabel = themeToggle?.querySelector('.theme-label');
 const themeIcon = themeToggle?.querySelector('.theme-icon');
@@ -16,7 +17,7 @@ function applyTheme(theme) {
 
 let savedTheme = null;
 try { savedTheme = localStorage.getItem('echoes-theme'); } catch {}
-applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+applyTheme('dark');
 
 themeToggle?.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -235,3 +236,9 @@ if (cursorLight && finePointer && !reduceMotion) {
     } else a.classList.add('drawn');
   });
 })();
+
+/* v5 · ?grid en la URL muestra la retícula de 12 columnas (para documentar el proceso) */
+if (/[?&]grid\b/.test(location.search)) {
+  const g = document.createElement('div'); g.className = 'grid-overlay'; g.setAttribute('aria-hidden', 'true');
+  g.innerHTML = '<i></i>'.repeat(12); document.body.appendChild(g);
+}

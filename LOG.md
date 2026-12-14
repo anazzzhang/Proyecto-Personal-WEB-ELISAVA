@@ -1,3 +1,16 @@
+## 2026-12-14 (2) — v5: minimalista, en catalán, de noche, con retícula
+
+- Petición de Ana (con dos referencias: web «Constellations and Absence» y un mapa de estrellas bordado): más minimalista, todo en catalán, sin skyline, tipografía más fina y elegante (Instrument Serif, también la cursiva), puntos más sencillos, un * al pasar el cursor, que toda la página conecte y una buena retícula.
+- **Idioma:** toda la web en catalán (`lang="ca"`): HTML, metadatos y textos generados por JS (cielo, archivo, desfile, tocadiscos, juego, retrato, «El teu eco», cápsula .ics). Formato de números `ca-ES`.
+- **Tipografía:** Instrument Serif (redonda y cursiva, 400) para títulos; Instrument Sans para el texto; DM Mono para las etiquetas. `font-synthesis: none` para que no aparezca negrita falsa; interletraje de serif (-0,012em).
+- **Una sola noche:** paleta cálida (#0d0d0c / crema #ebe6da), sin selector de tema. Un fondo con estrellas muy tenues acompaña toda la página, así que el cielo de la portada continúa. Fuera el halo del cursor, los números gigantes de fondo y el brillo de las cursivas. El cierre pasa a ser oscuro.
+- **El cielo:** sin skyline ni estrella fugaz. Estrellas como puntos simples color crema. Al pasar el cursor, el punto se convierte en un asterisco de trazo fino (*) y la constelación del año se dibuja con línea fina y nodos huecos, como en el bordado. La tarjeta se reduce a una línea y texto, con un código de catálogo (E23·002); al aparecer, el título se atenúa.
+- **Hilo de la página:** las frases de narradora terminan en un asterisco, el mismo signo de la estrella.
+- **Retícula:** 12 columnas, margen `--m` (6vw, 20–96 px) y medianil `--g` (1,8vw, 14–28 px), comunes en cabecera, secciones, paneles horizontales, desfile, cielo y pie. Composiciones a columnas: juego y «El teu eco» (1–6 / 8–12), resumen del retrato (1–7 / 9–12), cabeceras de capítulo desde la columna 3. Con **`?grid`** en la URL se superpone la retícula, para documentarla.
+- Probado en escritorio (1440) y móvil (390), sin errores de consola ni scroll horizontal. Nota: en el entorno de pruebas no cargan las fuentes de Google; se ha revisado con tipografías de reserva.
+
+---
+
 ## 2026-12-14 — v4: solo Spotify y un cielo nocturno como portada
 
 - Decisión de Ana: descartar los datos de Instagram y Pinterest y usar solo Spotify. Portada nueva: paisaje nocturno con skyline y estrellas que se iluminan; al pasar el cursor, un dato; zoom; relacionar el pasado con las estrellas («todo el mundo se pone nostálgico mirando el cielo»).

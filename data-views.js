@@ -8,8 +8,8 @@
 
   /* ------------------------------------------------------------ utilidades */
   const $ = s => document.querySelector(s);
-  const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
-  const nf1 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: 'always' });
+  const nf = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
+  const nf1 = new Intl.NumberFormat('ca-ES', { maximumFractionDigits: 1, useGrouping: 'always' });
   const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const monthLabel = ym => { const [y, m] = ym.split('-'); return `${MONTHS[+m - 1]} ${y}`; };
   const fmtDate = iso => iso.split('-').reverse().join('.');
@@ -79,9 +79,9 @@
     const d0 = y0.hours / 24;
     const rows = [[y0.year, d0], [wy, days]];
     $('#wr-days').style.setProperty('--cols', Math.ceil(Math.max(...rows.map(r => r[1]))));
-    $('#wr-days').innerHTML = rows.map(([y, n], r) => `<div class="wr-row"><span class="wr-y">${y}</span><span class="wr-cells">${Array.from({ length: Math.ceil(n) }, (_, i) => `<i style="--i:${i + r * 4};--fill:${Math.min(1, n - i).toFixed(2)}"></i>`).join('')}</span><span class="wr-d">${nf.format(Math.round(n))} días</span></div>`).join('');
-    $('#wr-copy').textContent = `${nf.format(Math.round(days))} días enteros de música.`;
-    if (yW) $('#wr-note').textContent = `Spotify Wrapped ${wy}. Mi exportación (hasta el ${fmtDate(sp.range[1])}) suma ${nf.format(Math.round(yW.hours))} h de ese año.`;
+    $('#wr-days').innerHTML = rows.map(([y, n], r) => `<div class="wr-row"><span class="wr-y">${y}</span><span class="wr-cells">${Array.from({ length: Math.ceil(n) }, (_, i) => `<i style="--i:${i + r * 4};--fill:${Math.min(1, n - i).toFixed(2)}"></i>`).join('')}</span><span class="wr-d">${nf.format(Math.round(n))} dies</span></div>`).join('');
+    $('#wr-copy').textContent = `${nf.format(Math.round(days))} dies sencers de música.`;
+    if (yW) $('#wr-note').textContent = `Spotify Wrapped ${wy}. La meva exportació (fins al ${fmtDate(sp.range[1])}) suma ${nf.format(Math.round(yW.hours))} h d’aquell any.`;
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { wrEl.classList.add('lit'); o.disconnect(); } }), { threshold: .4 }).observe(wrEl);
   }
   bind('sp-partial', `${firstYear.year} empieza el ${fmtDate(sp.range[0])} y ${lastYear.year} termina el ${fmtDate(sp.range[1])}, fecha de la exportación: son años incompletos.`);

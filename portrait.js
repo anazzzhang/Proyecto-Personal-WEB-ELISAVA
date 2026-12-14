@@ -5,7 +5,7 @@
   const D = window.ECHOES_DATA, list = document.getElementById('pt-list');
   if (!D || !list) return;
   const sp = D.spotify;
-  const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always', maximumFractionDigits: 1 });
+  const nf = new Intl.NumberFormat('ca-ES', { useGrouping: 'always', maximumFractionDigits: 1 });
   const pct = x => Math.round(x * 100);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const first = sp.years[0], last = sp.years[sp.years.length - 1];
@@ -17,34 +17,34 @@
 
   const traits = [
     {
-      t: 'Alguien que pasó de una sola escena a muchas lenguas.',
-      proof: `${nf.format(first.artists)} artistas distintos en ${first.year}; ${nf.format(last.artists)} en ${last.year}. En ${first.year} mandaban ${esc(first.topArtists.slice(0, 2).map(a => a.name).join(' y '))}; en ${last.year}, ${esc(last.topArtists.slice(0, 3).map(a => a.name).join(', '))}.`,
-      read: 'El gusto se abrió. No dejé de querer lo de antes, pero dejó de ser lo único.',
+      t: 'Algú que va passar d’una sola escena a moltes llengües.',
+      proof: `${nf.format(first.artists)} artistes diferents el ${first.year}; ${nf.format(last.artists)} el ${last.year}. El ${first.year} manaven ${esc(first.topArtists.slice(0, 2).map(a => a.name).join(' i '))}; el ${last.year}, ${esc(last.topArtists.slice(0, 3).map(a => a.name).join(', '))}.`,
+      read: 'El gust es va obrir. No vaig deixar d’estimar el d’abans, però va deixar de ser l’únic.',
     },
     always.length && {
-      t: 'Alguien que cambia casi todo, pero vuelve siempre a los mismos sitios.',
-      proof: `${esc(always[0])} es el único artista que aparece en mi top 5 los ${sp.years.length} años.`,
-      read: 'Lo constante no es lo que más suena, sino lo que nunca se va.',
+      t: 'Algú que ho canvia gairebé tot, però sempre torna als mateixos llocs.',
+      proof: `${esc(always[0])} és l’únic artista que apareix al meu top 5 els ${sp.years.length} anys.`,
+      read: 'El que és constant no és el que més sona, sinó el que no se’n va mai.',
     },
     {
-      t: 'Alguien a quien la noche se le volvió propia.',
-      proof: `En ${first.year}, ${pct(first.nightShare)} de cada 100 canciones sonaban entre las 0 y las 5 de la madrugada. En ${last.year}, ${pct(last.nightShare)}.`,
-      read: 'La madrugada es la hora en que nadie mira. Quizá por eso es cuando más me escucho.',
+      t: 'Algú per a qui la nit es va tornar pròpia.',
+      proof: `El ${first.year}, ${pct(first.nightShare)} de cada 100 cançons sonaven entre les 0 i les 5 de la matinada. El ${last.year}, ${pct(last.nightShare)}.`,
+      read: 'La matinada és l’hora en què ningú no mira. Potser per això és quan més m’escolto.',
     },
     byPlays.length > 1 && {
-      t: 'Alguien que repite una canción hasta gastarla.',
-      proof: `«${esc(byPlays[0].name)}» sonó ${nf.format(byPlays[0].plays)} veces; «${esc(byPlays[1].name)}», ${nf.format(byPlays[1].plays)}.`,
-      read: 'Cuando algo me llega, lo escucho hasta saberme cada respiración.',
+      t: 'Algú que repeteix una cançó fins a gastar-la.',
+      proof: `«${esc(byPlays[0].name)}» va sonar ${nf.format(byPlays[0].plays)} vegades; «${esc(byPlays[1].name)}», ${nf.format(byPlays[1].plays)}.`,
+      read: 'Quan una cosa m’arriba, l’escolto fins a saber-me’n cada respiració.',
     },
     gone.length && {
-      t: 'Alguien que deja canciones atrás sin despedirse.',
-      proof: `${gone.length} canciones que escuché durante horas no han vuelto a sonar desde antes de mediados de 2024. La que más: «${esc(gone[0].name)}», ${nf.format(gone[0].hours)} h.`,
-      read: 'No las olvidé: dejé de necesitarlas. O eso creo.',
+      t: 'Algú que deixa cançons enrere sense acomiadar-se’n.',
+      proof: `${gone.length} cançons que vaig escoltar durant hores no han tornat a sonar des d’abans de mitjan 2024. La que més: «${esc(gone[0].name)}», ${nf.format(gone[0].hours)} h.`,
+      read: 'No les vaig oblidar: vaig deixar de necessitar-les. O això crec.',
     },
     topTag && {
-      t: 'Alguien a quien el algoritmo intenta poner nombre.',
-      proof: `Spotify me ha llamado «${esc(topTag.tag)}» ${topTag.n} veces` + (pinkTag ? ` y «${esc(pinkTag.tag)}» ${pinkTag.n}` : '') + '.',
-      read: 'Me resume en etiquetas. Algunas aciertan; ninguna me reconoce del todo.',
+      t: 'Algú a qui l’algoritme intenta posar nom.',
+      proof: `Spotify m’ha anomenat «${esc(topTag.tag)}» ${topTag.n} vegades` + (pinkTag ? ` i «${esc(pinkTag.tag)}» ${pinkTag.n}` : '') + '.',
+      read: 'Em resumeix en etiquetes. Algunes encerten; cap no em reconeix del tot.',
     },
   ].filter(Boolean);
 
@@ -55,7 +55,7 @@
         <span class="pt-n">${String(i + 1).padStart(2, '0')}</span>
         <span class="pt-t">${tr.t}</span>
       </button>
-      <div class="pt-more"><div><p><b>LA PRUEBA</b>${tr.proof}</p><p class="pt-read"><b>MI LECTURA</b>${tr.read}</p></div></div>`;
+      <div class="pt-more"><div><p><b>LA PROVA</b>${tr.proof}</p><p class="pt-read"><b>LA MEVA LECTURA</b>${tr.read}</p></div></div>`;
     li.querySelector('.pt-btn').addEventListener('click', e => {
       const b = e.currentTarget; b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
     });
@@ -63,5 +63,5 @@
   });
 
   const sum = document.getElementById('pt-sum-text');
-  if (sum) sum.textContent = 'Alguien que empezó escuchando una sola escena y acabó escuchando el mundo; que escucha de noche y repite las canciones hasta gastarlas. Alguien que cambia casi todo, pero vuelve siempre a los mismos sitios. Es un retrato posible, no el único: está hecho de lo que escuché, no de lo que sentí.';
+  if (sum) sum.textContent = 'Algú que va començar escoltant una sola escena i ha acabat escoltant el món; que escolta de nit i repeteix les cançons fins a gastar-les. Algú que ho canvia gairebé tot, però sempre torna als mateixos llocs. És un retrat possible, no l’únic: està fet del que vaig escoltar, no del que vaig sentir.';
 })();
