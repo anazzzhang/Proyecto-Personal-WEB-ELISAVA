@@ -1,3 +1,14 @@
+## 2026-12-14 (7) — 01 más nostálgico y poético (v5.7)
+
+- Petición de Ana: probar algo más nostálgico y poético en la pregunta. Mandó un vídeo de inspiración, pero llegó solo el índice de la lista de reproducción (.m3u8), sin el vídeo.
+- **Recuerdos en lugar del anillo.** Las 12 canciones que dejé de escuchar flotan alrededor de la pregunta, en Instrument Serif itálica, con una línea pequeña debajo: artista, horas y «l’últim cop, 31 de maig de 2023». Respiran despacio, flotando y cambiando de intensidad.
+- **El olvido:** a medida que bajas y la pregunta se enciende, cada canción se desenfoca, sus letras se separan, sube un poco y desaparece, cada una en un momento distinto.
+- **Al final** aparece una frase: «Jo les vaig oblidar. *L’arxiu, no.*» (es un hecho: el export de Spotify guarda la fecha de la última escucha).
+- **Atmósfera:** luz cálida que respira detrás del texto, viñeta en los bordes y grano de película que tiembla, para que parezca una foto antigua.
+- En el móvil se ven 4 recuerdos (2 arriba y 2 abajo) y solo con la fecha.
+
+---
+
 ## 2026-12-14 (6) — 01: anillo de canciones olvidadas (v5.6)
 
 - Petición de Ana: poner algún elemento en la sección de la pregunta (textura, iluminación…).

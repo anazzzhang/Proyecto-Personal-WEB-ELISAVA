@@ -246,51 +246,57 @@
     };
     draw(); if (reduce) words.forEach(w => w.style.opacity = 1); else loop.push(draw);
 
-    /* anillo de canciones olvidadas: gira con el scroll y sus letras se van borrando hasta quedar en puntos */
-    const ring = document.getElementById('sq-ring'), glow = document.getElementById('sq-glow');
+    /* v5.7 · recuerdos: las canciones que dejé de escuchar flotan alrededor de la pregunta
+       y se desvanecen (desenfoque, se separan las letras, suben) a medida que la pregunta se enciende */
+    const memBox = document.getElementById('sq-mems'), glow = document.getElementById('sq-glow'), whisper = document.getElementById('sq-whisper');
     const gone = (D && D.spotify.forgotten) || [];
-    if (ring && gone.length) {
-      const fecha = iso => iso.split('-').reverse().join('.');
-      const outer = (gone.map(g => g.name.toUpperCase()).join('   ·   ') + '   ·   ').split('');
-      const inner = (gone.map(g => `${g.artist.toUpperCase()}  ${g.last.slice(0, 4)}`).join('    ·    ') + '    ·    ').split('');
-      const rnd = n => Array.from({ length: n }, (_, i) => { const x = Math.sin(i * 12.9898 + n) * 43758.5453; return x - Math.floor(x); });
-      const thO = rnd(outer.length), thI = rnd(inner.length);
-      const ctx = ring.getContext('2d');
-      const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#ebe6da';
-      let t0 = performance.now();
-      const paintRing = () => {
-        const r0 = stage.getBoundingClientRect(); if (r0.bottom < 0 || r0.top > innerHeight) return;
-        const p = prog(stage), dpr = Math.min(2, devicePixelRatio || 1);
-        const S = Math.round(ring.clientWidth * dpr);
-        if (ring.width !== S) { ring.width = ring.height = S; }
-        ctx.clearRect(0, 0, S, S);
-        const c = S / 2, t = (performance.now() - t0) / 1000;
-        const beam = (t * 0.35 + p * 2) % (Math.PI * 2);           // destello que recorre el anillo
-        const ringOf = (chars, th, R, size, rot, alpha) => {
-          ctx.font = `${size * dpr}px "DM Mono", ui-monospace, monospace`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          const step = (Math.PI * 2) / chars.length;
-          chars.forEach((ch, i) => {
-            const a = i * step + rot;
-            const forgot = p * 1.15 > th[i] * 0.95 + 0.05;           // con el scroll, cada letra se olvida
-            const shown = forgot ? (ch === ' ' ? ' ' : '·') : ch;
-            if (shown === ' ') return;
-            let d = Math.abs(((a - beam) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
-            const lit = Math.max(0, 1 - d / 0.5);
-            ctx.globalAlpha = (forgot ? 0.22 : alpha) + lit * 0.6;
-            ctx.fillStyle = INK;
-            ctx.save(); ctx.translate(c + Math.cos(a) * R, c + Math.sin(a) * R); ctx.rotate(a + Math.PI / 2);
-            ctx.fillText(shown, 0, 0); ctx.restore();
-          });
-        };
-        ringOf(outer, thO, S * 0.47, Math.max(10, ring.clientWidth / 64), -Math.PI / 2 + p * 1.4 + t * 0.03, 0.75);
-        ringOf(inner, thI, S * 0.40, Math.max(8, ring.clientWidth / 84), -Math.PI / 2 - p * 1.0 - t * 0.02, 0.38);
-        ctx.globalAlpha = 1;
-        if (glow) glow.style.opacity = (0.25 + p * 0.75).toFixed(3);
-      };
-      paintRing();
-      if (!reduce) loop.push(paintRing);
-      addEventListener('resize', paintRing);
+    const MES = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
+    const dia = iso => { const [y, m, d] = iso.split('-').map(Number), n = MES[m - 1]; return `${d} ${/^[aeiou]/.test(n) ? 'd’' : 'de '}${n} de ${y}`; };
+    const hores = h => (h >= 1 ? `${String(Math.round(h * 10) / 10).replace('.', ',')} h` : `${Math.round(h * 60)} min`);
+    // posiciones alrededor del texto (x, y en %; anchor: c centro, l izquierda, r derecha)
+    const SPOTS = [[14, 11, 'c'], [41, 7, 'c'], [66, 12, 'c'], [88, 8, 'c'], [4, 38, 'l'], [96, 46, 'r'],
+                   [4, 62, 'l'], [96, 70, 'r'], [16, 90, 'c'], [41, 94, 'c'], [64, 89, 'c'], [86, 93, 'c']];
+    const SPOTS_M = [[6, 12, 'l'], [94, 22, 'r'], [6, 80, 'l'], [94, 90, 'r']];   // móvil: dos arriba, dos abajo
+    const mspots = innerWidth < 800 ? SPOTS_M : SPOTS;
+    const mems = memBox ? gone.slice(0, mspots.length).map((g, i) => {
+      const [x, y, an] = mspots[i];
+      const el = document.createElement('span'); el.className = 'sq-mem sq-mem-' + an + (i % 2 ? ' odd' : '');
+      el.style.left = x + '%'; el.style.top = y + '%';
+      el.innerHTML = `<i></i><small></small>`;
+      el.querySelector('i').textContent = g.name;
+      el.querySelector('small').innerHTML = `<b></b> <span></span>`;
+      el.querySelector('small b').textContent = `${g.artist} · ${hores(g.hours)} ·`;
+      el.querySelector('small span').textContent = `l’últim cop, ${dia(g.last)}`;
+      memBox.appendChild(el);
+      return { el, th: 0.12 + ((i * 7) % mspots.length) / mspots.length * 0.7, ph: i * 1.7 };
+    }) : [];
+    const t0 = performance.now();
+    const drift = () => {
+      const r0 = stage.getBoundingClientRect(); if (r0.bottom < 0 || r0.top > innerHeight) return;
+      const p = prog(stage), t = (performance.now() - t0) / 1000;
+      mems.forEach(m => {
+        const f = Math.min(1, Math.max(0, (p - m.th) / 0.18));        // 0 = recuerdo nítido · 1 = olvidado
+        const fy = Math.sin(t * 0.35 + m.ph) * 6 - f * 46, fx = Math.cos(t * 0.27 + m.ph) * 4;
+        m.el.style.transform = `translate(${fx.toFixed(1)}px,${fy.toFixed(1)}px)`;
+        m.el.style.opacity = ((0.82 + Math.sin(t * 0.6 + m.ph) * 0.12) * (1 - f)).toFixed(3);
+        m.el.style.filter = f > 0.01 ? `blur(${(f * 9).toFixed(1)}px)` : 'none';
+        m.el.style.letterSpacing = (f * 0.35).toFixed(3) + 'em';
+      });
+      if (glow) glow.style.opacity = (0.35 + p * 0.65 + Math.sin(t * 0.5) * 0.08).toFixed(3);   // una luz que respira
+      if (whisper) whisper.style.opacity = Math.min(1, Math.max(0, (p - 0.86) / 0.1)).toFixed(2);
+    };
+    drift();
+    if (reduce) { mems.forEach(m => { m.el.style.transform = 'none'; }); if (whisper) whisper.style.opacity = 1; }
+    else loop.push(drift);
+
+    /* grano de película: una baldosa de ruido generada una vez; el CSS la hace temblar */
+    const grain = document.getElementById('sq-grain');
+    if (grain) {
+      const c = document.createElement('canvas'); c.width = c.height = 160;
+      const g = c.getContext('2d'), im = g.createImageData(160, 160);
+      for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+      g.putImageData(im, 0, 0);
+      grain.style.backgroundImage = `url(${c.toDataURL()})`;
     }
   }
 
