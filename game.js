@@ -22,7 +22,7 @@
   (sp.wheel || []).forEach(a => a.peakMonth && add(a, +a.peakMonth.slice(0, 4)));
   const all = [...bank.values()].map(q => ({ ...q, type: 'album' }));
   // tableros de Pinterest con nombre: ¿en qué año lo abrí?
-  const boards = (D.pinterest.boards || []).filter(b => !b.numbered && b.pins >= 15 && years.includes(+b.first.slice(0, 4)))
+  const boards = ((D.pinterest && D.pinterest.boards) || []).filter(b => !b.numbered && b.pins >= 15 && years.includes(+b.first.slice(0, 4)))
     .map(b => ({ type: 'board', b, ys: new Set([+b.first.slice(0, 4)]) }));
   if (all.length < 4) return;
 

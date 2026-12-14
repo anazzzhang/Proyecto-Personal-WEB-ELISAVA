@@ -7,7 +7,7 @@
 (() => {
   const D = window.ECHOES_DATA, C = window.EchoesCovers;
   if (!D) return;
-  const sp = D.spotify, pt = D.pinterest, ig = D.instagram;
+  const sp = D.spotify;  // v4: solo Spotify
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -85,72 +85,14 @@
     if (!reduce) tasks.push(draw);
   }
 
-  /* =============================================================== 2. archivo tipográfico */
-  const ta = document.getElementById('type-archive');
-  if (ta) {
-    const byArtist = name => artistPick[name];
-    const silence = /jeonjungkook|^jk$|정국|방탄|bangtan|taehyung|jimin|army/i;
-    const rows = [
-      { plat: 'SPOTIFY', items: sp.allTime.slice(0, 10).map(a => ({ w: a.name, cover: byArtist(a.name) })) },
-      { plat: 'PINTEREST', items: pt.boards.filter(b => !b.numbered).sort((a, b) => b.pins - a.pins).slice(0, 14).map(b => ({ w: b.name, note: `${b.pins} pines` })) },
-      { plat: 'INSTAGRAM', items: ig.topHashtags.filter(t => !silence.test(t)).slice(0, 14).map(t => ({ w: '#' + t })) },
-      { plat: 'SPOTIFY · DAYLISTS', items: (sp.daylistTags || []).slice(0, 12).map(t => ({ w: t.tag, note: `${t.n} veces` })) },
-    ];
-    const peek = document.createElement('div');
-    peek.className = 'ta-peek'; peek.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(peek);
-    const lines = rows.map((r, ri) => {
-      const row = document.createElement('div');
-      row.className = 'ta-row'; row.dataset.dir = ri % 2 ? '1' : '-1';
-      const one = r.items.map(it => `<span class="ta-item" tabindex="-1"${it.cover ? ` data-album="${esc(it.cover.album)}"` : ''}${it.note ? ` data-note="${esc(it.note)}"` : ''}><span class="ta-w">${esc(it.w)}</span>${it.cover ? '<span class="ta-thumb has-cover"></span>' : ''},</span>`).join(' ');
-      row.innerHTML = `<span class="ta-plat">${r.plat}</span><span class="ta-line">${one} ${one} ${one}</span>`;
-      ta.appendChild(row);
-      row.querySelectorAll('.ta-thumb.has-cover').forEach(th => { const a = pool.get(th.parentElement.dataset.album); if (a) paint(th, a); });
-      return row.querySelector('.ta-line');
-    });
-    ta.addEventListener('pointermove', e => {
-      const it = e.target.closest('.ta-item');
-      if (!it) { peek.classList.remove('on'); return; }
-      const a = it.dataset.album && pool.get(it.dataset.album);
-      const th = it.querySelector('.ta-thumb');
-      const img = th && th.querySelector('img');
-      if (!img && !it.dataset.note) { peek.classList.remove('on'); return; }
-      peek.classList.toggle('text-only', !img);
-      peek.innerHTML = img ? `<img src="${img.src}" alt=""><span>${esc(a.album)} · ${esc(a.artist)}</span>` : `<span>${esc(it.dataset.note)}</span>`;
-      peek.style.transform = `translate(${e.clientX + 18}px,${e.clientY + 18}px)`;
-      peek.classList.add('on');
-    });
-    ta.addEventListener('pointerleave', () => peek.classList.remove('on'));
-    let vel = 0, lastY = scrollY();
-    const move = () => {
-      const r = ta.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const y = scrollY(); vel += ((y - lastY) - vel) * 0.15; lastY = y;
-      const p = (innerHeight - r.top) / (innerHeight + r.height);
-      lines.forEach((l, i) => {
-        const dir = i % 2 ? 1 : -1, third = l.scrollWidth / 3;
-        const x = -third * 0.5 + dir * p * third * 0.9;
-        l.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${Math.max(-8, Math.min(8, -vel * 0.25)).toFixed(2)}deg)`;
-      });
-    };
-    move();
-    if (!reduce) tasks.push(move);
-  }
-
   /* =============================================================== 2b. archivo horizontal (v2.9)
      Al bajar, la pista avanza hacia la derecha: intro → Escuché → Guardé → Miré.
      En cada panel los elementos entran escalonados según su progreso. */
   const hsStage = document.getElementById('hs-archive'), hsTrack = document.getElementById('hs-track');
   if (hsStage && hsTrack) {
     const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
-    const set = (k, v) => document.querySelectorAll(`[data-bind="${k}"]`).forEach(n => { n.textContent = v; });
-    set('hs-hours', nf.format(Math.round(sp.totalHours))); set('hs-pins', nf.format(pt.totalPins));
-    set('hs-posts', nf.format(ig.posts)); set('hs-likes', nf.format(ig.liked));
-    const lk = Object.keys((ig.monthly || {}).liked || {}).sort();
-    const mm = k => ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][+k.slice(5) - 1] + ' ' + k.slice(0, 4);
-    const igLabel = document.querySelector('[data-panel="instagram"] > .micro-label');
-    if (igLabel && lk.length) igLabel.textContent = `INSTAGRAM · ME GUSTA DE ${mm(lk[0])} A ${mm(lk.at(-1))}`;
-    const silence = /jeonjungkook|^jk$|정국|방탄|bangtan|taehyung|jimin|army/i;
+    const set = (k, val) => document.querySelectorAll(`[data-bind="${k}"]`).forEach(n => { n.textContent = val; });
+    set('hs-hours', nf.format(Math.round(sp.totalHours)));
     const A = document.getElementById('hs-artists');
     sp.allTime.slice(0, 8).forEach((t, i) => {
       const it = document.createElement('span'); it.className = 'hs-it hs-artist'; it.style.setProperty('--k', i);
@@ -158,16 +100,29 @@
       const c = artistPick[t.name]; if (c) paint(it.querySelector('.hs-disc'), c);
       A.appendChild(it);
     });
-    const B = document.getElementById('hs-boards');
-    pt.boards.filter(b => !b.numbered).sort((a, b) => b.pins - a.pins).slice(0, 9).forEach((b, i) => {
-      const it = document.createElement('span'); it.className = 'hs-it hs-board'; it.style.setProperty('--k', i);
-      it.innerHTML = `<b>${esc(b.name)}</b><sup>${nf.format(b.pins)}</sup>`; B.appendChild(it);
+    // De noche: de cada 100 canciones, cuántas sonaron entre las 0 y las 5 (un punto por canción)
+    const ys = sp.years, pct = x => Math.round(x * 100);
+    const nn = document.getElementById('hs-night-num');
+    if (nn) nn.innerHTML = `de <b>${pct(ys[0].nightShare)}</b> a <b>${pct(ys.at(-1).nightShare)}</b> de cada 100 canciones`;
+    const N = document.getElementById('hs-nights');
+    ys.forEach((y, i) => {
+      const it = document.createElement('span'); it.className = 'hs-it hs-row'; it.style.setProperty('--k', i);
+      it.innerHTML = `<b>${y.year}</b><span class="hs-dots">${'<i></i>'.repeat(Math.max(1, pct(y.nightShare)))}</span><em>${pct(y.nightShare)}</em>`;
+      N.appendChild(it);
     });
-    const T = document.getElementById('hs-tags');
-    ig.topHashtags.filter(t => !silence.test(t)).slice(0, 12).forEach((t, i) => {
-      const it = document.createElement('span'); it.className = 'hs-it hs-tag'; it.style.setProperty('--k', i);
-      it.textContent = '#' + t; T.appendChild(it);
-    });
+    // Volví: el artista que está en mi top 5 todos los años, y sus horas cada año
+    const always = ys[0].topArtists.map(a => a.name).filter(n => ys.every(y => y.topArtists.some(a => a.name === n)));
+    const bn = document.getElementById('hs-back-num'), B = document.getElementById('hs-backs');
+    if (always.length && B) {
+      const who = always[0];
+      bn.innerHTML = `a <b>${esc(who)}</b>, los ${ys.length} años`;
+      const hs = ys.map(y => y.topArtists.find(a => a.name === who).hours), mx = Math.max(...hs);
+      ys.forEach((y, i) => {
+        const it = document.createElement('span'); it.className = 'hs-it hs-row'; it.style.setProperty('--k', i);
+        it.innerHTML = `<b>${y.year}</b><span class="hs-bar"><i style="width:${(hs[i] / mx * 100).toFixed(1)}%"></i></span><em>${nf.format(Math.round(hs[i]))} h</em>`;
+        B.appendChild(it);
+      });
+    } else if (B) B.closest('.hs-panel').remove();
     const panels = [...hsTrack.children], bar = document.getElementById('hs-bar');
     const discs = [...A.querySelectorAll('.hs-disc')];
     const move = () => {
@@ -206,20 +161,18 @@
   const parade = document.getElementById('parade'), track = document.getElementById('pd-track'), yearEl = document.getElementById('pd-year');
   if (parade && track) {
     const recs = yearRecs;
-    const boardsIn = yr => pt.boards.map(b => [b, Object.entries(b.months || {}).filter(([k]) => k.startsWith(yr)).reduce((s, [, n]) => s + n, 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
-    const follow = Object.fromEntries((ig.followingPerYear || []).map(f => [f.year, f.n]));
-    const pinsY = Object.fromEntries((pt.perYear || []).map(p => [p.year, p.pins]));
+    const yInfo = Object.fromEntries(sp.years.map(y => [y.year, y]));
     const dots = (n, cls) => `<span class="pd-dots ${cls}">${'<i></i>'.repeat(Math.max(1, Math.min(48, n)))}</span>`;
     const discs = recs.map((r, i) => {
-      const yr = String(r.year), bs = boardsIn(yr), top = bs[0];
+      const Y = yInfo[r.year] || {};
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'pd-item';
       b.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Ponerlo en el tocadiscos.`);
       b.innerHTML = `<span class="pd-disc"><span class="pd-art"></span><span class="pd-shine"></span><span class="pd-hole"></span></span>
         <span class="pd-side">
-          <span class="pd-l"><i>SPOTIFY</i><b>${esc(r.album)}</b><em>${esc(r.artist)}</em></span>
-          <span class="pd-l"><i>PINTEREST</i><b>${top ? esc(top[0].name) : '—'}</b>${dots(Math.round((pinsY[r.year] || 0) / 25), 'pin')}<em>${(pinsY[r.year] || 0).toLocaleString('es-ES')} pines</em></span>
-          <span class="pd-l"><i>INSTAGRAM</i><b>${follow[r.year] || 0} cuentas nuevas</b>${dots(follow[r.year] || 0, 'ig')}</span>
+          <span class="pd-l"><i>EL DISCO</i><b>${esc(r.album)}</b><em>${esc(r.artist)}</em></span>
+          <span class="pd-l"><i>LA CANCIÓN DEL AÑO</i><b>${Y.topTrack ? esc(Y.topTrack.name) : '—'}</b><em>${Y.topTrack ? esc(Y.topTrack.artist) : ''}</em></span>
+          <span class="pd-l"><i>HORAS DE MÚSICA</i><b>${(Y.hours || 0).toLocaleString('es-ES')} h</b>${dots(Math.round((Y.hours || 0) / 25), 'pin')}</span>
         </span>`;
       paint(b.querySelector('.pd-art'), r);
       b.addEventListener('click', () => {
@@ -298,16 +251,10 @@
   const scrub = document.getElementById('wr-scrub'), count = document.getElementById('wr-count'), wr = document.getElementById('wrapped');
   if (scrub && count && wr) {
     const total = +wr.dataset.minutes, nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
-    const wy = String(wr.dataset.year);
-    const extra = {
-      pins: ((D.pinterest.perYear || []).find(p => String(p.year) === wy) || {}).pins || 0,
-      likes: Object.entries((D.instagram.monthly || {}).liked || {}).filter(([k]) => k.startsWith(wy)).reduce((s, [, n]) => s + n, 0),
-    };
     const draw = () => {
       const r = scrub.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const p = reduce ? 1 : Math.min(1, prog(scrub) * 1.15);
       count.textContent = nf.format(Math.round(total * p / 100) * 100);
-      document.querySelectorAll('#wr-trio .wr-c').forEach(c => { c.textContent = nf.format(Math.round((extra[c.dataset.key] || 0) * p)); });
       const rows = wr.querySelectorAll('.wr-row');
       rows.forEach((row, ri) => {
         const cells = row.querySelectorAll('.wr-cells i');

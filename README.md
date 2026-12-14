@@ -7,11 +7,11 @@ La propuesta explora cómo los rastros que dejamos en plataformas digitales part
 
 > Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.
 
-## Estado del proyecto (2026-12-09 · v3.2)
+## Estado del proyecto (2026-12-14 · v4)
 
 **Publicada** en GitHub Pages: https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/
 
-La web es una historia que alterna scroll vertical y horizontal, hecha con datos reales y agregados de Spotify, Pinterest e Instagram. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
+La web es una historia que alterna scroll vertical y horizontal, hecha solo con datos reales y agregados de Spotify (desde la v4 se descartan Pinterest e Instagram). La portada es un cielo nocturno: cada estrella es una canción. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
 
 ## Checklist de entrega
 
@@ -25,12 +25,12 @@ La web es una historia que alterna scroll vertical y horizontal, hecha con datos
 
 | | Capítulo | Scroll | Qué pasa |
 |---|---|---|---|
-| — | Portada | ↓ | Anillo de 18 vinilos con portadas reales; giran y se abren con el scroll. |
+| — | Portada | — | Cielo nocturno sobre la ciudad: 180 estrellas = 180 canciones. Se encienden en orden; al pasar, su dato y la constelación del año; al pulsar, zoom con la portada. |
 | 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra; las portadas se desenfocan (se olvidan). |
-| 02 | El archivo | → horizontal | Cuatro paneles: «Tres sitios donde dejé rastro», Escuché (Spotify), Guardé (Pinterest), Miré (Instagram). |
-| 03 | El ritmo | ↓ fijo | 72.000 minutos (Spotify Wrapped 2026), pines y me gusta del año, contados con el scroll; días como puntos. |
-| 04 | Lo que cambió | → horizontal, ↓ | Un año, tres huellas: disco + tablero + cuentas por año; tocadiscos con música real; canciones que se quedaron atrás. |
-| 05 | Juega | — | «¿En qué año lo escuchaba?»: 6 rondas con discos y tableros. |
+| 02 | El archivo | → horizontal | Cuatro paneles: «Cinco años dentro de mis cascos», Escuché, De noche, Volví. |
+| 03 | El ritmo | ↓ fijo | 72.000 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. |
+| 04 | Lo que cambió | → horizontal, ↓ | Un disco por año (con su canción y sus horas); tocadiscos con música real; canciones que se quedaron atrás. |
+| 05 | Juega | — | «¿En qué año lo escuchaba?»: 6 rondas con discos. |
 | 06 | El retrato | ↓ | «Lo que el archivo ve de mí»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
 | 07 | Y tú | ↓ | El visitante responde, genera su disco descargable y una cápsula del tiempo (.ics). |
 
@@ -41,6 +41,7 @@ Entre capítulos hay frases de narradora que entran con el scroll. Todo sigue la
 - `index.html`, `style.css`: estructura y estilos (los bloques de `style.css` están fechados por versión).
 - `script.js`: tema claro/oscuro, notas de palabras, etiqueta de plataforma y utilidades.
 - `scroll.js`: titulares que se enfocan, números de capítulo y mapa lateral del recorrido.
+- `sky.js`: el cielo de la portada (estrellas, tarjeta, constelaciones, zoom, skyline).
 - `visual.js`: anillo de portadas, pregunta que se ilumina, archivo horizontal, contador del año, desfile de años y frases de narradora. Reparte las portadas para que no se repitan.
 - `covers.js`: portadas de Spotify (oEmbed desde el navegador de quien visita; no se guardan en el repositorio).
 - `deck.js`: tocadiscos de la Sala de escucha (Spotify Embed).

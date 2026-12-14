@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ECHOES OF WHO I WAS: un autorretrato digital hecho con mis datos de Spotify, Pinterest e Instagram. Una historia en scroll, un juego y tu propio eco.">
+  <meta name="description" content="ECHOES OF WHO I WAS: un autorretrato hecho con cinco años de Spotify. Un cielo en el que cada estrella es una canción que escuché.">
   <meta name="theme-color" content="#f4f4f1">
   <meta property="og:title" content="ECHOES OF WHO I WAS — A digital self-portrait">
-  <meta property="og:description" content="Quién fui, según lo que guardaron por mí: Spotify, Pinterest e Instagram (2021–2026). Ana Zhang · Elisava 2026.">
+  <meta property="og:description" content="Cada estrella es una canción que escuché: su luz salió hace años. Ana Zhang · Elisava 2026.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23333'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23eee'/%3E%3Ccircle cx='16' cy='16' r='1' fill='%23111'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://open.spotify.com">
@@ -14,18 +14,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=3.2">
-  <script src="./data/echoes-data.js?v=3.2" defer></script>
-  <script src="./script.js?v=3.2" defer></script>
-  <script src="./data-views.js?v=3.2" defer></script>
-  <script src="./covers.js?v=3.2" defer></script>
-  <script src="./deck.js?v=3.2" defer></script>
-  <script src="./memory.js?v=3.2" defer></script>
-  <script src="./visual.js?v=3.2" defer></script>
-  <script src="./game.js?v=3.2" defer></script>
-  <script src="./portrait.js?v=3.2" defer></script>
-  <script src="./echo.js?v=3.2" defer></script>
-  <script src="./scroll.js?v=3.2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=4.3">
+  <script src="./data/echoes-data.js?v=4.3" defer></script>
+  <script src="./script.js?v=4.3" defer></script>
+  <script src="./data-views.js?v=4.3" defer></script>
+  <script src="./covers.js?v=4.3" defer></script>
+  <script src="./deck.js?v=4.3" defer></script>
+  <script src="./memory.js?v=4.3" defer></script>
+  <script src="./sky.js?v=4.3" defer></script>
+  <script src="./visual.js?v=4.3" defer></script>
+  <script src="./game.js?v=4.3" defer></script>
+  <script src="./portrait.js?v=4.3" defer></script>
+  <script src="./echo.js?v=4.3" defer></script>
+  <script src="./scroll.js?v=4.3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -52,19 +53,29 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-meta"><span>UN AUTORRETRATO DIGITAL</span><span>41°23' N — 02°10' E</span></div>
-      <div class="hero-title-wrap">
-        <p class="hero-kicker">¿QUÉ QUEDA DE NOSOTROS EN INTERNET?</p>
-        <h1 class="hero-title"><span><button class="word-trigger word-trigger-display" type="button" data-note="Los ecos de versiones anteriores de mí siguen apareciendo en el presente.">ECHOES</button></span><span class="title-middle"><i>OF WHO</i><b>2021—2026</b></span><span>I WAS<span class="title-star">*</span></span></h1>
+    <!-- PORTADA · el cielo: cada estrella es una canción que escuché (sky.js) -->
+    <section class="sky" id="top" aria-labelledby="sky-title">
+      <div class="sky-par">
+        <div class="sky-field" id="sky-field">
+          <canvas class="sky-dust" id="sky-dust" aria-hidden="true"></canvas>
+          <svg class="sky-lines" id="sky-lines" aria-hidden="true"></svg>
+          <div class="sky-stars" id="sky-stars" role="group" aria-label="180 estrellas: las canciones que más escuché"></div>
+        </div>
       </div>
-        <div class="hero-ring" aria-hidden="true"><span class="cover-ring" id="cover-ring"></span></div>
-      <div class="hero-foot">
-        <p>Quién fui, según lo que guardaron por mí.</p>
+      <span class="shooting" aria-hidden="true"></span>
+      <div class="sky-years" id="sky-years" aria-hidden="true"></div>
+      <svg class="skyline" id="skyline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="sky-head">
+        <p class="sky-kicker">UN AUTORRETRATO DIGITAL · SPOTIFY 2021—2026</p>
+        <h1 class="sky-title" id="sky-title">Echoes <em>of who I was</em></h1>
+        <p class="sky-hint">La luz de una estrella tarda años en llegar: cuando la miras, ves su pasado. Cada una de estas es una canción que escuché.</p>
+      </div>
+      <div class="sky-foot">
+        <span class="sky-count" id="sky-count">0 canciones encendidas</span>
         <a class="scroll-link" href="#question"><span>EMPIEZA EL RECORRIDO</span><b>↓</b></a>
-        <span class="vertical-note">IDENTIDAD · MEMORIA · HUELLA DIGITAL</span>
       </div>
-      <div class="hero-index">FIG. 001 <span>—</span> A STUDY OF THE SELF</div>
+      <div class="sky-card" id="sky-card" role="status" aria-live="polite" hidden></div>
+      <div class="sky-zoom" id="sky-zoom" role="dialog" aria-label="Estrella ampliada" hidden></div>
     </section>
 
     <section class="question scrolly" id="question">
@@ -81,14 +92,14 @@
 
     <!-- 02 EL ARCHIVO · scroll horizontal: cuatro paneles (visual.js) -->
     <section class="traces hscroll" id="traces">
-      <div class="section-top section-pad-x"><span>02 / EL ARCHIVO</span><span>DESLIZA HACIA ABAJO · AVANZA HACIA LA DERECHA</span></div>
+      <div class="section-top section-pad-x"><span>02 / EL ARCHIVO</span><span>BAJA · AVANZA HACIA LA DERECHA</span></div>
       <div class="hs-stage" id="hs-archive">
         <div class="hs-sticky">
           <div class="hs-track" id="hs-track">
-            <article class="hs-panel hs-intro"><p class="micro-label">MI ARCHIVO DIGITAL</p><h2>Tres sitios<br>donde dejé<br><em>rastro.</em></h2><span class="hs-arrow" aria-hidden="true">→</span></article>
-            <article class="hs-panel" data-panel="spotify"><p class="micro-label">SPOTIFY</p><h2>Escuché<em>.</em></h2><p class="hs-num"><b data-bind="hs-hours"></b> horas</p><div class="hs-items hs-artists" id="hs-artists"></div></article>
-            <article class="hs-panel" data-panel="pinterest"><p class="micro-label">PINTEREST</p><h2>Guardé<em>.</em></h2><p class="hs-num"><b data-bind="hs-pins"></b> imágenes</p><div class="hs-items hs-boards" id="hs-boards"></div></article>
-            <article class="hs-panel" data-panel="instagram"><p class="micro-label">INSTAGRAM</p><h2>Miré<em>.</em></h2><p class="hs-num"><b data-bind="hs-posts"></b> publicaciones · <b data-bind="hs-likes"></b> me gusta</p><div class="hs-items hs-tags" id="hs-tags"></div></article>
+            <article class="hs-panel hs-intro"><p class="micro-label">MI ARCHIVO · SPOTIFY 2021—2026</p><h2>Cinco años<br>dentro de<br><em>mis cascos.</em></h2><span class="hs-arrow" aria-hidden="true">→</span></article>
+            <article class="hs-panel" data-panel="escuche"><p class="micro-label">LO QUE MÁS SONÓ</p><h2>Escuché<em>.</em></h2><p class="hs-num"><b data-bind="hs-hours"></b> horas</p><div class="hs-items hs-artists" id="hs-artists"></div></article>
+            <article class="hs-panel" data-panel="noche"><p class="micro-label">ENTRE LAS 0 Y LAS 5 DE LA MADRUGADA</p><h2>De noche<em>.</em></h2><p class="hs-num" id="hs-night-num"></p><div class="hs-items hs-nights" id="hs-nights"></div></article>
+            <article class="hs-panel" data-panel="volvi"><p class="micro-label">LO QUE NUNCA SE FUE</p><h2>Volví<em>.</em></h2><p class="hs-num" id="hs-back-num"></p><div class="hs-items hs-backs" id="hs-backs"></div></article>
           </div>
           <div class="hs-progress" aria-hidden="true"><i id="hs-bar"></i></div>
         </div>
@@ -109,12 +120,9 @@
       <div class="blk">
       <!-- Dato de la autora: Spotify Wrapped 2026 (no viene de la exportación) -->
       <div class="wr-scrub" id="wr-scrub"><div class="wrapped" id="wrapped" data-minutes="72000" data-year="2026">
-        <p class="micro-label">03A · SOLO ESTE AÑO · SPOTIFY, PINTEREST E INSTAGRAM</p>
+        <p class="micro-label">03A · SOLO ESTE AÑO</p>
         <p class="wr-num"><span class="wr-count" id="wr-count">0</span><span class="wr-unit">minutos</span></p>
-        <div class="wr-trio" id="wr-trio">
-          <p><span class="wr-c" data-key="pins">0</span><i>pines en Pinterest</i></p>
-          <p><span class="wr-c" data-key="likes">0</span><i>me gusta en Instagram</i></p>
-        </div>
+        
         <div class="wr-days" id="wr-days" aria-hidden="true"></div>
         <p class="wr-copy" id="wr-copy">50 días enteros de música.</p>
         <p class="data-note" id="wr-note">Dato de mi Spotify Wrapped 2026.</p>
@@ -136,14 +144,14 @@
       <!-- Desfile de discos: uno por año, se mueven y giran con el scroll (visual.js) -->
       <div class="parade" id="parade">
         <div class="pd-sticky">
-          <div class="chart-head"><p class="micro-label">04A · UN AÑO, TRES HUELLAS</p><span class="chart-hint">BAJA Y MIRA PASAR LOS AÑOS · PULSA UNO PARA PONERLO</span></div>
+          <div class="chart-head"><p class="micro-label">04A · UN DISCO POR AÑO</p><span class="chart-hint">BAJA Y MIRA PASAR LOS AÑOS · PULSA UNO PARA PONERLO</span></div>
           <div class="pd-track" id="pd-track"></div>
           <p class="pd-year" id="pd-year" aria-hidden="true"></p>
         </div>
       </div>
       </div>
 
-      <div class="blk" data-plat="spotify">
+      <div class="blk">
       <!-- 03A SALA DE ESCUCHA — tocadiscos (deck.js) -->
       <div class="listen reveal" id="listening">
         <div class="chart-head"><p class="micro-label">04B · SALA DE ESCUCHA</p><span class="chart-hint">SACA UN DISCO DE LA CAJA · BAJA EL BRAZO</span></div>
@@ -189,7 +197,7 @@
       </div>
       </div>
 
-      <div class="blk" data-plat="spotify">
+      <div class="blk">
       <div class="forgotten reveal" id="c-forgotten">
         <div class="forgotten-head"><p class="micro-label">04C · CANCIONES QUE SE QUEDARON ATRÁS</p><span>ÚLTIMA VEZ QUE SONARON</span></div>
         <ol class="forgotten-list" id="forgotten-list"></ol>
@@ -225,14 +233,12 @@
       <div class="section-top"><span>06 / EL RETRATO</span><span>LO QUE EL ARCHIVO VE DE MÍ</span></div>
       <div class="portrait first" id="portrait">
         <div class="portrait-head reveal">
-          <p class="micro-label">LAS TRES PLATAFORMAS JUNTAS</p>
+          <p class="micro-label">LO QUE EL ARCHIVO VE DE MÍ</p>
           <h2 id="retrato-title">Si solo me conocieras<br><em>por mis datos.</em></h2>
           <p class="pt-lead">Los datos dicen <i>qué</i>. Nunca <i>por qué</i>.</p>
         </div>
         <div class="pt-board reveal">
-          <div class="pt-cols" aria-hidden="true"><span>RASGO</span><span>SPOTIFY</span><span>PINTEREST</span><span>INSTAGRAM</span></div>
           <ol class="pt-list" id="pt-list"></ol>
-          <svg class="pt-threads" id="pt-threads" aria-hidden="true"></svg>
         </div>
         <div class="pt-sum reveal">
           <div class="pt-sum-main">
@@ -244,7 +250,7 @@
             <ul>
               <li>Por qué empecé a escuchar lo que escuchaba.</li>
               <li>Con quién sonaban las canciones de madrugada.</li>
-              <li>Las imágenes que miré y nunca guardé.</li>
+              <li>Por qué dejé de poner algunas canciones.</li>
               <li>Quién soy cuando no estoy conectada.</li>
             </ul>
           </div>
@@ -307,12 +313,8 @@
 
       <div class="own-archive reveal" id="own-archive">
         <p class="micro-label">EMPIEZA TU PROPIO ARCHIVO</p>
-        <h3 class="oa-title">Tus plataformas también te recuerdan. <em>Pídeles lo que guardan.</em></h3>
-        <ol class="oa-steps">
-          <li><b>Spotify</b><span>Cuenta → Privacidad → Descargar tus datos</span></li>
-          <li><b>Instagram</b><span>Centro de cuentas → Descargar tu información · formato JSON</span></li>
-          <li><b>Pinterest</b><span>Configuración → Privacidad → Solicitar tus datos</span></li>
-        </ol>
+        <h3 class="oa-title">Tu música también te recuerda. <em>Pídele lo que guarda.</em></h3>
+        <ol class="oa-steps one"><li><b>Spotify</b><span>Cuenta → Privacidad → Descargar tus datos · marca «historial de reproducción ampliado»</span></li></ol>
       </div>
     </section>
 

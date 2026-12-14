@@ -71,7 +71,10 @@ En cada vuelta se registra qué se quería comprobar, qué se modificó, qué ev
 
 La documentación debe distinguir entre trabajo conceptual, prototipo, implementación y validación. Dos fichas pueden documentar trabajo conceptual ya realizado, pero no se deben presentar como pruebas de diseño o test de usuario si no existen esas evidencias.
 
-## Estado actual (2026-12-09)
+## Estado actual (2026-12-14)
+- **Decisión v4 (2026-12-14):** la web usa solo Spotify; se descartan Pinterest e Instagram. Portada nueva: cielo nocturno en el que cada estrella es una canción (la luz de las estrellas como metáfora del pasado).
+
+### Estado a 2026-12-09
 - **Confirmado:** título, concepto, estructura en siete capítulos, dirección visual (monocroma, formas de disco, tipografía grande, scroll que cuenta una historia) y datos reales agregados de las tres plataformas.
 - **Implementado y publicado:** v3.2 en GitHub Pages. Probado en escritorio (1440 y 1024 px, claro y oscuro) y móvil (390 px) con Playwright; reproducción de Spotify confirmada por la autora en su navegador.
 - **Pendiente:** test con usuarios externos; prueba en un móvil real; PDF final; datos de Instagram de 2021 a 2026 (la autora ha pedido una descarga nueva que cubre ese periodo; falta incorporarla); revisión por la autora de los textos de «Mi lectura» del retrato y de las frases de narradora.

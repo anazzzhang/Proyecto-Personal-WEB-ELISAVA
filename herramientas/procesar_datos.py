@@ -179,6 +179,22 @@ def spotify(path, log_path):
 
     hour_curve = collections.Counter(r["_t"].hour for r in rows)
 
+    # ---- Estrellas (v4): las 180 canciones más escuchadas. Cada una es una estrella del cielo de la portada.
+    st = {}
+    for r in rows:
+        v = st.setdefault(r["_k"], {"ms": 0, "plays": 0, "first": r["ts"][:10], "last": r["ts"][:10],
+                                     "album": r.get("master_metadata_album_album_name"), "uri": r.get("spotify_track_uri"),
+                                     "years": collections.Counter(), "hours": collections.Counter(), "night": 0})
+        v["ms"] += r["ms_played"]; v["plays"] += 1; v["last"] = r["ts"][:10]
+        v["years"][r["_t"].year] += r["ms_played"]; v["hours"][r["_t"].hour] += 1
+        if r["_t"].hour < 5: v["night"] += 1
+    stars = []
+    for (name, artist), v in sorted(st.items(), key=lambda kv: -kv[1]["ms"])[:180]:
+        stars.append({"name": name, "artist": artist, "album": v["album"], "uri": v["uri"],
+                      "hours": hours(v["ms"]), "plays": v["plays"], "first": v["first"], "last": v["last"],
+                      "year": v["years"].most_common(1)[0][0], "topHour": v["hours"].most_common(1)[0][0],
+                      "night": round(v["night"] / v["plays"], 3)})
+
     # Río de artistas: horas por mes de los 8 artistas más escuchados + "otros".
     top8 = [a for a, _ in total.most_common(8)]
     months = sorted({r["_t"].strftime("%Y-%m") for r in rows})
@@ -230,6 +246,7 @@ def spotify(path, log_path):
         "daylists": daylists,
         "daylistRange": dl_range if daylists else None,
         "daylistTags": daylist_tags if daylists else [],
+        "stars": stars,
     }
 
 
@@ -353,16 +370,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spotify", required=True)
     ap.add_argument("--spotify-log")
-    ap.add_argument("--pinterest", required=True)
-    ap.add_argument("--instagram", required=True)
+    # v4: la web usa solo Spotify. Pinterest e Instagram quedan como opciones por si se recuperan.
+    ap.add_argument("--pinterest")
+    ap.add_argument("--instagram")
     ap.add_argument("--out", default="data/echoes-data.js")
     a = ap.parse_args()
     data = {
         "generated": datetime.date.today().isoformat(),
         "spotify": spotify(a.spotify, a.spotify_log),
-        "pinterest": pinterest(a.pinterest),
-        "instagram": instagram(a.instagram),
     }
+    if a.pinterest:
+        data["pinterest"] = pinterest(a.pinterest)
+    if a.instagram:
+        data["instagram"] = instagram(a.instagram)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf8") as fh:
         fh.write("/* Generado por herramientas/procesar_datos.py — datos agregados, sin exportaciones en bruto. */\n")

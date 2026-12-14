@@ -52,7 +52,7 @@
 
   /* Contadores */
   const wrEl = document.getElementById('wrapped');
-  const counts = { 'sp-hours': D.spotify.totalHours, 'pt-pins': D.pinterest.totalPins, 'wr-min': wrEl ? +wrEl.dataset.minutes : 0 };
+  const counts = { 'sp-hours': D.spotify.totalHours, 'wr-min': wrEl ? +wrEl.dataset.minutes : 0 };
   const countEls = document.querySelectorAll('[data-count]');
   countEls.forEach(n => { n.textContent = nf.format(counts[n.dataset.count]); });
   if (!reduceMotion && 'IntersectionObserver' in window) {
@@ -81,9 +81,7 @@
     $('#wr-days').style.setProperty('--cols', Math.ceil(Math.max(...rows.map(r => r[1]))));
     $('#wr-days').innerHTML = rows.map(([y, n], r) => `<div class="wr-row"><span class="wr-y">${y}</span><span class="wr-cells">${Array.from({ length: Math.ceil(n) }, (_, i) => `<i style="--i:${i + r * 4};--fill:${Math.min(1, n - i).toFixed(2)}"></i>`).join('')}</span><span class="wr-d">${nf.format(Math.round(n))} días</span></div>`).join('');
     $('#wr-copy').textContent = `${nf.format(Math.round(days))} días enteros de música.`;
-    const igMonths = Object.keys((D.instagram.monthly || {}).liked || {}).filter(k => k.startsWith(String(wy))).sort();
-    const mes = m => ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+m.slice(5) - 1];
-    if (yW) $('#wr-note').textContent = `Minutos: Spotify Wrapped ${wy}. Pines e Instagram: mis exportaciones${igMonths.length ? ` (Instagram de ${mes(igMonths[0])} a ${mes(igMonths.at(-1))})` : ''}.`;
+    if (yW) $('#wr-note').textContent = `Spotify Wrapped ${wy}. Mi exportación (hasta el ${fmtDate(sp.range[1])}) suma ${nf.format(Math.round(yW.hours))} h de ese año.`;
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { wrEl.classList.add('lit'); o.disconnect(); } }), { threshold: .4 }).observe(wrEl);
   }
   bind('sp-partial', `${firstYear.year} empieza el ${fmtDate(sp.range[0])} y ${lastYear.year} termina el ${fmtDate(sp.range[1])}, fecha de la exportación: son años incompletos.`);
@@ -252,158 +250,5 @@
     dlBtn.addEventListener('click', () => { idx = pool.length > 1 ? (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length : 0; show(); });
   } else $('.daylist')?.remove();
 
-  /* ============================================================== PINTEREST */
-  const pt = D.pinterest;
-  const pmKeys = Object.keys(pt.perMonth).sort();
-  const ptMonths = monthRange(pmKeys[0], pmKeys[pmKeys.length - 1]);
-
-  /* --- FIG 04A · Pines por mes --- */
-  register($('#pins-chart'), node => {
-    node.innerHTML = '';
-    const W = node.clientWidth, H = W < 600 ? 230 : 290, m = { t: 34, r: 8, b: 28, l: 40 };
-    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, node);
-    const vals = ptMonths.map(k => pt.perMonth[k] || 0), maxV = Math.max(...vals);
-    const bw = (W - m.l - m.r) / vals.length, y = v => H - m.b - v / maxV * (H - m.t - m.b);
-    const g = sv('g', { class: 'axis' }, svg);
-    const st = maxV > 400 ? 200 : 100;
-    for (let v = 0; v <= maxV; v += st) { sv('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid' }, g); sv('text', { x: m.l - 8, y: y(v) + 3, 'text-anchor': 'end' }, g).textContent = v; }
-    ptMonths.forEach((k, j) => { if (k.endsWith('-01')) sv('text', { x: m.l + j * bw, y: H - 8 }, g).textContent = k.slice(0, 4); });
-    let peak = 0; vals.forEach((v, j) => { if (v > vals[peak]) peak = j; });
-    vals.forEach((v, j) => {
-      const bwid = Math.max(1, bw - 2);
-      if (v) sv('rect', { x: m.l + j * bw + 1, y: y(v), width: bwid, height: H - m.b - y(v), rx: Math.min(2, bwid / 2), class: 'bar' + (j === peak ? ' bar-peak' : '') }, svg);
-      const hit = sv('rect', { x: m.l + j * bw, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent' }, svg);
-      if (v) { hit.setAttribute('tabindex', 0); hoverTip(hit, `<b>${monthLabel(ptMonths[j])}</b><span>${nf.format(v)} pines guardados</span>`); }
-    });
-    const pk = ptMonths[peak];
-    const who = pt.boards.map(b => [b.name, b.months[pk] || 0]).sort((a, b) => b[1] - a[1])[0];
-    const ax = m.l + peak * bw + bw / 2, right = ax > W - 320;
-    sv('line', { x1: ax, x2: ax, y1: y(vals[peak]) - 4, y2: m.t - 14, class: 'annot-line' }, svg);
-    sv('text', { x: right ? ax - 6 : ax + 6, y: m.t - 16, class: 'annot', 'text-anchor': right ? 'end' : 'start' }, svg).textContent = `${monthLabel(pk).toUpperCase()} · ${nf.format(vals[peak])} PINES · ${who[1]} EN ${who[0]}`;
-  });
-
-  /* --- FIG 04B · Vida de cada tablero --- */
-  register($('#boards-chart'), node => {
-    node.innerHTML = '';
-    const boards = pt.boards, W = Math.max(760, node.clientWidth), rowH = 22, m = { t: 24, r: 18, b: 8, l: 150 };
-    const H = m.t + boards.length * rowH + m.b;
-    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, node);
-    const n = ptMonths.length, cell = (W - m.l - m.r) / n, x = j => m.l + (j + .5) * cell;
-    ptMonths.forEach((k, j) => { if (k.endsWith('-01')) { const gx = m.l + j * cell; sv('line', { x1: gx, x2: gx, y1: m.t - 6, y2: H - m.b, class: 'grid grid-v' }, svg); sv('text', { x: gx + 4, y: m.t - 10, class: 'axis-t' }, svg).textContent = k.slice(0, 4); } });
-    const maxC = Math.max(...boards.flatMap(b => Object.values(b.months)));
-    boards.forEach((b, i) => {
-      const yy = m.t + i * rowH + rowH / 2;
-      const rowG = sv('g', { class: 'brow' + (b.numbered ? ' brow-num' : ''), tabindex: 0 }, svg);
-      sv('rect', { x: 0, y: yy - rowH / 2, width: W, height: rowH, class: 'brow-bg' }, rowG);
-      const ks = Object.keys(b.months).sort();
-      sv('line', { x1: x(ptMonths.indexOf(ks[0])), x2: x(ptMonths.indexOf(ks[ks.length - 1])), y1: yy, y2: yy, class: 'life' }, rowG);
-      const lab = sv('text', { x: m.l - 12, y: yy + 3, 'text-anchor': 'end', class: 'blabel' }, rowG); lab.textContent = b.name;
-      ks.forEach(k => {
-        const c = b.months[k];
-        const dot = sv('circle', { cx: x(ptMonths.indexOf(k)), cy: yy, r: Math.max(2.5, Math.sqrt(c / maxC) * 13), class: 'bdot' }, rowG);
-        dot.addEventListener('pointerenter', e => showTip(`<b>${esc(b.name)}</b><span>${monthLabel(k)} · ${nf.format(c)} pines</span>`, e.clientX, e.clientY));
-        dot.addEventListener('pointermove', e => showTip(`<b>${esc(b.name)}</b><span>${monthLabel(k)} · ${nf.format(c)} pines</span>`, e.clientX, e.clientY));
-        dot.addEventListener('pointerleave', hideTip);
-      });
-      const sum = `<b>${esc(b.name)}</b><span>${nf.format(b.pins)} pines</span><span>${fmtDate(b.first)} → ${fmtDate(b.last)}</span><span class="tip-muted">${b.numbered ? 'tablero sin nombre' : 'tablero con nombre'}</span>`;
-      rowG.addEventListener('focus', () => tipAt(lab, sum)); rowG.addEventListener('blur', hideTip);
-      lab.addEventListener('pointerenter', e => showTip(sum, e.clientX, e.clientY)); lab.addEventListener('pointerleave', hideTip);
-    });
-  });
-
-  /* ============================================================== INSTAGRAM */
-  const ig = D.instagram;
-  const row = (n, label) => `<div><dt>${label}</dt><dd>${nf.format(n)}</dd></div>`;
-  if ($('#ledger-me')) $('#ledger-me').innerHTML = row(ig.posts, 'PUBLICACIONES EN MI PERFIL') + row(ig.stories, 'HISTORIAS (2025—2026)') + row(ig.saved, 'PUBLICACIONES GUARDADAS');
-  if ($('#ledger-them')) $('#ledger-them').innerHTML =
-    row(ig.postsViewed, `PUBLICACIONES QUE VI · ${fmtDate(ig.viewWindow[0])}—${fmtDate(ig.viewWindow[1])}`) +
-    row(ig.videosWatched, 'VÍDEOS QUE VI · MISMAS DOS SEMANAS') +
-    row(ig.liked, 'ME GUSTA REGISTRADOS') +
-    row(ig.advertisers, 'ANUNCIANTES CON LISTAS QUE COINCIDEN CON MI PERFIL');
-
-  /* --- FIG 05B · Múltiplos pequeños (cada fila con su escala, nunca doble eje) --- */
-  register($('#ig-chart'), node => {
-    node.innerHTML = '';
-    const series = [['liked', 'ME GUSTA', 'consumo'], ['saved', 'GUARDADOS', 'consumo'], ['stories', 'HISTORIAS', 'muestro']];
-    const all = series.flatMap(([k]) => Object.keys(ig.monthly[k])).sort();
-    const months = monthRange(all[0], all[all.length - 1]);
-    const narrow = W => W < 600;
-    const W = node.clientWidth, rowH = narrow(W) ? 80 : 104, gap = 26, m = { t: 8, r: 8, b: 28, l: narrow(W) ? 84 : 150 };
-    const H = m.t + series.length * (rowH + gap) + m.b;
-    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, node);
-    const bw = (W - m.l - m.r) / months.length;
-    series.forEach(([k, label, kind], si) => {
-      const vals = months.map(mm => ig.monthly[k][mm] || 0), maxV = Math.max(...vals), top = m.t + si * (rowH + gap), base = top + rowH;
-      sv('line', { x1: m.l, x2: W - m.r, y1: base, y2: base, class: 'base' }, svg);
-      sv('text', { x: 0, y: top + 14, class: 'sm-label' }, svg).textContent = label;
-      sv('text', { x: 0, y: top + 30, class: 'axis-t' }, svg).textContent = `${kind.toUpperCase()} · MÁX ${maxV}`;
-      vals.forEach((v, j) => { if (v) { const h = v / maxV * (rowH - 6); sv('rect', { x: m.l + j * bw + 1, y: base - h, width: Math.max(1, bw - 2), height: h, rx: 2, class: 'bar' + (kind === 'muestro' ? ' bar-open' : '') }, svg); } });
-    });
-    months.forEach((mm, j) => { if (mm.endsWith('-01') || j === 0) sv('text', { x: m.l + j * bw, y: H - 8, class: 'axis-t' }, svg).textContent = monthLabel(mm); });
-    const cross = sv('rect', { class: 'cross-band', y: m.t, height: H - m.t - m.b, width: bw }, svg);
-    const hit = sv('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
-    hit.addEventListener('pointermove', e => {
-      const r = svg.getBoundingClientRect(), j = Math.max(0, Math.min(months.length - 1, Math.floor((e.clientX - r.left - m.l) / bw)));
-      cross.setAttribute('x', m.l + j * bw); cross.classList.add('on');
-      showTip(`<b>${monthLabel(months[j])}</b>${series.map(([k, label]) => `<span>${label.toLowerCase()}<em>${nf.format(ig.monthly[k][months[j]] || 0)}</em></span>`).join('')}`, e.clientX, e.clientY);
-    });
-    hit.addEventListener('pointerleave', () => { hideTip(); cross.classList.remove('on'); });
-  });
-
-  const algoTags = ['fyp', 'explore', 'viral', 'reels', 'reel', 'trending', 'explorepage', 'relatable', 'aesthetic', 'foryou', 'foryoupage'];
-  const cloud = (ul, list) => ul && list.forEach((t, i) => ul.appendChild(el('li', '', `#${esc(t)}`)).style.setProperty('--i', i));
-  cloud($('#tags-me'), ig.topHashtags.filter(t => !algoTags.includes(t)).slice(0, 22));
-  cloud($('#tags-algo'), ig.topHashtags.filter(t => algoTags.includes(t)));
-
-  /* ========================================================= RECONSTRUCCIÓN */
-  const years = sp.years.map(y => y.year);
-  const range = $('#recon-range'), ry = $('#recon-years'), grid = $('#recon-grid');
-  if (!range || !grid) return;
-  range.max = years.length - 1;
-  const follow = Object.fromEntries(ig.followingPerYear.map(f => [f.year, f.n]));
-  const maxFollow = Math.max(...Object.values(follow));
-  const pinsYear = Object.fromEntries(pt.perYear.map(p => [p.year, p.pins]));
-  const boardsIn = yr => pt.boards.map(b => [b, Object.entries(b.months).filter(([k]) => k.startsWith(yr)).reduce((a, [, v]) => a + v, 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
-  years.forEach((y, i) => { const b = el('button', '', y); b.type = 'button'; b.addEventListener('click', () => { range.value = i; renderRecon(); }); ry.appendChild(b); });
-  function renderRecon() {
-    const i = +range.value, yr = years[i], Y = sp.years[i], isNow = yr === lastYear.year;
-    range.setAttribute('aria-valuetext', String(yr));
-    ry.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
-    const bs = boardsIn(String(yr));
-    const stay = Y.topArtists.filter(a => a.nowHours >= 5).length;
-    const named = bs.filter(([b]) => !b.numbered).length;
-    grid.innerHTML = `
-      <article class="recon-card"><span class="rc-top">ESCUCHABA <i>SPOTIFY</i></span>
-        <strong>${an(Y.topArtists[0].name)}</strong>
-        <p>«${esc(Y.topTrack.name)}» · ${an(Y.topTrack.artist)}</p>
-        <ul>${Y.topArtists.map(a => `<li class="${isNow || a.nowHours >= 5 ? '' : 'faded'}">${an(a.name)}<em>${nf.format(Math.round(a.hours))} h</em></li>`).join('')}</ul>
-        <small>${isNow ? 'Así suena ahora.' : 'Lo atenuado ya no suena.'}</small></article>
-      <article class="recon-card"><span class="rc-top">GUARDABA <i>PINTEREST</i></span>
-        <strong>${nf.format(pinsYear[yr] || 0)} <span>pines</span></strong>
-        <p>${bs.length} tableros activos · ${named} con nombre</p>
-        <ul>${bs.slice(0, 5).map(([b, n]) => `<li class="${b.numbered ? 'faded' : ''}">${esc(b.name)}<em>${n}</em></li>`).join('') || '<li>—</li>'}</ul>
-        <small>Los tableros atenuados no tienen nombre: solo números.</small></article>
-      <article class="recon-card"><span class="rc-top">SEGUÍA <i>INSTAGRAM</i></span>
-        <strong>${follow[yr] || 0} <span>cuentas</span></strong>
-        <div class="rc-meter" aria-hidden="true"><i style="width:${((follow[yr] || 0) / maxFollow * 100).toFixed(0)}%"></i></div>
-        <p>${follow[yr] === maxFollow ? 'El año en que más cuentas empecé a seguir.' : 'Cuentas que empecé a seguir este año y que todavía sigo.'}</p>
-        <small>La exportación solo conserva a quien sigo hoy: las que dejé de seguir ya no están en el archivo.</small></article>`;
-  }
-  range.addEventListener('input', renderRecon);
-  renderRecon();
-
-  /* ================================================================== ECOS: lo que sigue ahí */
-  const echo = $('#echo-grid');
-  if (!echo) return;
-  const y0 = sp.years[0];
-  const stay0 = y0.topArtists.filter(a => a.nowHours >= 5).length;
-  const lastYr = String(lastYear.year);
-  const longest = pt.boards.filter(b => !b.numbered && b.last.startsWith(lastYr)).sort((a, b) => a.first.localeCompare(b.first))[0];
-  const cards = [
-    ['SPOTIFY', `${stay0} de ${y0.topArtists.length}`, `artistas de mi top de ${y0.year} siguen sonando en ${lastYear.year}. Los demás se quedaron en aquella versión de mí.`],
-    longest && ['PINTEREST', esc(longest.name), `es el único tablero con nombre que me acompaña desde ${longest.first.slice(0, 4)}: ${nf.format(longest.pins)} imágenes guardadas hasta ${fmtDate(longest.last)}.`],
-    ['INSTAGRAM', nf.format(ig.designSaved), `de mis ${nf.format(ig.saved)} guardados llevan etiquetas de diseño, tipografía o ilustración. Lo que estudio también es lo que guardo.`],
-  ].filter(Boolean);
-  cards.forEach(([p, n, t], i) => echo.appendChild(el('article', 'echo-card', `<span class="echo-top">${p}<i>0${i + 1}</i></span><strong>${n}</strong><p>${t}</p>`)));
-
+  /* v4: Pinterest, Instagram, Reconstrucción y Ecos retirados: la web usa solo Spotify. */
 })();

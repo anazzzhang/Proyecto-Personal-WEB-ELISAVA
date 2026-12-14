@@ -1,3 +1,15 @@
+## 2026-12-14 — v4: solo Spotify y un cielo nocturno como portada
+
+- Decisión de Ana: descartar los datos de Instagram y Pinterest y usar solo Spotify. Portada nueva: paisaje nocturno con skyline y estrellas que se iluminan; al pasar el cursor, un dato; zoom; relacionar el pasado con las estrellas («todo el mundo se pone nostálgico mirando el cielo»).
+- **Concepto:** la luz de una estrella tarda años en llegar; cuando la miramos, vemos su pasado. Cada estrella es una de las 180 canciones que más escuché.
+- **Portada (`sky.js`):** las estrellas se colocan por año, de 2021 a la izquierda a 2026 a la derecha, con los años sobre el horizonte. El tamaño depende de las horas, y las más antiguas son más pequeñas y azuladas (más lejanas). Al cargar se encienden en orden cronológico («N canciones encendidas»). Al pasar el cursor, la estrella crece, aparece su tarjeta (canción, artista, horas, veces, hora a la que sonaba, «Su luz salió el… Ha tardado X años en llegar hasta aquí») y se dibuja la constelación de su año (de la primera canción a la más cercana, en cadena). Al pulsar, zoom hacia la estrella con su portada girando, sus fechas y un enlace a Spotify. Esc o «Volver al cielo» para salir. Fondo con polvo de estrellas decorativo, estrella fugaz, skyline generado con ventanas que se encienden y apagan, y cabecera transparente sobre el cielo. En móvil, la tarjeta va fija abajo.
+- **Datos:** `procesar_datos.py` añade `spotify.stars` (180 canciones: horas, veces, primera y última fecha, año de más escucha, hora habitual, porcentaje de madrugada). Pinterest e Instagram pasan a ser opcionales y ya no se generan; `data/echoes-data.js` solo contiene Spotify.
+- **Adaptado a solo Spotify:** el archivo horizontal (02) pasa a ser «Cinco años dentro de mis cascos» · «Escuché.» · «De noche.» (de 5 a 30 de cada 100 canciones, en puntos por año) · «Volví.» (BTS en el top 5 los 6 años, en barras). En el desfile (04), cada año muestra el disco, la canción del año y las horas de música. Fuera los pines y me gusta del contador (03). El juego tiene solo rondas de discos. El retrato pasa a seis rasgos de Spotify («repite una canción hasta gastarla», «deja canciones atrás sin despedirse»…), sin columnas de plataformas. «Empieza tu propio archivo» queda solo con Spotify. Se actualizan los metadatos.
+- Eliminado el código de Pinterest, Instagram, Reconstrucción, Ecos y el archivo tipográfico antiguo.
+- Probado en escritorio (1440) y móvil (390): encendido, tarjeta, constelación, zoom, Esc, archivo horizontal, desfile, retrato y juego, sin errores de consola.
+
+---
+
 ## 2026-12-09 (17) — Información al día (v3.2)
 
 - Petición de Ana: actualizar la información de la web que haga falta.
