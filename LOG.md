@@ -1,3 +1,17 @@
+## 2026-12-14 (12) — Fondo de toda la web: estrellas de píxel y casillas (v6.2)
+
+- Petición de Ana: que haya elementos de fondo por toda la web para que todo conecte (píxeles, estrellas…).
+- `bg-cosmos.js` (nuevo): un cielo fijo detrás de todos los capítulos. Usa la misma retícula de 11 px que la galaxia de la portada.
+  - **Estrellas de píxel** cuadradas de 1, 2 y 3 px, en tres capas que se mueven a velocidades distintas con el scroll (paralaje): al bajar parece que viajas.
+  - **Estrellitas de caracteres** (`· + * ✶ ×`) dentro de casillas tenues, como las de la galaxia.
+  - **Nubes de polvo**: manchas de casillas muy suaves que respiran.
+  - **Estrella fugaz de píxeles** cada 9–18 segundos.
+  - Todas aparecen y se desvanecen a su ritmo, y el cursor las ilumina como una linterna.
+- La sección 02 (Archivo) tenía fondo propio. Ahora es transparente para que se vea el cielo.
+- En el móvil hay menos estrellas y menos nubes. Con movimiento reducido el cielo queda quieto y solo se desplaza con el scroll.
+
+---
+
 ## 2026-12-14 (11) — Galaxia en grises: luz, profundidad y opacidad (v6.1)
 
 - Petición de Ana: probar la galaxia en tonos grises, con iluminaciones diferentes y jugando con la opacidad.
