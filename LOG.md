@@ -1,3 +1,15 @@
+## 2026-12-14 (20) — Estrellas bien repartidas (v6.10)
+
+- Ana: algunas estrellas estaban demasiado juntas y costaba abrirlas.
+- `js/cel/sky.js`, nueva función `place()`. Cada estrella sale de su sitio de siempre dentro de la franja de su año y después se separa de las vecinas hasta dejar una distancia mínima: unos 52–78 px en escritorio (según el ancho) y 34 px en móvil. Nunca sale de la franja de su año ni de la altura del cielo. El resultado es siempre el mismo cielo.
+- Distancia mínima medida entre dos estrellas, antes → después:
+  - 1440 px: 4 px → 65 px
+  - 1280 px: 3,5 px → 58 px
+  - móvil: 2 px → 32 px
+- Parejas a menos de 30 px, antes → después: 8, 11 y 65 → 0 en los tres tamaños.
+
+---
+
 ## 2026-12-14 (19) — Portada: versión de `sky.js` de Ana (v6.9)
 
 - Ana subió su propia versión de `sky.js` y se integra tal cual en `js/cel/sky.js`. Cambios respecto a la anterior:

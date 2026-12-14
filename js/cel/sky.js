@@ -161,16 +161,45 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && sky.classList.contains('zoomed')) close(); });
 
   /* ------------------------------------------------ construir / vaciar las estrellas (memoria) */
+  /* v6.10 · repartir bien: cada estrella sale de su punto de siempre (hash) dentro de la franja de su año
+     y después se separa de las vecinas hasta que entre dos estrellas hay al menos MIN px.
+     Así ninguna queda pegada a otra y todas se pueden abrir. Siempre da el mismo cielo. */
+  function place() {
+    const W = field.clientWidth || innerWidth, H = field.clientHeight || innerHeight;
+    const narrow = innerWidth < 800, n = years.length;
+    const yTop = 6, ySpan = narrow ? 40 : 62;                       // % de alto del cielo (en móvil, por encima del título)
+    const MIN = narrow ? 34 : Math.max(52, Math.min(78, W / 22));    // separación mínima en px
+    const P = stars.map(s => {
+      const col = years.indexOf(s.year);
+      const hx = hash(s.name + s.artist), hy = hash(s.artist + s.name + '·');
+      const x0 = (col + 0.08) / n * W, x1 = (col + 0.92) / n * W;   // franja de su año
+      return { x: x0 + hx * (x1 - x0), y: (yTop + Math.pow(hy, 0.85) * ySpan) / 100 * H, x0, x1 };
+    });
+    const y0 = yTop / 100 * H, y1 = (yTop + ySpan) / 100 * H;
+    for (let it = 0; it < 220; it++) {
+      let moved = 0;
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const a = P[i], b = P[j];
+        let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d >= MIN) continue;
+        if (d < 0.01) { dx = Math.cos(i + j); dy = Math.sin(i + j); d = 1; }   // dirección fija si coinciden
+        const push = (MIN - d) / 2 * 0.6;
+        a.x -= dx / d * push; a.y -= dy / d * push; b.x += dx / d * push; b.y += dy / d * push;
+        moved++;
+      }
+      P.forEach(p => { p.x = Math.max(p.x0, Math.min(p.x1, p.x)); p.y = Math.max(y0, Math.min(y1, p.y)); });
+      if (!moved) break;
+    }
+    return P.map(p => ({ x: p.x / W * 100, y: p.y / H * 100 }));
+  }
+
   function build() {
     if (built) return;
     built = true;
     box.innerHTML = '';
+    const pos = place();
     items = stars.map((s, i) => {
-      const col = years.indexOf(s.year), n = years.length;
-      const hx = hash(s.name + s.artist), hy = hash(s.artist + s.name + '·');
-      const x = ((col + 0.08 + hx * 0.84) / n) * 100;             // % dentro de la franja de su año
-      const narrow = innerWidth < 800;                              // en móvil, las estrellas quedan por encima del título
-      const y = 6 + Math.pow(hy, 0.85) * (narrow ? 40 : 62);        // % de alto del cielo
+      const { x, y } = pos[i];                                      // % ya repartidos (v6.10)
       const age = (yN - s.year) / Math.max(1, yN - y0);            // 0 = este año, 1 = el más antiguo
       const r = (1.4 + Math.sqrt(s.hours / maxH) * 4.6) * (1 - age * 0.3);
       const kind = kindOf(s), rays = s.plays > 120 ? 12 : 8;
