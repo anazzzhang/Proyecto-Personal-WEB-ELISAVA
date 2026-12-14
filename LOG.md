@@ -1,3 +1,11 @@
+## 2026-12-14 (8) — 01: vuelve el anillo, con la luz cálida (v5.8)
+
+- A Ana no le gustó la v5.7 (las canciones como recuerdos flotando). Pidió volver al anillo de la v5.6 y quedarse solo con la luz cálida.
+- Se recupera el anillo de canciones olvidadas tal como estaba en la v5.6. Se quitan los recuerdos flotantes, la frase final, el grano y la viñeta.
+- Se queda de la v5.7 el brillo detrás de la pregunta: ahora es cálido, más grande y respira despacio.
+
+---
+
 ## 2026-12-14 (7) — 01 más nostálgico y poético (v5.7)
 
 - Petición de Ana: probar algo más nostálgico y poético en la pregunta. Mandó un vídeo de inspiración, pero llegó solo el índice de la lista de reproducción (.m3u8), sin el vídeo.

@@ -1726,31 +1726,6 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .sq-text{position:relative;z-index:2}
 @media(max-width:800px){.sq-ring{width:118vw;height:118vw}}
 
-/* ===================================================== v5.7 · 01 más nostálgico: recuerdos, luz cálida y grano */
-.sq-ring{display:none}
+/* ===================================================== v5.8 · 01: anillo (v5.6) + luz cálida que respira (de v5.7) */
 .sq-glow{width:min(110vh,100vw);height:min(110vh,100vw);
   background:radial-gradient(circle,rgba(255,226,186,.13) 0%,rgba(255,214,170,.05) 34%,transparent 66%)!important;filter:blur(10px)}
-.sq-sticky:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
-.sq-mems{position:absolute;inset:0;z-index:1;pointer-events:none}
-.sq-mem{position:absolute;display:flex;flex-direction:column;gap:6px;max-width:22ch;will-change:transform,opacity,filter}
-.sq-mem-c{translate:-50% -50%;align-items:center;text-align:center}
-.sq-mem-l{translate:0 -50%;align-items:flex-start;text-align:left;margin-left:var(--m)}
-.sq-mem-r{translate:-100% -50%;align-items:flex-end;text-align:right;margin-left:calc(-1 * var(--m))}
-.sq-mem i{font:italic 400 clamp(20px,1.9vw,30px)/1 var(--serif);color:var(--ink);white-space:nowrap}
-.sq-mem small{font:400 10px/1.35 var(--sans);letter-spacing:.04em;color:var(--muted)}.sq-mem small b{font-weight:400}
-.sq-mem.odd i{font-size:clamp(17px,1.5vw,24px)}
-.sq-whisper{position:absolute;left:50%;bottom:clamp(56px,11vh,110px);translate:-50% 0;z-index:2;margin:0;opacity:0;
-  font:400 clamp(15px,1.25vw,19px)/1.3 var(--sans);color:var(--muted);text-align:center;white-space:nowrap;transition:opacity .4s}
-.sq-whisper em{font:italic 400 1.35em/1 var(--serif);color:var(--ink)}
-.sq-grain{position:absolute;inset:-40px;z-index:4;pointer-events:none;opacity:.07;mix-blend-mode:screen;background-size:160px;
-  animation:sq-grain .9s steps(6) infinite}
-@keyframes sq-grain{0%{transform:translate(0,0)}20%{transform:translate(-17px,9px)}40%{transform:translate(11px,-21px)}
-  60%{transform:translate(-23px,-7px)}80%{transform:translate(19px,15px)}100%{transform:translate(0,0)}}
-@media(prefers-reduced-motion:reduce){.sq-grain{animation:none}}
-@media(max-width:800px){
-  .sq-mem i{font-size:20px}.sq-mem.odd i{font-size:18px}
-  .sq-mem small{font-size:9.5px}.sq-mem small b{display:none}
-  .sq-mem{max-width:60vw}
-  .sq-whisper{white-space:normal;width:80vw;bottom:40px}
-}
