@@ -90,7 +90,7 @@
     ctx.fillStyle = '#111'; ctx.textAlign = 'center';
     ctx.font = 'italic 400 80px "Instrument Serif", Georgia, serif'; ctx.fillText(state.year ? String(state.year) : '¿?', C, cy - 6);
     ctx.font = '500 15px "DM Mono", monospace'; ctx.fillText('CARA A · QUI VAIG SER', C, cy + 34);
-    ctx.font = '500 13px "DM Mono", monospace'; ctx.fillText(`CARA B · QUI SÓC · ${now}`, C, cy + 58);
+    ctx.font = '500 13px "DM Mono", monospace'; ctx.fillText(`CARA B · QUI SOC · ${now}`, C, cy + 58);
     ctx.beginPath(); ctx.arc(C, cy, 7, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
     // pie
     ctx.fillStyle = ink; ctx.globalAlpha = .6; ctx.font = '500 16px "DM Mono", monospace';
@@ -98,7 +98,7 @@
     ctx.globalAlpha = 1; ctx.textAlign = 'left';
     // texto lateral
     copy.textContent = filled === 0 ? 'Respon i el teu disc apareixerà.'
-      : filled < 4 ? `${filled} de 4 empremtes.` : 'El teu disc és complet.';
+      : filled < 4 ? `${filled} de 4 empremtes.` : 'El teu disc ja està complet.';
     box.classList.toggle('complete', filled === 4);
   }
   function arcText(str, cx, cy, r, start, color, font) {

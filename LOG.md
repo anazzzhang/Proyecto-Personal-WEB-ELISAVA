@@ -1,3 +1,25 @@
+## 2026-12-14 (17) — Revisión del catalán y carpetas (v6.7)
+
+- Ana pidió cuidado con los errores de traducción (cita «Quina cançó posaves per ser algú que encara no eres?») y crear carpetas para ordenar bien el repositorio.
+- **Revisión de todos los textos visibles** (HTML y los que escribe el JavaScript). Corregido:
+  - Quedaba un texto en castellano en el «eco» (07), «Responde a los fragmentos y tu disco irá apareciendo…». No se veía porque el script lo sustituye al cargar, pero salía sin JavaScript y para los lectores de pantalla. Ahora: «Respon els fragments i el teu disc anirà apareixent: a l’etiqueta, l’any en què comença el teu arxiu; als solcs, les teves respostes.»
+  - «sóc» → **«soc»** (normativa del 2016): «Qui soc quan no estic connectada» y «CARA B · QUI SOC» del disco del eco.
+  - «El teu disc és complet» → «El teu disc **ja està** complet».
+  - «l’escolto fins a saber-me’n cada respiració» → «l’escolto **fins que me’n sé** cada respiració».
+  - «30 S SENSE SESSIÓ DE SPOTIFY» → «30 S SENSE **INICIAR** SESSIÓ A SPOTIFY».
+  - El tocadiscos aún decía «arrossega’l des de la caixa», pero la caja ya no existe. Ahora: «tria’n un de la col·lecció o arrossega’l al plat».
+- **«…algú que encara no eres?» no se cambia:** «eres» es el pretérito imperfecto de *ser* en catalán (jo era, tu eres, ell era); equivale al castellano «eras». Se avisa a Ana y se propone una alternativa por si prefiere evitar la confusión con el castellano.
+- **Carpetas:**
+  - `js/base/` (script, scroll, sound, covers, ascii)
+  - `js/cel/` (sky, sky-cosmos, bg-cosmos)
+  - `js/capitols/` (visual, data-views, deck, game, portrait, echo)
+  - `documentacion/arxiu/` (documento maestro y textos v1.1, de etapas anteriores)
+  - Los documentos de la asignatura siguen en la raíz, porque el enunciado los pide en la carpeta del proyecto.
+  - README con el árbol nuevo; `depurar_css.py` lee las subcarpetas.
+- **Comprobación:** capturas de toda la página idénticas a las de antes; interacciones sin errores.
+
+---
+
 ## 2026-12-14 (16) — Web más ligera y repositorio ordenado (v6.6)
 
 - Petición de Ana: reducir el peso de la web en general y organizar el repositorio.

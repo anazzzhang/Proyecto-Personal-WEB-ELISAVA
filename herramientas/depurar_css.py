@@ -5,7 +5,7 @@
     python3 herramientas/depurar_css.py --dry-run  # només diu quant en trauria
 
 Com decideix:
-- Junta totes les paraules de index.html i js/*.js. Una classe o un id d'un selector «existeix» si hi apareix.
+- Junta totes les paraules de index.html i js/**/*.js. Una classe o un id d'un selector «existeix» si hi apareix.
   També accepta els prefixos que el JavaScript munta (p. ex. 'k-' + kind → .k-night).
 - Un selector es queda si totes les seves classes i ids existeixen (el que hi ha dins de :not() no compta).
 - Les regles del tema clar ([data-theme="light"]) es treuen: la web és sempre fosca des de la v5.
@@ -15,7 +15,7 @@ Com decideix:
 import glob, re, sys
 
 CSS = "css/style.css"
-corpus = open("index.html", encoding="utf8").read() + "\n".join(open(f, encoding="utf8").read() for f in glob.glob("js/*.js"))
+corpus = open("index.html", encoding="utf8").read() + "\n".join(open(f, encoding="utf8").read() for f in glob.glob("js/**/*.js", recursive=True))
 WORDS = set(re.findall(r"[A-Za-z_][\w-]*", corpus))
 PREFIXES = set(re.findall(r"([A-Za-z_][\w-]*-)['\"`]\s*\+", corpus)) | set(re.findall(r"([A-Za-z_][\w-]*-)\$\{", corpus))
 # classes posades per CSS o el navegador, o que només existeixen en estats: es conserven

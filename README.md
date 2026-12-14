@@ -39,29 +39,35 @@ Entre capítulos hay frases de narradora que entran con el scroll.
 ## Contenido del repositorio
 
 ```
-index.html                 la página
-css/style.css              estilos (bloques fechados por versión)
-js/                        un archivo por pieza de la web
-  script.js                barra de progreso, apariciones, notas de palabras, ?grid
-  scroll.js                titulares que se enfocan y mapa lateral del recorrido
-  sky.js                   estrellas de la portada: tarjeta, constelación y zoom
-  sky-cosmos.js            galaxia de letras de la portada
-  bg-cosmos.js             cielo de fondo de toda la web (estrellas de píxel, polvo, estrella fugaz)
-  sound.js                 música ambiente generativa, ding de las estrellas y controles de sonido
-  visual.js                pregunta (01), archivo horizontal (02) y contador del ritmo (03)
-  data-views.js            días del Wrapped (03) y canciones olvidadas (04B)
-  deck.js                  tocadiscos y colección de vinilos (04A), con Spotify Embed
-  covers.js                portadas de Spotify (oEmbed desde el navegador de quien visita)
-  ascii.js                 portadas en ASCII animado dentro de los discos
-  game.js                  juego «En quin any l’escoltava?» (05)
-  portrait.js              el retrato (06)
-  echo.js                  «El teu eco» (07); las respuestas no salen del navegador
-data/echoes-data.js        datos agregados (los genera herramientas/procesar_datos.py)
+index.html                   la página
+css/style.css                estilos (bloques fechados por versión)
+js/
+  base/                      piezas comunes a toda la web
+    script.js                barra de progreso, apariciones, notas de palabras, ?grid
+    scroll.js                titulares que se enfocan y mapa lateral del recorrido
+    sound.js                 música ambiente generativa, ding de las estrellas y controles de sonido
+    covers.js                portadas de Spotify (oEmbed desde el navegador de quien visita)
+    ascii.js                 portadas en ASCII animado dentro de los discos
+  cel/                       el cielo
+    sky.js                   estrellas de la portada: tarjeta, constelación y zoom
+    sky-cosmos.js            galaxia de letras de la portada
+    bg-cosmos.js             cielo de fondo de toda la web (estrellas de píxel, polvo, estrella fugaz)
+  capitols/                  un archivo por capítulo
+    visual.js                pregunta (01), archivo horizontal (02) y contador del ritmo (03)
+    data-views.js            días del Wrapped (03) y canciones olvidadas (04B)
+    deck.js                  tocadiscos y colección de vinilos (04A), con Spotify Embed
+    game.js                  juego «En quin any l’escoltava?» (05)
+    portrait.js              el retrato (06)
+    echo.js                  «El teu eco» (07); las respuestas no salen del navegador
+data/echoes-data.js          datos agregados (los genera herramientas/procesar_datos.py)
 herramientas/
-  procesar_datos.py        exportación de Spotify → data/echoes-data.js
-  depurar_css.py           quita de css/style.css las reglas que ya no usa la página
-documentacion/             proceso, fichas de scroll, documento maestro y textos
-SOUL.md · CONTEXT.md · INSTRUCTIONS.md · LOG.md   documentos de la asignatura
+  procesar_datos.py          exportación de Spotify → data/echoes-data.js
+  depurar_css.py             quita de css/style.css las reglas que ya no usa la página
+documentacion/
+  proceso.md                 cómo se trabaja cada scroll y quién decide
+  fichas-de-scroll.md        fichas de cada cambio
+  arxiu/                     documentos de etapas anteriores (documento maestro, textos v1.1)
+SOUL.md · CONTEXT.md · INSTRUCTIONS.md · LOG.md   documentos de la asignatura (en la raíz)
 .github/workflows/pages.yml  publicación en GitHub Pages (solo index, css, js y data)
 ```
 

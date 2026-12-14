@@ -34,7 +34,7 @@
     byPlays.length > 1 && {
       t: 'Algú que repeteix una cançó fins a gastar-la.',
       proof: `«${esc(byPlays[0].name)}» va sonar ${nf.format(byPlays[0].plays)} vegades; «${esc(byPlays[1].name)}», ${nf.format(byPlays[1].plays)}.`,
-      read: 'Quan una cosa m’arriba, l’escolto fins a saber-me’n cada respiració.',
+      read: 'Quan una cosa m’arriba, l’escolto fins que me’n sé cada respiració.',
     },
     gone.length && {
       t: 'Algú que deixa cançons enrere sense acomiadar-se’n.',

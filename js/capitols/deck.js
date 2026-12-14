@@ -167,7 +167,7 @@
     if (!fromDrag && angle >= PLAY_MIN && current < 0) { hint(); setTimeout(() => setArm(0), 260); }
   }
   function hint() {
-    now.innerHTML = '<b>PRIMER, UN DISC</b><em>ARROSSEGA’L DES DE LA CAIXA O PREM-LO</em>';
+    now.innerHTML = '<b>PRIMER, UN DISC</b><em>TRIA’N UN DE LA COL·LECCIÓ O ARROSSEGA’L AL PLAT</em>';
     crate.classList.remove('nudge'); void crate.offsetWidth; crate.classList.add('nudge');
   }
   const svgPoint = e => { const r = armSvg.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 142, y: (e.clientY - r.top) / r.height * 100 }; };
