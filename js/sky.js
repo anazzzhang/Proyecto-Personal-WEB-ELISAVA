@@ -54,7 +54,7 @@
     const hx = hash(s.name + s.artist), hy = hash(s.artist + s.name + '·');
     const x = ((col + 0.08 + hx * 0.84) / n) * 100;             // % dentro de la franja de su año
     const narrow = innerWidth < 800;                              // en móvil, las estrellas quedan por encima del título
-    const y = 6 + Math.pow(hy, 0.85) * (narrow ? 40 : 62);        // % de alto del cielo (encima del skyline)
+    const y = 6 + Math.pow(hy, 0.85) * (narrow ? 40 : 62);        // % de alto del cielo
     const age = (yN - s.year) / Math.max(1, yN - y0);            // 0 = este año, 1 = el más antiguo
     const r = (1.4 + Math.sqrt(s.hours / maxH) * 4.6) * (1 - age * 0.3);
     const kind = kindOf(s), rays = s.plays > 120 ? 12 : 8;
@@ -211,23 +211,6 @@
     size(); draw(0);
     addEventListener('resize', () => { size(); draw(0); });
     if (!reduce) { let last = 0; const loop = t => { if (t - last > 90 && sky.getBoundingClientRect().bottom > 0) { draw(t); last = t; } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
-  }
-
-  /* ------------------------------------------------ skyline con ventanas */
-  const city = document.getElementById('skyline');
-  if (city) {
-    let x = 0, html = '', k = 0;
-    while (x < 1440) {
-      const w = 34 + hash('w' + k) * 70, h = 50 + Math.pow(hash('h' + k), 1.6) * 190, top = 260 - h;
-      html += `<rect x="${x.toFixed(0)}" y="${top.toFixed(0)}" width="${(w + 1).toFixed(0)}" height="${h.toFixed(0)}"/>`;
-      if (hash('t' + k) > 0.82) html += `<rect x="${(x + w / 2 - 1).toFixed(0)}" y="${(top - 26).toFixed(0)}" width="2" height="26"/>`;
-      for (let wy = top + 10; wy < 250; wy += 11) for (let wx = x + 6; wx < x + w - 6; wx += 9) {
-        const v = hash(`${k}-${wx | 0}-${wy | 0}`);
-        if (v > 0.86) html += `<rect class="win${v > 0.975 ? ' blink' : ''}" x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="3" height="4" style="--d:${(-v * 9).toFixed(1)}s"/>`;
-      }
-      x += w; k++;
-    }
-    city.innerHTML = html;
   }
 
   /* ------------------------------------------------ el cielo sigue suavemente al cursor */

@@ -1,7 +1,10 @@
-# Exportaciones personales en bruto: nunca se suben (la web se publica desde la raíz).
+# Exportaciones personales en bruto: nunca se suben.
 *.zip
 exportaciones/
 Spotify*/
 PINTEREST*/
 instagram-*/
 .DS_Store
+
+# Carpeta temporal que monta el workflow de GitHub Pages
+_site/

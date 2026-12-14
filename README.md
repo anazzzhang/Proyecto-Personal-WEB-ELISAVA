@@ -7,11 +7,11 @@ La propuesta explora cómo los rastros que dejamos en plataformas digitales part
 
 > Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.
 
-## Estado del proyecto (2026-12-14 · v5)
+## Estado del proyecto (2026-12-14 · v6.6)
 
 **Publicada** en GitHub Pages: https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/
 
-La web es una historia que alterna scroll vertical y horizontal, hecha solo con datos reales y agregados de Spotify (desde la v4 se descartan Pinterest e Instagram). La portada es un cielo nocturno: cada estrella es una canción. Desde la v5, la web está en catalán, es minimalista (Instrument Serif/Sans, siempre de noche) y sigue una retícula de 12 columnas; añade `?grid` a la URL para verla. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
+La web es una historia que alterna scroll vertical y horizontal, hecha solo con datos reales y agregados de Spotify (desde la v4 se descartan Pinterest e Instagram). La portada es un cielo nocturno: cada estrella es una canción y entre ellas flota una galaxia hecha de letras. Desde la v5 la web está en catalán, es minimalista (Instrument Serif/Sans, siempre de noche) y sigue una retícula de 12 columnas (añade `?grid` a la URL para verla). Desde la v6 tiene un cielo de fondo en toda la página, música ambiente generada en el navegador y un «ding» en las estrellas. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
 
 ## Checklist de entrega
 
@@ -25,50 +25,59 @@ La web es una historia que alterna scroll vertical y horizontal, hecha solo con 
 
 | | Capítulo | Scroll | Qué pasa |
 |---|---|---|---|
-| — | Portada | — | Cielo nocturno sobre la ciudad: 180 estrellas = 180 canciones. Se encienden en orden; al pasar, su dato y la constelación del año; al pulsar, zoom con la portada. |
-| 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra; las portadas se desenfocan (se olvidan). |
-| 02 | El archivo | → horizontal | Cuatro paneles: «Cinco años dentro de mis cascos», Escuché, De noche, Volví. |
-| 03 | El ritmo | ↓ fijo | 72.000 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. |
-| 04 | Lo que cambió | → horizontal, ↓ | Un disco por año (con su canción y sus horas); tocadiscos con música real; canciones que se quedaron atrás. |
-| 05 | Juega | — | «¿En qué año lo escuchaba?»: 6 rondas con discos. |
-| 06 | El retrato | ↓ | «Lo que el archivo ve de mí»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
-| 07 | Y tú | ↓ | El visitante responde, genera su disco descargable y una cápsula del tiempo (.ics). |
+| — | Portada | — | Cielo nocturno: 180 estrellas = 180 canciones, y una galaxia de letras (nebulosas, galaxia espiral, cometa, Saturno, estrella) que se aparta del cursor. Al pasar por una estrella, su dato y un «ding»; al pulsar, zoom con la portada. |
+| 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra dentro de un anillo de canciones olvidadas que se borran. |
+| 02 | L’arxiu | → horizontal | Cuatro paneles: «Cinc anys dins dels meus auriculars», Escoltar, De nit, Tornar. |
+| 03 | El ritme | ↓ fijo | 72.000 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. |
+| 04 | El que va canviar | ↓ | 04A: tocadiscos con música real y la colección de vinilos (uno por año). 04B: canciones que se quedaron atrás. |
+| 05 | Joc | — | «En quin any l’escoltava?»: 6 rondas con discos. |
+| 06 | El retrat | ↓ | «El que l’arxiu veu de mi»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
+| 07 | I tu | ↓ | El visitante responde, genera su disco descargable y una cápsula del tiempo (.ics). |
 
-Entre capítulos hay frases de narradora que entran con el scroll. Todo sigue la forma del disco (sin esquinas ni símbolos).
+Entre capítulos hay frases de narradora que entran con el scroll.
 
 ## Contenido del repositorio
 
-- `index.html`, `style.css`: estructura y estilos (los bloques de `style.css` están fechados por versión).
-- `script.js`: tema claro/oscuro, notas de palabras, etiqueta de plataforma y utilidades.
-- `scroll.js`: titulares que se enfocan, números de capítulo y mapa lateral del recorrido.
-- `ascii.js`: portadas convertidas en ASCII animado dentro de discos (al pasar el cursor, la portada normal).
-- `sky.js, sky-cosmos.js, bg-cosmos.js, sound.js`: el cielo de la portada (estrellas, tarjeta, constelaciones, zoom, skyline).
-- `visual.js`: anillo de portadas, pregunta que se ilumina, archivo horizontal, contador del año, desfile de años y frases de narradora. Reparte las portadas para que no se repitan.
-- `covers.js`: portadas de Spotify (oEmbed desde el navegador de quien visita; no se guardan en el repositorio).
-- `deck.js`: tocadiscos de la Sala de escucha (Spotify Embed).
-- `data-views.js`: datos y cifras calculados para varias secciones.
-- `game.js`: mini juego «¿En qué año lo escuchaba?».
-- `portrait.js`: «Lo que el archivo ve de mí».
-- `echo.js`: «Tu eco»; las respuestas no salen del navegador del visitante.
-- `memory.js`: calendario de discos (código conservado; la sección ya no está en la página).
-- `data/echoes-data.js`: datos agregados generados por `herramientas/procesar_datos.py`.
-- `herramientas/generar_figma_svg.py`: frames SVG para Figma (de la versión de diciembre, anterior a la v3).
-- `SOUL.md`, `CONTEXT.md`, `INSTRUCTIONS.md`, `LOG.md`, `documentacion/`: proceso y fichas.
-- `.github/workflows/pages.yml`: publicación en GitHub Pages.
+```
+index.html                 la página
+css/style.css              estilos (bloques fechados por versión)
+js/                        un archivo por pieza de la web
+  script.js                barra de progreso, apariciones, notas de palabras, ?grid
+  scroll.js                titulares que se enfocan y mapa lateral del recorrido
+  sky.js                   estrellas de la portada: tarjeta, constelación y zoom
+  sky-cosmos.js            galaxia de letras de la portada
+  bg-cosmos.js             cielo de fondo de toda la web (estrellas de píxel, polvo, estrella fugaz)
+  sound.js                 música ambiente generativa, ding de las estrellas y controles de sonido
+  visual.js                pregunta (01), archivo horizontal (02) y contador del ritmo (03)
+  data-views.js            días del Wrapped (03) y canciones olvidadas (04B)
+  deck.js                  tocadiscos y colección de vinilos (04A), con Spotify Embed
+  covers.js                portadas de Spotify (oEmbed desde el navegador de quien visita)
+  ascii.js                 portadas en ASCII animado dentro de los discos
+  game.js                  juego «En quin any l’escoltava?» (05)
+  portrait.js              el retrato (06)
+  echo.js                  «El teu eco» (07); las respuestas no salen del navegador
+data/echoes-data.js        datos agregados (los genera herramientas/procesar_datos.py)
+herramientas/
+  procesar_datos.py        exportación de Spotify → data/echoes-data.js
+  depurar_css.py           quita de css/style.css las reglas que ya no usa la página
+documentacion/             proceso, fichas de scroll, documento maestro y textos
+SOUL.md · CONTEXT.md · INSTRUCTIONS.md · LOG.md   documentos de la asignatura
+.github/workflows/pages.yml  publicación en GitHub Pages (solo index, css, js y data)
+```
 
 ## Privacidad
 
-Solo se publican cifras agregadas y nombres de tableros, artistas y etiquetas. Nunca se publican mensajes, contactos, nombres de otros usuarios, ubicaciones, búsquedas, fotos ni categorías publicitarias personales. Las exportaciones en bruto no se suben (`.gitignore`).
+Solo se publican cifras agregadas y nombres de artistas, canciones, discos y etiquetas. Nunca se publican mensajes, contactos, nombres de otros usuarios, ubicaciones, búsquedas, fotos ni categorías publicitarias personales. Las exportaciones en bruto no se suben (`.gitignore`).
 
 ## Regenerar los datos
 
 ```bash
 python3 herramientas/procesar_datos.py \
   --spotify "RUTA/Spotify Extended Streaming History" \
-  --spotify-log "RUTA/Spotify Technical Log Information" \
-  --pinterest "RUTA/PINTEREST" \
-  --instagram "RUTA/instagram-anazzzhang-FECHA"
+  --spotify-log "RUTA/Spotify Technical Log Information"
 ```
+
+Después de quitar piezas de la web, `python3 herramientas/depurar_css.py --dry-run` dice cuánto CSS sobra (sin `--dry-run`, lo quita).
 
 ## Cómo seguir el proceso
 
@@ -84,7 +93,7 @@ Consulta [el proceso y las fichas de scroll](documentacion/proceso.md).
 
 ## Publicación
 
-Cada push a `main` lanza el workflow **Deploy static site to GitHub Pages**. Los archivos CSS y JS llevan `?v=` en `index.html` para evitar la caché del navegador; hay que subir la versión en cada cambio.
+Cada push a `main` lanza el workflow **Deploy static site to GitHub Pages**. Solo se publica la web (index, `css/`, `js/`, `data/`). Los archivos CSS y JS llevan `?v=` en `index.html` para evitar la caché del navegador; hay que subir la versión en cada cambio.
 
 ## Criterio de documentación
 

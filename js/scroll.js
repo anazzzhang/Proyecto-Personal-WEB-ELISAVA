@@ -10,12 +10,12 @@
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
   /* ------------------------------------------------ luz del cursor (coordenadas globales) */
-  let px = -9999, py = -9999;
+  let px = -9999, py = -9999, req = null;   // req: es defineix al bucle de scroll (pot no existir si es redueix el moviment)
   addEventListener('pointermove', e => {
     px = e.clientX; py = e.clientY;
     root.style.setProperty('--mx', px + 'px');
     root.style.setProperty('--my', py + 'px');
-    if (typeof req === 'function') req();
+    if (req) req();
   }, { passive: true });
   // La luz se calcula en coordenadas del propio elemento (los fondos «fixed» no funcionan con transform).
   const touch = matchMedia('(hover: none)').matches;
@@ -117,7 +117,7 @@
   });
 
   /* ------------------------------------------------ bucle de scroll */
-  let lastY = scrollY, vel = 0, raf = 0, req;
+  let lastY = scrollY, vel = 0, raf = 0;
   const visible = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)), { rootMargin: '20% 0px 20% 0px' });
   headData.forEach(d => io.observe(d.h)); bands.forEach(b => io.observe(b)); ghosts.forEach(o => io.observe(o.sec));

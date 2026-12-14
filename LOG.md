@@ -1,3 +1,30 @@
+## 2026-12-14 (16) — Web más ligera y repositorio ordenado (v6.6)
+
+- Petición de Ana: reducir el peso de la web en general y organizar el repositorio.
+- **Peso de lo que carga la página: 473 KB → 299 KB (−37 %).** Comprimido con gzip, como lo sirve GitHub, son unos 85 KB.
+  - `style.css`: 167 KB → 103 KB. La nueva herramienta `herramientas/depurar_css.py` ha quitado 741 reglas y 877 selectores de piezas que ya no existen (Pinterest, Instagram, tema claro, vúmetro, desfile de discos, calendario, peces…) y las animaciones que nadie usaba.
+  - `data/echoes-data.js`: 122 KB → 54 KB. El generador ya no escribe los datos de las vistas retiradas (calendario, río de artistas, mapa de calor, daylists, curva horaria) y guarda el JSON compacto. Los datos que sí se usan son idénticos (comprobado campo a campo). El calendario servía también para buscar portadas de los artistas del archivo (02); ahora hay una lista pequeña propia, `artistCovers`, con 3 discos de cada uno de los 10 artistas más escuchados.
+  - JavaScript: 164 KB → 122 KB.
+    - Fuera `memory.js` (calendario y ruleta, sin sección en la página).
+    - De `data-views.js` fuera el río, la tira de años, el mapa de calor, las daylists y el tooltip; quedan solo los días del Wrapped y las canciones olvidadas.
+    - De `visual.js` fuera el anillo de portadas y el desfile.
+    - De `deck.js` fuera el vúmetro y el disco de la portada antigua.
+    - De `script.js` fuera el tema claro y la etiqueta de plataforma.
+    - De `sky.js` fuera el skyline.
+    - De `game.js` fuera los tableros de Pinterest.
+- **Error corregido:** con «reducir movimiento» activado en el sistema, cada movimiento del ratón daba un error de JavaScript (`scroll.js`, variable `req`).
+- **Repositorio ordenado:**
+  - `css/style.css` y `js/` (un archivo por pieza).
+  - `index.html`, `data/`, `herramientas/` y `documentacion/` se quedan como estaban.
+  - Los documentos de la asignatura (SOUL, CONTEXT, INSTRUCTIONS, LOG) siguen en la raíz.
+  - Fuera `herramientas/generar_figma_svg.py`: ya no funcionaba desde la v4 porque necesitaba Pinterest e Instagram, y queda en el historial.
+  - `procesar_datos.py` sin el código de Pinterest e Instagram.
+- **Publicación:** el workflow publica solo la web (index, css, js, data). La documentación y las herramientas siguen en el repositorio pero ya no se suben a GitHub Pages.
+- README actualizado: estructura de la web y árbol del repositorio.
+- **Comprobación:** capturas de toda la página (escritorio y móvil) antes y después: idénticas píxel a píxel. Interacciones (tarjeta y zoom de estrella, juego, tocadiscos y colección, canciones olvidadas, eco, retrato) sin errores. La única diferencia en el juego es qué disco sale primero (es aleatorio).
+
+---
+
 ## 2026-12-14 (15) — Colección más clara y menos repeticiones (v6.5)
 
 - Ana: la colección no se veía bien y pidió reducir las cosas repetitivas.

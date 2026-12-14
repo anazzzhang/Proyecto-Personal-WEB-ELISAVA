@@ -22,10 +22,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      # Només es publica la web (index, css, js, dades); la documentació i les eines queden al repositori.
+      - name: Build site folder
+        run: |
+          mkdir -p _site
+          cp -r index.html css js data _site/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     environment:

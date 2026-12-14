@@ -1,9 +1,8 @@
-/* Capa visual — ECHOES OF WHO I WAS (v2.0)
-   1. Anillo de portadas en la portada: gira con el scroll (y muy despacio solo).
-   2. Archivo tipográfico (02): filas de nombres reales con portadas que se deslizan con el scroll.
-   3. Desfile de discos (04A): un disco por año que pasa y gira mientras bajas; al pulsarlo va al tocadiscos.
-   Portadas: Spotify oEmbed desde el navegador (covers.js). Pinterest e Instagram no exportan imágenes,
-   así que aparecen solo como tipografía. */
+/* Capa visual — ECHOES OF WHO I WAS
+   · Archivo horizontal (02): artistas, noche y BTS, con portadas que entran escalonadas con el scroll.
+   · Pregunta (01): se ilumina palabra a palabra; anillo de canciones olvidadas.
+   · Ritme (03): los minutos del año se cuentan con el scroll.
+   Portadas: Spotify oEmbed desde el navegador de quien visita (covers.js). */
 (() => {
   const D = window.ECHOES_DATA, C = window.EchoesCovers;
   if (!D) return;
@@ -14,26 +13,14 @@
   /* ---------- reserva de portadas: un elemento por álbum distinto */
   const pool = new Map();
   const add = a => { if (a && a.uri && a.album && !pool.has(a.album)) pool.set(a.album, a); };
-  (sp.wheel || []).forEach(add); (sp.albums || []).forEach(add);
-  Object.values(sp.calendar || {}).forEach(m => Object.values(m).forEach(add));
+  (sp.wheel || []).forEach(add); (sp.albums || []).forEach(add); (sp.artistCovers || []).forEach(add);
   const covers = [...pool.values()];
 
   /* reparto sin repetir: cada portada se usa una sola vez en la página; primero un álbum por artista;
      el orden cambia en cada visita para que no siempre salgan los mismos */
   const used = new Set();
   const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
-  const take = n => {
-    const free = shuffle(covers.filter(a => !used.has(a.album))), out = [], artists = new Set();
-    for (const a of free) { if (out.length >= n) break; if (artists.has(a.artist)) continue; artists.add(a.artist); out.push(a); used.add(a.album); }
-    for (const a of free) { if (out.length >= n) break; if (!used.has(a.album)) { out.push(a); used.add(a.album); } }
-    return out;
-  };
-  window.EchoesPick = take;
-  // los discos del desfile (uno por año) quedan reservados para el desfile
-  const seenY = new Set();
-  const yearRecs = (window.EchoesDeck && window.EchoesDeck.records) || sp.albums.filter(a => !seenY.has(a.year) && seenY.add(a.year));
-  yearRecs.forEach(r => used.add(r.album));
-  // una portada propia para cada artista del archivo tipográfico (se reserva antes que el anillo)
+  // una portada propia para cada artista del archivo horizontal
   const artistPick = {};
   sp.allTime.slice(0, 10).forEach(t => {
     const mine = shuffle(covers.filter(c => c.artist === t.name || (c.artist && c.artist.includes(t.name))));
@@ -44,46 +31,9 @@
 
   /* tareas por fotograma compartidas */
   const tasks = [];
-  let ticking = false, t0 = performance.now();
+
   const frame = t => { tasks.forEach(f => f(t)); requestAnimationFrame(frame); };
   if (!reduce) requestAnimationFrame(frame);
-  const scrollY = () => window.scrollY;
-
-  /* =============================================================== 1. anillo */
-  const ring = document.getElementById('cover-ring');
-  if (ring && covers.length) {
-    const N = Math.min(18, covers.length - used.size);
-    const tiles = take(N).map(a => {
-      const t = document.createElement('span');
-      t.className = 'cr-tile';
-      paint(t, a);
-      ring.appendChild(t);
-      return t;
-    });
-    const hero = ring.closest('.hero');
-    let lastT = 0;
-    const draw = time => {
-      lastT = time || lastT;
-      const W = ring.clientWidth || 600;
-      // hp: cuánto has bajado por la portada (0 arriba, 1 al salir). El anillo se abre, sube y gira más deprisa.
-      const hp = hero ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight))) : 0;
-      const R = W * 0.5 * (1 + hp * 0.9), P = W * 2.4, tilt = -0.55 + hp * 0.4;
-      const base = lastT * 0.00006 + scrollY() * 0.004;
-      ring.style.transform = `translateY(${(-hp * 140).toFixed(1)}px)`;
-      tiles.forEach((t, i) => {
-        const th = base + i * (Math.PI * 2 / N);
-        const x = R * Math.cos(th), y = R * Math.sin(th) * 0.92;
-        const xr = x * Math.cos(tilt), z = x * Math.sin(tilt);
-        const s = P / (P - z);
-        const spin = (scrollY() * 0.6 + lastT * 0.012 + i * 37) % 360;   // cada disco gira sobre sí mismo
-        t.style.transform = `translate(-50%,-50%) translate(${(xr * s).toFixed(1)}px,${(y * s).toFixed(1)}px) scale(${s.toFixed(3)}) rotateY(${(tilt * 57).toFixed(0)}deg) rotate(${spin.toFixed(1)}deg)`;
-        t.style.zIndex = z > 0 ? 3 : 1;
-        t.style.opacity = ((0.55 + 0.45 * ((z / R) + 1) / 2) * (1 - hp * 0.5)).toFixed(2);
-      });
-    };
-    draw(0);
-    if (!reduce) tasks.push(draw);
-  }
 
   /* =============================================================== 2b. archivo horizontal (v2.9)
      Al bajar, la pista avanza hacia la derecha: intro → Escuché → Guardé → Miré.
@@ -157,52 +107,6 @@
     move(); if (!reduce) tasks.push(move);
   }
 
-  /* =============================================================== 3. desfile de discos */
-  const parade = document.getElementById('parade'), track = document.getElementById('pd-track'), yearEl = document.getElementById('pd-year');
-  if (parade && track) {
-    const recs = yearRecs;
-    const yInfo = Object.fromEntries(sp.years.map(y => [y.year, y]));
-    const dots = (n, cls) => `<span class="pd-dots ${cls}">${'<i></i>'.repeat(Math.max(1, Math.min(48, n)))}</span>`;
-    const discs = recs.map((r, i) => {
-      const Y = yInfo[r.year] || {};
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'pd-item';
-      b.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Posa’l al tocadiscos.`);
-      b.innerHTML = `<span class="pd-disc"><span class="pd-art"></span><span class="pd-shine"></span><span class="pd-hole"></span></span>
-        <span class="pd-side">
-          <span class="pd-l"><i>EL DISC</i><b>${esc(r.album)}</b><em>${esc(r.artist)}</em></span>
-          <span class="pd-l"><i>LA CANÇÓ DE L’ANY</i><b>${Y.topTrack ? esc(Y.topTrack.name) : '—'}</b><em>${Y.topTrack ? esc(Y.topTrack.artist) : ''}</em></span>
-          <span class="pd-l"><i>HORES DE MÚSICA</i><b>${(Y.hours || 0).toLocaleString('ca-ES')} h</b>${dots(Math.round((Y.hours || 0) / 25), 'pin')}</span>
-        </span>`;
-      (window.EchoesAscii ? EchoesAscii.attach : paint)(b.querySelector('.pd-art'), r);
-      b.addEventListener('click', () => {
-        document.getElementById('listening')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        setTimeout(() => window.EchoesDeck && window.EchoesDeck.load(i), reduce ? 0 : 700);
-      });
-      track.appendChild(b);
-      return b;
-    });
-    let lastYear = null;
-    const move = () => {
-      const r = parade.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      const w0 = discs[0].offsetWidth, wl = discs[discs.length - 1].offsetWidth;
-      const start = (innerWidth - w0) / 2, span = track.scrollWidth - w0 / 2 - wl / 2;
-      track.style.transform = `translate3d(${(start - p * span).toFixed(1)}px,0,0)`;
-      const mid = innerWidth / 2;
-      let best = null, bd = 1e9;
-      discs.forEach((d, i) => {
-        const dr = d.getBoundingClientRect(), c = dr.left + dr.width / 2, dist = (c - mid) / innerWidth;
-        d.querySelector('.pd-disc').style.transform = `rotate(${(p * 540 + i * 40).toFixed(1)}deg) rotateY(${(dist * -38).toFixed(1)}deg)`;
-        d.style.setProperty('--near', Math.max(0, 1 - Math.abs(dist) * 2.2).toFixed(2));
-        if (Math.abs(dist) < bd) { bd = Math.abs(dist); best = recs[i]; }
-      });
-      if (best && best.year !== lastYear && yearEl) { lastYear = best.year; yearEl.textContent = best.year; }
-    };
-    move();
-    if (!reduce) tasks.push(move); else parade.classList.add('static');
-  }
 })();
 
 /* =============================================================== 4. scroll que manda (v2.1) */
@@ -214,7 +118,7 @@
   const tick = () => { loop.forEach(f => f()); requestAnimationFrame(tick); };
 
   /* 01 · la pregunta se ilumina palabra a palabra; las portadas se alejan y se desenfocan (se olvidan) */
-  const stage = document.getElementById('sq-stage'), text = document.getElementById('sq-text'), box = document.getElementById('sq-covers');
+  const stage = document.getElementById('sq-stage'), text = document.getElementById('sq-text');
   if (stage && text) {
     const words = [];
     const walk = node => [...node.childNodes].forEach(n => {
@@ -225,24 +129,11 @@
       } else walk(n);
     });
     walk(text);
-    const list = [];  // v5.6: en lugar de portadas sueltas, el anillo de canciones olvidadas (sq-ring)
-    const spots = [[8, 14], [80, 10], [16, 72], [86, 66], [44, 6], [62, 82], [4, 42], [92, 38], [30, 88], [70, 30]];
-    const tiles = box ? list.slice(0, spots.length).map((a, i) => {
-      const t = document.createElement('span'); t.className = 'sq-tile';
-      t.style.left = spots[i][0] + '%'; t.style.top = spots[i][1] + '%';
-      box.appendChild(t); if (window.EchoesAscii) EchoesAscii.attach(t, a); else if (C) C.paint(t, a); return t;
-    }) : [];
     const draw = () => {
       const r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const p = prog(stage);
       const lit = p * 1.25 * words.length;
       words.forEach((w, i) => w.style.opacity = Math.min(1, Math.max(0.1, lit - i)).toFixed(2));
-      tiles.forEach((t, i) => {
-        const [x, y] = spots[i], dx = (x - 50) / 50, dy = (y - 50) / 50;
-        t.style.transform = `translate(-50%,-50%) translate(${(dx * p * 30).toFixed(1)}vw,${(dy * p * 24).toFixed(1)}vh) scale(${(1 - p * .35).toFixed(3)}) rotate(${((i % 2 ? 1 : -1) * p * 14).toFixed(1)}deg)`;
-        t.style.filter = `blur(${(p * 14).toFixed(1)}px) grayscale(${p.toFixed(2)})`;
-        t.style.opacity = (1 - p * 0.75).toFixed(2);
-      });
     };
     draw(); if (reduce) words.forEach(w => w.style.opacity = 1); else loop.push(draw);
 

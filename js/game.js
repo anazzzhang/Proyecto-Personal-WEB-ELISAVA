@@ -21,9 +21,6 @@
   (sp.albums || []).forEach(a => add(a, a.year));
   (sp.wheel || []).forEach(a => a.peakMonth && add(a, +a.peakMonth.slice(0, 4)));
   const all = [...bank.values()].map(q => ({ ...q, type: 'album' }));
-  // tableros de Pinterest con nombre: ¿en qué año lo abrí?
-  const boards = ((D.pinterest && D.pinterest.boards) || []).filter(b => !b.numbered && b.pins >= 15 && years.includes(+b.first.slice(0, 4)))
-    .map(b => ({ type: 'board', b, ys: new Set([+b.first.slice(0, 4)]) }));
   if (all.length < 4) return;
 
   const title = $('juego-title'), disc = $('gm-disc'), art = $('gm-art'), yearsBox = $('gm-years'), fb = $('gm-fb'), next = $('gm-next'), dots = $('gm-dots'), roundEl = $('gm-round'), flash = $('gm-flash');
@@ -38,10 +35,9 @@
   let deck = [], round = 0, score = 0, locked = false, results = [];
   const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
   function pickDeck() {
-    const nB = Math.min(2, boards.length), nA = ROUNDS - nB, out = [], artists = new Set();
+    const nA = ROUNDS, out = [], artists = new Set();
     for (const q of shuffle([...all])) { if (out.length >= nA) break; if (artists.has(q.a.artist)) continue; artists.add(q.a.artist); out.push(q); }
     for (const q of all) { if (out.length >= nA) break; if (!out.includes(q)) out.push(q); }
-    out.push(...shuffle([...boards]).slice(0, nB));
     return shuffle(out);
   }
   function paintDots() {
@@ -55,14 +51,12 @@
     locked = false;
     const q = deck[round];
     roundEl.textContent = `RONDA ${round + 1} / ${ROUNDS}`;
-    title.innerHTML = q.type === 'board' ? 'En quin any<br><em>vaig obrir aquest tauler?</em>' : 'En quin any<br><em>l’escoltava?</em>';
-    disc.classList.toggle('is-board', q.type === 'board');
+    title.innerHTML = 'En quin any<br><em>l’escoltava?</em>';
     fb.innerHTML = ''; next.hidden = true;
     btns.forEach(b => { b.disabled = false; b.className = 'gm-y'; });
     disc.classList.remove('in', 'hit', 'miss'); void disc.offsetWidth; disc.classList.add('in');
     art.innerHTML = '';
-    if (q.type === 'board') art.innerHTML = `<span class="gm-board"><i>TABLERO</i><b>${esc(q.b.name)}</b><em>${q.b.pins} pines</em></span>`;
-    else if (window.EchoesAscii) EchoesAscii.attach(art, q.a); else if (C) C.paint(art, q.a); else art.textContent = q.a.album;
+    if (window.EchoesAscii) EchoesAscii.attach(art, q.a); else if (C) C.paint(art, q.a); else art.textContent = q.a.album;
     paintDots();
   }
   function answer(y, b) {
@@ -74,7 +68,7 @@
     disc.classList.add(ok ? 'hit' : 'miss');
     flash.classList.remove('go'); void flash.offsetWidth; if (ok) flash.classList.add('go');
     const when = [...q.ys].sort().join(' i el ');
-    fb.innerHTML = `<b>${ok ? 'Sí.' : `Era el ${when}.`}</b> ` + (q.type === 'board' ? `Tablero «${esc(q.b.name)}» · Pinterest` : `«${esc(q.a.album)}» · ${esc(q.a.artist)}`);
+    fb.innerHTML = `<b>${ok ? 'Sí.' : `Era el ${when}.`}</b> ` + `«${esc(q.a.album)}» · ${esc(q.a.artist)}`;
     paintDots();
     next.hidden = false;
     next.textContent = round === ROUNDS - 1 ? 'MIRA EL RESULTAT →' : 'SEGÜENT →';

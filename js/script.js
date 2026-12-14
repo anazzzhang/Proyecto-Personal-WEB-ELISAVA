@@ -1,29 +1,5 @@
-const root = document.documentElement;
 document.documentElement.dataset.theme = 'dark'; // v5: la web es siempre de noche (sin selector de tema)
-const themeToggle = document.querySelector('#theme-toggle');
-const themeLabel = themeToggle?.querySelector('.theme-label');
-const themeIcon = themeToggle?.querySelector('.theme-icon');
 const progress = document.querySelector('#progress');
-
-function applyTheme(theme) {
-  root.dataset.theme = theme;
-  const dark = theme === 'dark';
-  themeToggle?.setAttribute('aria-pressed', String(dark));
-  themeToggle?.setAttribute('aria-label', dark ? 'Activar modo claro' : 'Activar modo oscuro');
-  if (themeLabel) themeLabel.textContent = dark ? 'MODO CLARO' : 'MODO OSCURO';
-  if (themeIcon) themeIcon.textContent = dark ? '☼' : '◐';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111111' : '#f4f4f1');
-}
-
-let savedTheme = null;
-try { savedTheme = localStorage.getItem('echoes-theme'); } catch {}
-applyTheme('dark');
-
-themeToggle?.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-  try { localStorage.setItem('echoes-theme', next); } catch {}
-});
 
 function updateReadingProgress() {
   if (!progress) return;
@@ -196,46 +172,6 @@ if (cursorLight && finePointer && !reduceMotion) {
     document.body.classList.add('cursor-active');
   });
 }
-
-/* v1.6 · Etiqueta fija con la plataforma del capítulo que se está recorriendo */
-(() => {
-  const secs = [...document.querySelectorAll('.blk[data-plat]')];
-  if (!secs.length) return;
-  const info = { spotify: ['', 'SPOTIFY'], pinterest: ['', 'PINTEREST'], instagram: ['', 'INSTAGRAM'] };
-  const tag = document.createElement('div');
-  tag.className = 'plat-tag'; tag.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(tag);
-  let cur = null;
-  const update = () => {
-    const mid = innerHeight * .5;
-    const sec = secs.find(s => { const r = s.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
-    const show = !!sec;
-    if (sec && sec !== cur) { cur = sec; const [sym, name] = info[sec.dataset.plat] || ['', '']; tag.innerHTML = `<span>${name}</span>`; }
-    tag.classList.toggle('show', show);
-  };
-  addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  addEventListener('resize', update); update();
-})();
-
-/* v1.7 · Hilo entre capítulos: al final de cada uno, una línea que se dibuja y lleva al siguiente */
-(() => {
-  const chapters = [...document.querySelectorAll('section[id]')].filter(s => s.querySelector(':scope > .section-top'));
-  const symbols = {};
-  if (true) return; // v2.9: sustituidos por las frases de narradora (.story-line)
-  chapters.forEach((sec, i) => {
-    const next = chapters[i + 1];
-    if (!next) return;
-    const [num, ...rest] = next.querySelector('.section-top span').textContent.split('/');
-    const a = document.createElement('a');
-    a.className = 'next-ch'; a.href = '#' + next.id;
-    a.innerHTML = `<span class="nc-line" aria-hidden="true"></span><span class="nc-k">SIGUE</span><span class="nc-t"><b>${num.trim()}</b> ${rest.join('/').trim()}</span><span class="nc-arrow" aria-hidden="true">↓</span>`;
-    sec.appendChild(a);
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { a.classList.add('drawn'); io.disconnect(); } }), { threshold: .6 });
-      io.observe(a);
-    } else a.classList.add('drawn');
-  });
-})();
 
 /* v5 · ?grid en la URL muestra la retícula de 12 columnas (para documentar el proceso) */
 if (/[?&]grid\b/.test(location.search)) {

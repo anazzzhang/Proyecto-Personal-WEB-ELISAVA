@@ -18,8 +18,8 @@ El concepto, la estructura provisional y el estado actual están descritos en [C
 | `LOG.md` | Historial cronológico de sesiones |
 | `documentacion/fichas-de-scroll.md` | Loop de diseño y construcción de cada scroll |
 | `index.html` | Estructura y contenido semántico |
-| `style.css` | Sistema visual, composición y responsive |
-| `script.js` | Interacciones y comportamiento |
+| `css/style.css` | Sistema visual, composición y responsive |
+| `js/` | Interacciones y comportamiento (un archivo por pieza) |
 | `.github/workflows/pages.yml` | Publicación mediante GitHub Pages |
 
 ## 3. Responsabilidades: quién decide y quién verifica

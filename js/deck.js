@@ -18,7 +18,6 @@
   const platter = $('platter'), spin = $('tt-spin'), strobe = $('tt-strobe'), crate = $('crate');
   const arm = $('tonearm'), armSvg = arm.ownerSVGElement, now = $('deck-now');
   const startBtn = $('tt-start'), pitch = $('tt-pitch'), pitchV = $('tt-pitch-v'), soundBtn = $('deck-sound');
-  const needle = $('vu-needle'), peak = $('vu-peak'), heroRec = $('hero-record');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nf1 = new Intl.NumberFormat('ca-ES', { maximumFractionDigits: 1 });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,17 +25,6 @@
   const seen = new Set();
   const records = D.spotify.albums.filter(a => !seen.has(a.year) && seen.add(a.year));
   window.EchoesDeck = { records, load: i => load(i) };
-
-  /* ---------------------------------------------------------- vúmetro: marcas */
-  const ticks = $('vu-ticks');
-  if (ticks) for (let i = 0; i <= 10; i++) {
-    const a = (-60 + i * 12) * Math.PI / 180, r1 = 80, r2 = i % 5 === 0 ? 68 : 73;
-    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    l.setAttribute('x1', 100 + r1 * Math.sin(a)); l.setAttribute('y1', 104 - r1 * Math.cos(a));
-    l.setAttribute('x2', 100 + r2 * Math.sin(a)); l.setAttribute('y2', 104 - r2 * Math.cos(a));
-    if (i >= 8) l.setAttribute('class', 'hot');
-    ticks.appendChild(l);
-  }
 
   /* ---------------------------------------------------------- disco del plato */
   const vinyl = document.createElement('div');
@@ -172,7 +160,6 @@
       arm.setAttribute('aria-pressed', String(playing));
       startBtn.setAttribute('aria-pressed', String(playing));
       deck.classList.toggle('is-playing', playing);
-      heroRec && heroRec.classList.toggle('is-playing', playing);
       playing ? startSound() : stopSound();
       playing ? spotifyPlay() : spotifyPause();
       describe();
@@ -210,7 +197,7 @@
   pitch.addEventListener('dblclick', () => { pitch.value = 0; pitch.dispatchEvent(new Event('input')); });
 
   /* ---------------------------------------------------------- giro, estroboscopio y vúmetro */
-  let rot = 0, omega = 0, strobeRot = 0, last = performance.now(), vu = 0, vuT = 0, heroRot = 0, vuCur = 0;
+  let rot = 0, omega = 0, strobeRot = 0, last = performance.now(), vu = 0, vuT = 0, vuCur = 0;
   const RPM_DEG = 200; // 33⅓ rpm = 200 grados por segundo
   (function tick(t) {
     const dt = Math.min(.05, (t - last) / 1000); last = t;
@@ -223,27 +210,15 @@
     const drift = playing ? (omega - RPM_DEG) * 0.35 : omega;
     strobeRot = (strobeRot + drift * dt) % 360;
     strobe.style.transform = `rotate(${strobeRot}deg)`;
-    // Vúmetro con la inercia de un medidor analógico
+    // nivell simulat (amb inèrcia) que fa brillar el disc de la col·lecció que sona
     vuT -= dt;
     if (vuT <= 0) { vuT = .08 + Math.random() * .12; vu = playing ? .45 + Math.random() * .5 : 0; }
     vuCur += (vu - vuCur) * Math.min(1, dt * (playing ? 9 : 3));
-    if (needle) needle.setAttribute('transform', `rotate(${-60 + vuCur * 120} 100 104)`);
-    if (peak) peak.classList.toggle('on', vuCur > .86);
     // v6.3: la col·lecció «respira» amb la música: el disc que sona brilla
     if (crate) crate.style.setProperty('--vu', vuCur.toFixed(3));
     // Disco gigante de la portada
-    if (heroRec && !reduce) { heroRot = (heroRot + (playing ? 60 : 5) * dt) % 360; heroRec.style.setProperty('--hr', heroRot + 'deg'); }
     requestAnimationFrame(tick);
   })(last);
-
-  /* ---------------------------------------------------------- reflejo del disco de la portada */
-  if (heroRec) {
-    heroRec.addEventListener('pointermove', e => {
-      const r = heroRec.querySelector('.hr-disc').getBoundingClientRect();
-      const a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
-      heroRec.style.setProperty('--sheen', a + 'deg');
-    });
-  }
 
   /* ---------------------------------------------------------- crujido sintetizado */
   let ctx, src, gain, soundOn = true;
@@ -326,7 +301,6 @@
     preIo.observe(listen);
   }
   ['pointerenter', 'focusin', 'touchstart'].forEach(ev => deck.addEventListener(ev, requestApi, { once: true, passive: true }));
-  heroRec && heroRec.addEventListener('click', requestApi);
 
   function spotifyLoad(r) {
     if (!ctrl || !r.uri || r.uri === ctrlUri) return;
