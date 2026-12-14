@@ -1718,3 +1718,10 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .ascii-on>img{border-radius:50%}
 .pd-art,.gm-art,.sz-art{border-radius:50%;overflow:hidden}
 .hs-artist{cursor:default}
+
+/* v5.6 · 01: anillo de canciones olvidadas + luz detrás de la pregunta */
+.sq-ring{position:absolute;left:50%;top:50%;width:min(92vh,88vw);height:min(92vh,88vw);transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.sq-glow{position:absolute;left:50%;top:50%;width:min(80vh,80vw);height:min(80vh,80vw);transform:translate(-50%,-50%);border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(235,230,218,.10) 0%,rgba(235,230,218,.04) 35%,transparent 68%);opacity:.25}
+.sq-text{position:relative;z-index:2}
+@media(max-width:800px){.sq-ring{width:118vw;height:118vw}}

@@ -225,7 +225,7 @@
       } else walk(n);
     });
     walk(text);
-    const list = window.EchoesPick ? window.EchoesPick(10) : [];
+    const list = [];  // v5.6: en lugar de portadas sueltas, el anillo de canciones olvidadas (sq-ring)
     const spots = [[8, 14], [80, 10], [16, 72], [86, 66], [44, 6], [62, 82], [4, 42], [92, 38], [30, 88], [70, 30]];
     const tiles = box ? list.slice(0, spots.length).map((a, i) => {
       const t = document.createElement('span'); t.className = 'sq-tile';
@@ -245,6 +245,53 @@
       });
     };
     draw(); if (reduce) words.forEach(w => w.style.opacity = 1); else loop.push(draw);
+
+    /* anillo de canciones olvidadas: gira con el scroll y sus letras se van borrando hasta quedar en puntos */
+    const ring = document.getElementById('sq-ring'), glow = document.getElementById('sq-glow');
+    const gone = (D && D.spotify.forgotten) || [];
+    if (ring && gone.length) {
+      const fecha = iso => iso.split('-').reverse().join('.');
+      const outer = (gone.map(g => g.name.toUpperCase()).join('   ·   ') + '   ·   ').split('');
+      const inner = (gone.map(g => `${g.artist.toUpperCase()}  ${g.last.slice(0, 4)}`).join('    ·    ') + '    ·    ').split('');
+      const rnd = n => Array.from({ length: n }, (_, i) => { const x = Math.sin(i * 12.9898 + n) * 43758.5453; return x - Math.floor(x); });
+      const thO = rnd(outer.length), thI = rnd(inner.length);
+      const ctx = ring.getContext('2d');
+      const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#ebe6da';
+      let t0 = performance.now();
+      const paintRing = () => {
+        const r0 = stage.getBoundingClientRect(); if (r0.bottom < 0 || r0.top > innerHeight) return;
+        const p = prog(stage), dpr = Math.min(2, devicePixelRatio || 1);
+        const S = Math.round(ring.clientWidth * dpr);
+        if (ring.width !== S) { ring.width = ring.height = S; }
+        ctx.clearRect(0, 0, S, S);
+        const c = S / 2, t = (performance.now() - t0) / 1000;
+        const beam = (t * 0.35 + p * 2) % (Math.PI * 2);           // destello que recorre el anillo
+        const ringOf = (chars, th, R, size, rot, alpha) => {
+          ctx.font = `${size * dpr}px "DM Mono", ui-monospace, monospace`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          const step = (Math.PI * 2) / chars.length;
+          chars.forEach((ch, i) => {
+            const a = i * step + rot;
+            const forgot = p * 1.15 > th[i] * 0.95 + 0.05;           // con el scroll, cada letra se olvida
+            const shown = forgot ? (ch === ' ' ? ' ' : '·') : ch;
+            if (shown === ' ') return;
+            let d = Math.abs(((a - beam) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+            const lit = Math.max(0, 1 - d / 0.5);
+            ctx.globalAlpha = (forgot ? 0.22 : alpha) + lit * 0.6;
+            ctx.fillStyle = INK;
+            ctx.save(); ctx.translate(c + Math.cos(a) * R, c + Math.sin(a) * R); ctx.rotate(a + Math.PI / 2);
+            ctx.fillText(shown, 0, 0); ctx.restore();
+          });
+        };
+        ringOf(outer, thO, S * 0.47, Math.max(10, ring.clientWidth / 64), -Math.PI / 2 + p * 1.4 + t * 0.03, 0.75);
+        ringOf(inner, thI, S * 0.40, Math.max(8, ring.clientWidth / 84), -Math.PI / 2 - p * 1.0 - t * 0.02, 0.38);
+        ctx.globalAlpha = 1;
+        if (glow) glow.style.opacity = (0.25 + p * 0.75).toFixed(3);
+      };
+      paintRing();
+      if (!reduce) loop.push(paintRing);
+      addEventListener('resize', paintRing);
+    }
   }
 
   /* 03A · los 72.000 minutos se cuentan y los días se encienden al ritmo del scroll */

@@ -1,3 +1,14 @@
+## 2026-12-14 (6) — 01: anillo de canciones olvidadas (v5.6)
+
+- Petición de Ana: poner algún elemento en la sección de la pregunta (textura, iluminación…).
+- **Anillo de canciones olvidadas** (canvas, `visual.js`), alrededor de la pregunta. El anillo exterior lleva los nombres de las 12 canciones que dejé de escuchar; el interior, más tenue, el artista y el año de la última escucha. Los dos giran en sentidos opuestos, un poco solos y más con el scroll.
+- **El olvido:** a medida que bajas y la pregunta se ilumina palabra a palabra, cada letra de los anillos se convierte en un punto (·), en orden aleatorio, hasta que solo queda un círculo de puntos. Las canciones se olvidan mientras la pregunta aparece.
+- **Luz:** un destello recorre el anillo como un faro y un brillo muy suave crece detrás del texto con el scroll.
+- Se quitan las portadas sueltas que se desenfocaban (el anillo cuenta lo mismo con menos ruido).
+- Corrección: el mapa lateral decía «RECORRIDO»; ahora dice «RECORREGUT».
+
+---
+
 ## 2026-12-14 (5) — Estrellas que se encienden y se apagan · discos en ASCII (v5.5)
 
 - Petición de Ana: en la portada, estrellas más pequeñas que se iluminen, con fade in y fade out y tamaños distintos; discos más limpios o futuristas; jugar con ASCII art que se mueva y que, al pasar el cursor, se vea la imagen normal.
