@@ -11,6 +11,27 @@ window.addEventListener('scroll', updateReadingProgress, { passive: true });
 window.addEventListener('resize', updateReadingProgress);
 updateReadingProgress();
 
+/* v6.8 · Capçalera màgica: s'amaga quan baixes i torna quan puges (o quan arribes a dalt).
+   No s'amaga si hi ha el focus a dins (navegació amb teclat). */
+(() => {
+  const hdr = document.querySelector('.site-header');
+  if (!hdr) return;
+  let lastY = scrollY, acc = 0, ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = scrollY, dy = y - lastY; lastY = y;
+    // s'acumula el desplaçament en una direcció perquè un petit tremolor no la faci parpellejar
+    acc = (Math.sign(dy) === Math.sign(acc) ? acc : 0) + dy;
+    const keep = y < 90 || hdr.contains(document.activeElement);
+    if (keep || acc < -24) hdr.classList.remove('hdr-hidden');
+    else if (acc > 36) hdr.classList.add('hdr-hidden');
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  hdr.addEventListener('focusin', () => hdr.classList.remove('hdr-hidden'));
+  // a dalt de tot de la pantalla, si el ratolí s'hi acosta, la capçalera torna
+  addEventListener('pointermove', e => { if (e.clientY < 24 && e.pointerType === 'mouse') hdr.classList.remove('hdr-hidden'); }, { passive: true });
+})();
+
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {

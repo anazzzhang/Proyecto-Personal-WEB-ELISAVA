@@ -1,3 +1,13 @@
+## 2026-12-14 (18) — Cabecera mágica (v6.8)
+
+- Petición de Ana: un «magic header» que desaparezca al hacer scroll hacia abajo.
+- `js/base/script.js`: la cabecera se esconde hacia arriba al bajar y vuelve al subir. Para que un temblor del scroll no la haga parpadear, cuenta el desplazamiento acumulado: unos 36 px bajando para esconderse y 24 px subiendo para volver.
+- Siempre visible arriba del todo (primeros 90 px) y cuando tiene el foco del teclado. Con el ratón, vuelve también al acercarlo al borde superior de la pantalla.
+- La indicación de sonido se esconde con la cabecera. Con «reducir movimiento» aparece y desaparece sin animación.
+- Comprobado: baja → escondida; sube → visible; ratón arriba → visible; arriba del todo → visible. Sin errores.
+
+---
+
 ## 2026-12-14 (17) — Revisión del catalán y carpetas (v6.7)
 
 - Ana pidió cuidado con los errores de traducción (cita «Quina cançó posaves per ser algú que encara no eres?») y crear carpetas para ordenar bien el repositorio.

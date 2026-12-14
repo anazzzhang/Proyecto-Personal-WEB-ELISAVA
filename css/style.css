@@ -1324,3 +1324,9 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .stack .sleeve:hover .sl-vinyl,.stack .sleeve:focus-visible .sl-vinyl{transform:perspective(1800px) rotateX(calc(var(--a) * .6))}
 .stack .sleeve.out:hover .sl-vinyl{transform:perspective(1800px) rotateX(var(--a))}
 .stack .sl-vinyl{left:5%;right:5%}
+
+/* ===================================================== v6.8 · capçalera màgica (script.js) */
+.site-header{transition:transform .45s cubic-bezier(.2,.7,.1,1),background .35s,border-color .35s}
+.site-header.hdr-hidden{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
+.site-header.hdr-hidden .snd-hint{opacity:0}
