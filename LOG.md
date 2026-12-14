@@ -1,3 +1,15 @@
+## 2026-12-14 (11) — Galaxia en grises: luz, profundidad y opacidad (v6.1)
+
+- Petición de Ana: probar la galaxia en tonos grises, con iluminaciones diferentes y jugando con la opacidad.
+- **Solo grises:** cada cuerpo usa tres tonos de gris, del blanco al gris oscuro.
+- **Una luz distinta para cada cuerpo:** la galaxia, el cometa y la estrella brillan desde el centro. Las nebulosas y Saturno están iluminados desde un lado: una mitad clara y la otra en sombra, como un planeta con su terminador. Cada uno recibe la luz desde un ángulo diferente.
+- **Profundidad:** los cuerpos más lejanos son más transparentes (las nebulosas) y los más cercanos, más nítidos (la galaxia y la estrella).
+- **Opacidad que respira:** cada cuerpo aparece y se desvanece poco a poco, a su propio ritmo. La estrella late más rápido.
+- **El cursor es una linterna:** ilumina las casillas que tiene cerca, aunque los cuerpos se sigan apartando.
+- El halo de detrás es ahora blanco y más tenue.
+
+---
+
 ## 2026-12-14 (10) — Portada: galaxia de letras en lugar de peces (v6.0)
 
 - A Ana no le gustaron los peces. Pidió una galaxia con nebulosas, estrellas y cosas así, con el mismo movimiento que los peces, colores más galácticos y Saturno.

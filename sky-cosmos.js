@@ -2,7 +2,7 @@
    Nebuloses, una galàxia espiral, un estel, Saturn i una estrella fets de caràcters dins de caselles
    d'una retícula fixa. Cada cos és la cançó que més vaig escoltar un any (2021–2026).
    Es mouen com els peixos de la v5.9: deriven, el cos segueix el camí que fan (es corba), no passen per sobre
-   del títol, no s'amunteguen i fan lloc quan s'hi acosta el cursor. Colors de galàxia: violetes, magentes, blaus, cians i el daurat de Saturn. */
+   del títol, no s'amunteguen i fan lloc quan s'hi acosta el cursor. Des de la v6.1, en grisos: cada cos té una llum diferent, una profunditat i una opacitat que respira; el cursor fa de llanterna. */
 (() => {
   const sky = document.getElementById('top'), cv = document.getElementById('sky-cosmos');
   const D = window.ECHOES_DATA, C = window.EchoesCovers;
@@ -18,12 +18,14 @@
 
   /* un tipus de cos per any i la seva paleta de reserva (si no es pot llegir la portada) */
   const KINDS = [
-    { kind: 'nebula', home: [0.3, 0.17], pal: ['#7b4fd6', '#d65aa8', '#4fb7d6'] },   // 2021 · violeta, magenta, cian
-    { kind: 'galaxy', home: [0.8, 0.5], pal: ['#f3e6c4', '#8a6cf0', '#4fa8e8'] },   // 2022 · nucli càlid, braços violeta i blau
-    { kind: 'comet', home: [0.56, 0.18], pal: ['#9fe3ff', '#e8f6ff', '#6fa8ff'] },    // 2023 · gel
-    { kind: 'nebula', home: [0.9, 0.16], pal: ['#3f6fd8', '#47c2c2', '#b45ad6'] },   // 2024 · blau, turquesa, lila
-    { kind: 'saturn', home: [0.72, 0.8], pal: ['#e0b866', '#a8743e', '#d8d2ea'] },   // 2025 · Saturn: bandes daurades i anell
-    { kind: 'star', home: [0.95, 0.72], pal: ['#ffffff', '#9fd4ff', '#c9b6ff'] }];    // 2026 · estrella blanca-blava
+    // v6.1 · només grisos. Cada cos té una llum diferent (d'on li ve: angle; 'core' = des del centre),
+    // una profunditat (més lluny = més transparent) i una respiració d'opacitat pròpia
+    { kind: 'nebula', home: [0.3, 0.17], pal: ['#d8d6d0', '#8f8d88', '#55534f'], light: 2.4, depth: 0.7, br: 0.00031 },   // 2021
+    { kind: 'galaxy', home: [0.8, 0.5], pal: ['#ffffff', '#b9b7b1', '#6e6c67'], light: 'core', depth: 1, br: 0.00022 },     // 2022
+    { kind: 'comet', home: [0.56, 0.18], pal: ['#f4f3ef', '#c9c7c1', '#7c7a75'], light: 'core', depth: 0.8, br: 0.0006 },   // 2023
+    { kind: 'nebula', home: [0.9, 0.16], pal: ['#a9a7a1', '#6f6d68', '#3f3e3b'], light: -0.6, depth: 0.58, br: 0.00026 },  // 2024
+    { kind: 'saturn', home: [0.72, 0.8], pal: ['#e9e7e1', '#8a8883', '#c4c2bc'], light: -2.3, depth: 0.9, br: 0.00018 },   // 2025
+    { kind: 'star', home: [0.95, 0.72], pal: ['#ffffff', '#d7d5cf', '#8d8b86'], light: 'core', depth: 0.95, br: 0.0011 }];  // 2026
 
   let W = 0, H = 0, CELL = 11, dpr = 1;
   const fit = () => {
@@ -44,7 +46,7 @@
   const bodies = pick.filter(i => songs[i]).map(i => {
     const s = songs[i], r = rng(s.year * 97 + i), K = KINDS[i];
     const b = {
-      song: s, kind: K.kind, pal: K.pal.slice(), home: small ? [[0.24, 0.14], [0.74, 0.12], [0.55, 0.21]][pick.indexOf(i)] : K.home,
+      song: s, kind: K.kind, pal: K.pal.slice(), light: K.light, depth: K.depth, br: K.br, home: small ? [[0.24, 0.14], [0.74, 0.12], [0.55, 0.21]][pick.indexOf(i)] : K.home,
       x: 0, y: 0,
       a: r() * Math.PI * 2, sp: 0.3 + r() * 0.22, ph: r() * 100,
       R: (K.kind === 'star' ? 8 : K.kind === 'saturn' ? 12 : K.kind === 'comet' ? 3.6 : K.kind === 'galaxy' ? 13 : 10 + r() * 2) * (small ? 0.75 : 1),
@@ -167,21 +169,29 @@
     bodies.forEach((b, i) => {
       ctx.font = FONT(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       // halo suau darrere de cada cos
-      const gr = b.R * CELL * (b.kind === 'galaxy' ? 1.1 : 0.9), gg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, gr);
-      gg.addColorStop(0, b.pal[b.kind === 'galaxy' ? 1 : 0] + '33'); gg.addColorStop(1, b.pal[0] + '00');
-      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = b.kind === 'comet' ? 0.5 : 0.8;
+      const gr = b.R * CELL * (b.kind === 'galaxy' ? 0.6 : 0.8), gg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, gr);
+      const op = b.depth * (0.72 + 0.28 * Math.sin(t * b.br * 6.283 + b.ph));                 // respira: apareix i s'esvaeix
+      gg.addColorStop(0, '#ffffff22'); gg.addColorStop(1, '#ffffff00');
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = op * (b.light === 'core' ? 0.45 : 0.25);
       ctx.fillStyle = gg; ctx.fillRect(b.x - gr, b.y - gr, gr * 2, gr * 2);
       const cells = raster(b, t), glyphs = b.song.name.toUpperCase().replace(/[^A-Z0-9]/g, '');
       cells.forEach(c => {
         const v = Math.max(0, Math.min(1, c.v + Math.sin(t * 0.004 + c.x * 1.7 + c.y * 2.3) * 0.08));
         const X = c.x * CELL, Y = c.y * CELL;
+        // il·luminació: des del centre, o d'un costat (un terminador suau, com un planeta)
+        const dx = X - b.x, dy = Y - b.y, dd = Math.hypot(dx, dy), Rp = b.R * CELL;
+        let sh = b.light === 'core' ? 1.35 - 0.7 * Math.min(1, dd / Rp)
+          : 0.3 + 1.0 * Math.max(0, 0.5 + 0.5 * (dx * Math.cos(b.light) + dy * Math.sin(b.light)) / Math.max(1, Rp * 0.7));
+        // el cursor és una llanterna: il·lumina el que té a prop
+        sh += 0.8 * Math.exp(-((X - mx) ** 2 + (Y - my) ** 2) / (150 * 150));
+        sh *= op;
         ctx.fillStyle = b.pal[c.tone];
-        ctx.globalAlpha = 0.05 + v * 0.2;
+        ctx.globalAlpha = Math.min(1, (0.05 + v * 0.26) * sh);
         ctx.fillRect(X - CELL / 2 + 0.5, Y - CELL / 2 + 0.5, CELL - 1, CELL - 1);
         // cada cos té els seus signes: la galàxia, pols d'estrelles; l'anell de Saturn, ratlles; la resta, la rampa
         const ramp = b.kind === 'galaxy' ? ' .·:+*✶' : (b.kind === 'saturn' && c.tone === 2) ? ' -─=═' : RAMP;
         const ch = v > 0.9 && glyphs && b.kind !== 'galaxy' && !(b.kind === 'saturn' && c.tone === 2) ? glyphs[(c.x * 7 + c.y * 3 + i) % glyphs.length] : ramp[Math.max(1, Math.round(v * (ramp.length - 1)))];
-        ctx.globalAlpha = 0.3 + v * 0.6;
+        ctx.globalAlpha = Math.min(1, (0.28 + v * 0.85) * sh);
         ctx.fillText(ch, X, Y + 0.5);
       });
       ctx.globalCompositeOperation = 'source-over';
