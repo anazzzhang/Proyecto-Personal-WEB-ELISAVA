@@ -1,3 +1,16 @@
+## 2026-12-15 (2) — Título nuevo: «Remor d’estels» (v6.11)
+
+- Ana pidió un título más original, en catalán y más poético. Tras varias rondas de propuestas eligió **«Remor d’estels»** («murmullo de estrellas») con el subtítulo **«el que el cel no oblida»**.
+- Cambiado en:
+  - la web: pestaña del navegador, descripción y título para redes, logo de la cabecera, título de la portada (con el subtítulo en cursiva, más pequeño), marca del tocadiscos («REMOR») y pie de página;
+  - el disco y la cápsula del tiempo (.ics) del capítulo 07;
+  - el PDF de entrega (`Remor-destels-entrega-final-Ana-Zhang.pdf`, con la captura de la portada nueva);
+  - README y CONTEXT.
+- «Echoes of who I was» queda como nombre de trabajo: en el pie de la web (en gris) y en la portada del PDF, para que en clase se reconozca el proyecto. No se cambian el repositorio ni las claves internas (`echoes-…`).
+- Comprobado a 1440, 1024 y 390 px: el título cabe en dos líneas en el móvil y el logo cabe en la cabecera. Sin errores.
+
+---
+
 ## 2026-12-15 — Entrega final: PDF y CONTEXT al día
 
 - Enunciado de la entrega (compartido por Ana):

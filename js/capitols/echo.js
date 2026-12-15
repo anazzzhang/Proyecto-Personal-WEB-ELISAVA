@@ -94,7 +94,7 @@
     ctx.beginPath(); ctx.arc(C, cy, 7, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
     // pie
     ctx.fillStyle = ink; ctx.globalAlpha = .6; ctx.font = '500 16px "DM Mono", monospace';
-    ctx.fillText('ECHOES OF WHO I WAS', C, W - 96);
+    ctx.fillText('REMOR D’ESTELS', C, W - 96);
     ctx.globalAlpha = 1; ctx.textAlign = 'left';
     // texto lateral
     copy.textContent = filled === 0 ? 'Respon i el teu disc apareixerà.'
@@ -132,17 +132,17 @@
     const end = new Date(d); end.setDate(end.getDate() + 1);
     const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
     const body = [
-      `Fa un any vas escriure això a ECHOES OF WHO I WAS:`,
+      `Fa un any vas escriure això a REMOR D’ESTELS:`,
       `El teu arxiu començava el: ${state.year || '—'}`,
       `La cançó que ja no escoltaves: ${state.cancion || '—'}`,
       `La cançó que posaves per ser algú altre: ${state.imagen || '—'}`,
       `El que creies que l’algoritme pensava de tu: ${state.algoritmo || '—'}`,
       ``, `Encara et reconeixes?`, location.href.split('#')[0],
     ].join('\n');
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Echoes of who I was//CA', 'BEGIN:VEVENT',
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Remor d’estels//CA', 'BEGIN:VEVENT',
       `UID:${Date.now()}@echoes`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
       `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(end)}`,
-      'SUMMARY:Rellegeix el teu eco · Echoes of who I was', `DESCRIPTION:${esc(body)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      'SUMMARY:Rellegeix el teu eco · Remor d’estels', `DESCRIPTION:${esc(body)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'capsula-el-meu-eco.ics';
     document.body.appendChild(a); a.click(); a.remove();

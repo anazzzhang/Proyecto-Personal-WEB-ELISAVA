@@ -6,7 +6,7 @@
 La documentación y el desarrollo deben permitir que otra persona entienda qué se ha hecho, por qué, cómo se ha probado y cómo se puede repetir.
 
 ## Identificación
-- **Título de trabajo:** ECHOES OF WHO I WAS — A digital self-portrait.
+- **Título (desde el 15.12.2026):** *Remor d’estels — el que el cel no oblida*, elegido por la autora. Nombre de trabajo anterior: ECHOES OF WHO I WAS — A digital self-portrait.
 - **Autora:** Ana Zhang.
 - **Asignatura:** Proyecto Personal — WEB ELISAVA.
 - **Repositorio:** anazzzhang/Proyecto-Personal-WEB-ELISAVA.
@@ -73,7 +73,7 @@ La documentación debe distinguir entre trabajo conceptual, prototipo, implement
 ## Estado actual (2026-12-15)
 - **Implementado y publicado:** v6.10 en GitHub Pages (https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/). Comprobado con Playwright en escritorio (1440 y 1280 px) y móvil (390 px): sin errores de JavaScript, capturas antes/después de cada limpieza. La reproducción de Spotify la confirmó la autora en su navegador (v0.8.1).
 - **Confirmado:** concepto, estructura, solo Spotify, catalán, estética nocturna y monocroma con Instrument Serif/Sans, retícula de 12 columnas.
-- **Entrega:** borrador del PDF final en `documentacion/entrega/` (respuestas redactadas a partir del LOG para que la autora las revise y las haga suyas).
+- **Entrega:** borrador del PDF final en `documentacion/entrega/Remor-destels-entrega-final-Ana-Zhang.pdf` (respuestas redactadas a partir del LOG para que la autora las revise y las haga suyas).
 - **Pendiente:** test con usuarios externos; prueba en un móvil real; revisión por la autora de los textos de «La meva lectura» del retrato y de las frases de narradora; decisión sobre «encara no eres» (es correcto en catalán; hay una alternativa propuesta).
 
 ### Historial de estado
