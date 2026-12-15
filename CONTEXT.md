@@ -24,7 +24,7 @@ La web recorre esos fragmentos para observar cómo cambian los gustos, los inter
 El tono buscado es introspectivo, personal, nostálgico y crítico, sin convertir la web en una simple recopilación de estadísticas.
 
 ## Material de investigación personal
-- **Spotify (único material de la web desde la v4, 2026-12-14):** historial ampliado de escuchas (27.08.2021–22.10.2026), registro técnico (daylists) y los «72.000 minutos» de Spotify Wrapped 2026, aportados por la autora.
+- **Spotify (único material de la web desde la v4, 2026-12-14):** historial ampliado de escuchas (27.08.2021–22.10.2026), registro técnico (daylists) y el Spotify Wrapped 2026 de la autora (72.898 minutos, top 5, «el meu jo musical» y un momento por año), copiado de sus capturas del 16.12.2026; antes solo se usaba la cifra redondeada «72.000 minutos».
 - **Pinterest e Instagram:** se exploraron hasta la v3.2 y se descartaron en la v4 para centrar la historia en la música. Sus datos ya no se generan ni se publican.
 
 ## Preguntas y ejes de investigación
@@ -38,7 +38,7 @@ La web está en catalán, es siempre de noche y alterna scroll vertical y horizo
 - **Portada · el cielo:** 60 estrellas = las 60 canciones más escuchadas (la luz de una estrella como metáfora del pasado); galaxia de letras que se aparta del cursor; «ding» al pasar por una estrella.
 1. **La pregunta:** «I si les plataformes recordessin versions de mi que jo ja he oblidat?», con un anillo de canciones olvidadas.
 2. **L’arxiu:** scroll horizontal (escoltar, de nit, tornar).
-3. **El ritme:** 72.000 minutos del Wrapped 2026.
+3. **El ritme:** 72.898 minutos del Wrapped 2026 y «El meu Wrapped» (top 5, el meu jo musical, un momento por año).
 4. **El que va canviar:** tocadiscos con música real y colección de vinilos (uno por año); canciones que se quedaron atrás.
 5. **Joc:** «En quin any l’escoltava?».
 6. **El retrat:** lo que el archivo ve de mí y lo que no sabe.
@@ -71,7 +71,7 @@ En cada vuelta se registra qué se quería comprobar, qué se modificó, qué ev
 La documentación debe distinguir entre trabajo conceptual, prototipo, implementación y validación. Dos fichas pueden documentar trabajo conceptual ya realizado, pero no se deben presentar como pruebas de diseño o test de usuario si no existen esas evidencias.
 
 ## Estado actual (2026-12-15)
-- **Implementado y publicado:** v6.10 en GitHub Pages (https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/). Comprobado con Playwright en escritorio (1440 y 1280 px) y móvil (390 px): sin errores de JavaScript, capturas antes/después de cada limpieza. La reproducción de Spotify la confirmó la autora en su navegador (v0.8.1).
+- **Implementado y publicado:** v6.15 en GitHub Pages (https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/). Comprobado con Playwright en escritorio (1440 y 1280 px) y móvil (390 px): sin errores de JavaScript, capturas antes/después de cada limpieza. La reproducción de Spotify la confirmó la autora en su navegador (v0.8.1).
 - **Confirmado:** concepto, estructura, solo Spotify, catalán, estética nocturna y monocroma con Instrument Serif/Sans, retícula de 12 columnas.
 - **Entrega:** borrador del PDF final en `documentacion/entrega/Remor-destels-entrega-final-Ana-Zhang.pdf` (respuestas redactadas a partir del LOG para que la autora las revise y las haga suyas).
 - **Pendiente:** test con usuarios externos; prueba en un móvil real; revisión por la autora de los textos de «La meva lectura» del retrato y de las frases de narradora; decisión sobre «encara no eres» (es correcto en catalán; hay una alternativa propuesta).

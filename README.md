@@ -30,7 +30,7 @@ La web es una historia que alterna scroll vertical y horizontal, hecha solo con 
 | — | Portada | — | Cielo nocturno: 60 estrellas = las 60 canciones más escuchadas, y una galaxia de letras (nebulosas, galaxia espiral, cometa, Saturno, estrella) que se aparta del cursor. Al pasar por una estrella, su dato y un «ding»; al pulsar, zoom con la portada. |
 | 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra dentro de un anillo de canciones olvidadas que se borran. |
 | 02 | L’arxiu | → horizontal | Cuatro paneles: «Cinc anys dins dels meus auriculars», Escoltar, De nit, Tornar. |
-| 03 | El ritme | ↓ fijo | 72.000 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. |
+| 03 | El ritme | ↓ fijo | 72.898 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. 03B: el resto del Wrapped (top 2 %, cifras, top 5 de artistas y canciones, «el meu jo musical», un momento por año). |
 | 04 | El que va canviar | ↓ | 04A: tocadiscos con música real y la colección de vinilos (uno por año). 04B: canciones que se quedaron atrás. |
 | 05 | Joc | — | «En quin any l’escoltava?»: 6 rondas con discos. |
 | 06 | El retrat | ↓ | «El que l’arxiu veu de mi»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
@@ -60,8 +60,10 @@ js/
     deck.js                  tocadiscos y colección de vinilos (04A), con Spotify Embed
     game.js                  juego «En quin any l’escoltava?» (05)
     portrait.js              el retrato (06)
+    wrapped.js               «El meu Wrapped» (03B)
     echo.js                  «El teu eco» (07); las respuestas no salen del navegador
 data/echoes-data.js          datos agregados (los genera herramientas/procesar_datos.py)
+data/wrapped-2026.js         datos del Spotify Wrapped 2026, copiados a mano de las capturas de la autora
 herramientas/
   procesar_datos.py          exportación de Spotify → data/echoes-data.js
   depurar_css.py             quita de css/style.css las reglas que ya no usa la página

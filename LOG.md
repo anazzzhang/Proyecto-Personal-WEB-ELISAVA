@@ -1,3 +1,25 @@
+## 2026-12-16 — Más datos del Spotify Wrapped 2026 (v6.15)
+
+- Ana compartió 20 capturas de su Spotify Wrapped 2026 (1 de enero – 15 de noviembre) y pidió más datos del Wrapped en la web.
+- **03A:** la cifra pasa de «72.000» (redondeada) a la real, **72.898 minutos** (51 días sencers). El contador termina en la cifra exacta.
+- **03B · El meu Wrapped** (nuevo, `js/capitols/wrapped.js` + `data/wrapped-2026.js`):
+  - **Frase:** «Al 2 % d’oients que més escolten: més que 988 milions de persones».
+  - **Cuatro cifras** que cuentan al entrar en pantalla: 1.274 artistes · 2.841 cançons · 324 gèneres · 62 playlists.
+  - **Dos rankings con barras:**
+    - top 5 de artistas (Tate McRae, Bad Bunny, Daniel Caesar, BTS, Malcolm Todd; reproducciones ponderadas). Tate McRae: «estic al 0,1 % dels seus fans»;
+    - top 5 de canciones (Housewife 146, NOBODY’S GIRL 91, ANYTHING BUT LOVE 91, Perro 70, TIT FOR TAT 69).
+  - **«El meu jo musical, segons Spotify»**, traducido al catalán: edat d’escolta 20 · estat sonor «Relació a distància» · lloc d’escolta «Una limusina amb drama extra i espai per a les cames» · gènere K-pop · disc SO CLOSE TO WHAT??? (deluxe), 2.441 minuts.
+  - **«I els anys d’abans»:**
+    - 2023: «Like Crazy» de Jimin, 545 min;
+    - 2024: «HIT ME HARD AND SOFT» de Billie Eilish, 2.047 min; «SKINNY» sigue sonando;
+    - 2025: ROSALÍA, 1.487 min y 116 veces «Dios Es Un Stalker».
+- **Privacidad:** no se usan las imágenes del Wrapped (fotos de artistas). Las playlists no se nombran porque algunas tienen nombres personales; solo se da su número.
+- **Fuente:** los datos se han copiado a mano de las capturas (no salen de la exportación) y están en un archivo aparte, con su fuente.
+- README, CONTEXT y PDF de entrega actualizados con la cifra nueva.
+- Comprobado en escritorio y móvil: sin errores ni desbordamiento horizontal. Los rankings y las barras entran escalonados.
+
+---
+
 ## 2026-12-15 (5) — Constelaciones que crecen como un árbol (v6.14)
 
 - Ana subió otra versión de `sky.js`. Se integra en `js/cel/sky.js` cambiando solo el comentario de cabecera, que aún decía «ECHOES OF WHO I WAS».

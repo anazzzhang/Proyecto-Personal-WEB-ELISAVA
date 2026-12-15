@@ -187,14 +187,14 @@
     }
   }
 
-  /* 03A · los 72.000 minutos se cuentan y los días se encienden al ritmo del scroll */
+  /* 03A · los 72.898 minutos se cuentan y los días se encienden al ritmo del scroll */
   const scrub = document.getElementById('wr-scrub'), count = document.getElementById('wr-count'), wr = document.getElementById('wrapped');
   if (scrub && count && wr) {
     const total = +wr.dataset.minutes, nf = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
     const draw = () => {
       const r = scrub.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const p = reduce ? 1 : Math.min(1, prog(scrub) * 1.15);
-      count.textContent = nf.format(Math.round(total * p / 100) * 100);
+      count.textContent = nf.format(p >= 1 ? total : Math.round(total * p / 100) * 100);
       const rows = wr.querySelectorAll('.wr-row');
       rows.forEach((row, ri) => {
         const cells = row.querySelectorAll('.wr-cells i');
