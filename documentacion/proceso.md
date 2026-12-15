@@ -1,10 +1,10 @@
 # Proceso de construcción de la web
 
-Este documento explica cómo se construye *ECHOES OF WHO I WAS* y cómo repetir el proceso en cada scroll. La entrega no depende de que la web esté terminada: el objetivo es que el recorrido de decisiones, pruebas e iteraciones sea visible.
+Este documento explica cómo se construye *Remor d’estels* (nombre de trabajo hasta el 15.12.2026: *Echoes of who I was*) y cómo repetir el proceso en cada scroll. La entrega no depende de que la web esté terminada: el objetivo es que el recorrido de decisiones, pruebas e iteraciones sea visible.
 
 ## 1. Punto de partida
 
-La web explora la identidad personal a través de rastros digitales de Spotify, Pinterest e Instagram. El recorrido se plantea como una narración visual y editorial sobre memoria, nostalgia, cambios de gustos y selección algorítmica.
+La web explora la identidad personal a través de los rastros que deja la música: cinco años de historial de Spotify y el Wrapped 2026. Hasta la v3.2 también usaba Pinterest e Instagram; en la v4 se descartaron para centrar la historia en la música. El recorrido es una narración visual sobre memoria, nostalgia y cambios de gusto, con el cielo nocturno como metáfora: la luz de una estrella llega años después.
 
 El concepto, la estructura provisional y el estado actual están descritos en [CONTEXT.md](../CONTEXT.md). Los criterios de colaboración se encuentran en [SOUL.md](../SOUL.md).
 
@@ -19,13 +19,16 @@ El concepto, la estructura provisional y el estado actual están descritos en [C
 | `documentacion/fichas-de-scroll.md` | Loop de diseño y construcción de cada scroll |
 | `index.html` | Estructura y contenido semántico |
 | `css/style.css` | Sistema visual, composición y responsive |
-| `js/` | Interacciones y comportamiento (un archivo por pieza) |
+| `js/` | Interacciones y comportamiento (`base/`, `cel/`, `capitols/`) |
+| `data/` | Datos agregados de Spotify y del Wrapped 2026 |
+| `herramientas/` | Generar los datos y limpiar el CSS |
+| `documentacion/entrega/` | PDF de la entrega final |
 | `.github/workflows/pages.yml` | Publicación mediante GitHub Pages |
 
 ## 3. Responsabilidades: quién decide y quién verifica
 
 - **Autora / responsable de decisión — Ana Zhang:** decide el concepto, los contenidos, la dirección visual, las interacciones y si una iteración se acepta, se revisa o se descarta. La decisión final siempre es suya.
-- **Asistencia crítica — ChatGPT:** ayuda a ordenar el proceso, detectar contradicciones, revisar claridad y proponer alternativas. No valida por sí solo la experiencia ni toma decisiones en nombre de la autora.
+- **Asistencia de IA — Claude (desarrollo, datos, textos y registro; ChatGPT aparece en SOUL e INSTRUCTIONS como revisor):** ayuda a ordenar el proceso, programar, detectar contradicciones y proponer alternativas, y comprueba cada versión en escritorio y móvil antes de publicarla. No valida por sí sola la experiencia ni toma decisiones en nombre de la autora.
 - **Verificación de diseño y contenido — Ana Zhang:** contrasta el resultado con el objetivo del scroll, la intención del proyecto y los criterios de accesibilidad y legibilidad.
 - **Verificación de comprensión — persona externa / compañera o compañero:** cuando se realice una prueba, observa si alguien que no ha diseñado el scroll entiende el mensaje y puede recorrerlo. Se registra quién participó (con permiso), qué tarea hizo y qué ocurrió. Hasta entonces se indica «pendiente».
 - **Verificación técnica — navegador y GitHub Actions:** se comprueba la carga, enlaces, responsive e interacciones en el navegador; GitHub Actions verifica el despliegue. No se marca como correcto sin resultado observable.
@@ -37,11 +40,11 @@ Cada scroll se trabaja como una unidad con una intención narrativa concreta. El
 1. **Observar:** revisar el contenido, los materiales y el punto anterior del recorrido.
 2. **Definir:** escribir qué función cumple el scroll y qué debe comprender o sentir el visitante.
 3. **Proponer:** decidir una jerarquía, composición y posible interacción.
-4. **Prototipar:** construir la versión en Figma.
+4. **Prototipar:** al principio, en Figma; desde la v1, directamente en la web (HTML, CSS y JavaScript), con capturas de escritorio y móvil.
 5. **Probar:** revisar lectura, ritmo, navegación, interacción y adaptación a pantalla.
 6. **Evaluar:** anotar qué funciona, qué no y qué evidencia lo demuestra.
 7. **Iterar:** conservar, modificar o descartar la propuesta y explicar el motivo.
-8. **Implementar:** trasladar la versión decidida a HTML, CSS y JavaScript.
+8. **Publicar:** subir la versión decidida a GitHub Pages y revisarla en el navegador.
 9. **Registrar:** actualizar la ficha del scroll y añadir el cambio a `LOG.md`.
 
 ### Plantilla breve para cada vuelta
@@ -93,7 +96,7 @@ Ejemplos de mensajes de commit:
 
 ## 8. Publicación en GitHub Pages
 
-El workflow `.github/workflows/pages.yml` publica el contenido de la carpeta raíz mediante GitHub Actions. La ejecución 45506876303 terminó correctamente. Para verificar el resultado, abrir la URL que aparece en Settings → Pages y comprobar carga, enlaces, responsive e interacciones.
+El workflow `.github/workflows/pages.yml` publica con GitHub Actions solo los archivos de la web (`index.html`, `css/`, `js/`, `data/`) cada vez que se sube un cambio a `main`. Para verificar el resultado, abrir https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/ y comprobar carga, enlaces, responsive e interacciones.
 
 ## 9. Criterio de cierre de un scroll
 
@@ -108,4 +111,4 @@ Un scroll puede pasar a implementación cuando:
 
 ## 10. Estado y próximos pasos
 
-La estructura de siete scrolls es provisional. Existe una primera versión web responsive v0.1 que sirve como prototipo navegable de contenido y recorrido; todavía debe contrastarse con el diseño real en Figma. El siguiente paso es añadir capturas, completar las fichas con decisiones visuales específicas y probar la comprensión con otra persona.
+La web está publicada (v6.16) con siete capítulos y una portada, toda en catalán. Las fichas de `fichas-de-scroll.md` recogen cada cambio con quién decide y quién verifica. Pendiente: una prueba de comprensión con una persona externa y una prueba en un móvil real.

@@ -9,7 +9,7 @@ La propuesta explora cómo los rastros que dejamos en plataformas digitales part
 
 > Un viaje por mis rastros digitales para descubrir quién fui, entender quién soy y reconocer en qué me he convertido.
 
-## Estado del proyecto (2026-12-14 · v6.6)
+## Estado del proyecto (2026-12-16 · v6.16)
 
 **Publicada** en GitHub Pages: https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/
 
@@ -21,7 +21,7 @@ La web es una historia que alterna scroll vertical y horizontal, hecha solo con 
 - [x] Fichas de loop de los scrolls trabajados, con quién decide y quién verifica.
 - [x] Web publicada en GitHub Pages con despliegue automático desde `main`.
 - [ ] Test con usuarios externos (pendiente).
-- [ ] PDF final con enlaces a la web y al repositorio.
+- [x] PDF final con enlaces a la web y al repositorio (`documentacion/entrega/`).
 
 ## Estructura actual de la web
 
@@ -30,7 +30,7 @@ La web es una historia que alterna scroll vertical y horizontal, hecha solo con 
 | — | Portada | — | Cielo nocturno: 60 estrellas = las 60 canciones más escuchadas, y una galaxia de letras (nebulosas, galaxia espiral, cometa, Saturno, estrella) que se aparta del cursor. Al pasar por una estrella, su dato y un «ding»; al pulsar, zoom con la portada. |
 | 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra dentro de un anillo de canciones olvidadas que se borran. |
 | 02 | L’arxiu | → horizontal | Cuatro paneles: «Cinc anys dins dels meus auriculars», Escoltar, De nit, Tornar. |
-| 03 | El ritme | ↓ fijo | 72.898 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. 03B: el resto del Wrapped (top 2 %, cifras, top 5 de artistas y canciones, «el meu jo musical», un momento por año). |
+| 03 | El ritme | ↓ fijo | 72.898 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. 03B: el resto del Wrapped (top 2 %, cifras, top 5 de artistas y canciones, el disco del año, un momento por año). |
 | 04 | El que va canviar | ↓ | 04A: tocadiscos con música real y la colección de vinilos (uno por año). 04B: canciones que se quedaron atrás. |
 | 05 | Joc | — | «En quin any l’escoltava?»: 6 rondas con discos. |
 | 06 | El retrat | ↓ | «El que l’arxiu veu de mi»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
@@ -70,7 +70,7 @@ herramientas/
 documentacion/
   proceso.md                 cómo se trabaja cada scroll y quién decide
   fichas-de-scroll.md        fichas de cada cambio
-  arxiu/                     documentos de etapas anteriores (documento maestro, textos v1.1)
+  entrega/                   PDF de la entrega final, su HTML de origen y las capturas
 SOUL.md · CONTEXT.md · INSTRUCTIONS.md · LOG.md   documentos de la asignatura (en la raíz)
 .github/workflows/pages.yml  publicación en GitHub Pages (solo index, css, js y data)
 ```
@@ -95,8 +95,8 @@ Después de quitar piezas de la web, `python3 herramientas/depurar_css.py --dry-
 2. Consultar la entrada más reciente de `LOG.md`.
 3. Revisar la ficha del scroll que se vaya a trabajar.
 4. Registrar objetivo, contenido, interacción, transición y prueba.
-5. Diseñar y probar el scroll en Figma.
-6. Trasladar la iteración decidida a HTML, CSS y JavaScript.
+5. Prototipar el cambio directamente en HTML, CSS y JavaScript y comprobarlo en escritorio y móvil.
+6. Publicarlo y revisarlo en el navegador: se conserva, se ajusta o se descarta.
 7. Actualizar la ficha y añadir el cambio a `LOG.md`.
 
 Consulta [el proceso y las fichas de scroll](documentacion/proceso.md).

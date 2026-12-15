@@ -1,6 +1,6 @@
 /* 03B · El meu Wrapped — Remor d’estels (v6.15)
    Les dades del Spotify Wrapped 2026 de l'autora (data/wrapped-2026.js), amb el llenguatge de la web:
-   xifres que compten quan entren a la pantalla, dos rànquings amb barres, «el meu jo musical» i un moment per any. */
+   xifres que compten quan entren a la pantalla, dos rànquings amb barres, el disc de l'any i un moment per any. */
 (() => {
   const W = window.WRAPPED_2026, box = document.getElementById('wr-more');
   if (!W || !box) return;
@@ -23,16 +23,7 @@
       <div><p class="micro-label">ELS MEUS 5 ARTISTES</p><ol class="wm-rank">${rank(W.topArtists, x => x.streams, maxA)}</ol><p class="wm-foot">Reproduccions ponderades. Tate McRae: estic al ${nf.format(W.topArtistFan)} % dels seus fans.</p></div>
       <div><p class="micro-label">LES MEVES 5 CANÇONS</p><ol class="wm-rank">${rank(W.topSongs, x => x.plays, maxS, x => x.artist)}</ol><p class="wm-foot">Vegades que les vaig escoltar.</p></div>
     </div>
-    <div class="wm-self">
-      <p class="micro-label">EL MEU JO MUSICAL, SEGONS SPOTIFY</p>
-      <dl>
-        <div><dt>Edat d’escolta</dt><dd>${W.musicalSelf.age}</dd></div>
-        <div><dt>Estat sonor</dt><dd>${esc(W.musicalSelf.status)}</dd></div>
-        <div><dt>Lloc d’escolta</dt><dd>${esc(W.musicalSelf.place)}</dd></div>
-        <div><dt>Gènere</dt><dd>${esc(W.topGenre)}</dd></div>
-        <div><dt>Disc</dt><dd>${esc(W.topAlbum.name)}<small>${nf.format(W.topAlbum.minutes)} minuts</small></dd></div>
-      </dl>
-    </div>
+    <p class="wm-album"><span class="micro-label">EL DISC DE L’ANY</span><em>${esc(W.topAlbum.name)}</em><span>${esc(W.topAlbum.artist)} · ${nf.format(W.topAlbum.minutes)} minuts</span></p>
     <div class="wm-moments"><p class="micro-label">I ELS ANYS D’ABANS</p>
       ${W.moments.map((m, i) => `<p style="--k:${i}"><b>${m.year}</b><span>${esc(m.text)}</span></p>`).join('')}
     </div>

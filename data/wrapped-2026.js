@@ -17,10 +17,7 @@ window.WRAPPED_2026 = {
     { name: 'TIT FOR TAT', artist: 'Tate McRae', plays: 69 },
   ],
   topArtistFan: 0.1,           // Tate McRae: al 0,1 % de fans
-  topGenre: 'K-pop',
   topAlbum: { name: 'SO CLOSE TO WHAT??? (deluxe)', artist: 'Tate McRae', minutes: 2441 },
-  // «Your Musical Self»: traduït al català (original: «Long Distance Relationship» · «A limo with extra drama and legroom»)
-  musicalSelf: { age: 20, status: 'Relació a distància', place: 'Una limusina amb drama extra i espai per a les cames' },
   moments: [
     { year: 2023, text: 'Mai no havia escoltat tant «Like Crazy» de Jimin: 545 minuts.' },
     { year: 2024, text: '«HIT ME HARD AND SOFT» de Billie Eilish en bucle: 2.047 minuts. «SKINNY» encara sona.' },

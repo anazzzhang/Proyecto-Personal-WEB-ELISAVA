@@ -1,3 +1,17 @@
+## 2026-12-16 (2) — Fuera el «jo musical» y repositorio limpio (v6.16)
+
+- Ana pidió quitar «edat d’escolta», «estat sonor», «lloc d’escolta» y «gènere» de 03B. Del bloque «El meu jo musical» solo queda **el disc de l’any**, como una línea propia: *SO CLOSE TO WHAT??? (deluxe)* · Tate McRae · 2.441 minuts. Los cuatro datos también salen de `data/wrapped-2026.js`.
+- **Limpieza del repositorio** (lo que ya no servía):
+  - Fuera `documentacion/arxiu/`: el documento maestro de noviembre (estructura con Spotify, Pinterest e Instagram) y los textos de la v1.1 (web en castellano). Siguen en el historial de Git (commit 6a52fdf).
+  - `depurar_css.py` quita las reglas del bloque eliminado (7 reglas).
+  - `documentacion/proceso.md` puesto al día: nombre nuevo, solo Spotify, prototipado directo en la web desde la v1, quién hace qué (Claude en el desarrollo; ChatGPT aparece en SOUL e INSTRUCTIONS como revisor), publicación solo de la web y estado actual. Antes decía Figma, tres plataformas y v0.1.
+  - README: estado v6.16, PDF marcado como hecho, árbol con `documentacion/entrega/` y los pasos reales del proceso, sin Figma.
+  - CONTEXT y PDF de entrega sin el «jo musical».
+- Se mantienen las reglas de `.gitignore` de Pinterest e Instagram: aunque ya no se usan, impiden subir por error esas exportaciones en bruto.
+- Comprobado en escritorio y móvil sin errores.
+
+---
+
 ## 2026-12-16 — Más datos del Spotify Wrapped 2026 (v6.15)
 
 - Ana compartió 20 capturas de su Spotify Wrapped 2026 (1 de enero – 15 de noviembre) y pidió más datos del Wrapped en la web.
