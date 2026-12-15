@@ -1,4 +1,4 @@
-/* Sala de escucha — tocadiscos vintage (v1.2) — ECHOES OF WHO I WAS
+/* Sala de escucha — tocadiscos vintage (v1.2) — Remor d’estels
    - Un disco por año: el álbum que más escuché (data/echoes-data.js → spotify.albums).
    - Caja de fundas con portada (covers.js). Saca un disco arrastrándolo al plato o pulsándolo.
    - Brazo en S: bájalo sobre el disco para reproducir, súbelo para parar. START/STOP hace lo mismo.

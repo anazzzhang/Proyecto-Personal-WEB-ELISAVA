@@ -1,4 +1,4 @@
-/* Galàxia de lletres (v6.0) — ECHOES OF WHO I WAS
+/* Galàxia de lletres (v6.0) — Remor d’estels
    Nebuloses, una galàxia espiral, un estel, Saturn i una estrella fets de caràcters dins de caselles
    d'una retícula fixa. Cada cos és la cançó que més vaig escoltar un any (2021–2026).
    Es mouen com els peixos de la v5.9: deriven, el cos segueix el camí que fan (es corba), no passen per sobre

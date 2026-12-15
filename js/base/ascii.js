@@ -1,4 +1,4 @@
-/* Portadas en ASCII — ECHOES OF WHO I WAS (v5.5)
+/* Portadas en ASCII — Remor d’estels (v5.5)
    Cada portada se lee en un canvas pequeño y se vuelve a dibujar con caracteres dentro de un disco
    (círculo con agujero central). Los caracteres titilan y un anillo de luz recorre el disco del
    centro hacia fuera. Al pasar el cursor se ve la portada normal (CSS: .ascii-on:hover).

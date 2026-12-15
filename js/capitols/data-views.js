@@ -1,4 +1,4 @@
-/* Vistes de dades — ECHOES OF WHO I WAS
+/* Vistes de dades — Remor d’estels
    Llegeix window.ECHOES_DATA (data/echoes-data.js), generat per herramientas/procesar_datos.py.
    · 03 · El ritme: els minuts del Wrapped d'aquest any comparats amb el primer any (en dies).
    · 04B · Cançons que es van quedar enrere: la data de l'última vegada que van sonar. */

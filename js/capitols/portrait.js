@@ -1,4 +1,4 @@
-/* 06 · Lo que el archivo ve de mí — ECHOES OF WHO I WAS (v4.0, solo Spotify)
+/* 06 · Lo que el archivo ve de mí — Remor d’estels (v4.0, solo Spotify)
    Seis rasgos deducidos de los datos agregados (window.ECHOES_DATA.spotify). Cada rasgo separa
    LA PRUEBA (cifras calculadas aquí, nada escrito a mano) de MI LECTURA (interpretación de Ana, borrador). */
 (() => {

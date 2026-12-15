@@ -1,3 +1,15 @@
+## 2026-12-15 (3) — Constelaciones sin cruces y fuera «Echoes of who I was» (v6.12)
+
+- Ana subió una versión nueva de `sky.js`, que se integra tal cual en `js/cel/sky.js`. Cambia cómo se dibuja la constelación de cada año:
+  - Antes era una sola línea que iba de estrella en estrella por la más cercana y podía cruzarse.
+  - Ahora es un **árbol de expansión mínimo** (algoritmo de Prim) sobre las estrellas del año: las líneas nunca se cruzan, porque el árbol mínimo euclídeo está dentro de la triangulación de Delaunay.
+  - Cada línea se dibuja por separado y se enciende en secuencia a partir de la estrella más escuchada.
+- Ana pidió **quitar «Echoes of who I was»**. Sale del pie de la web, de la portada del PDF, del README y de los encabezados de los archivos de código. Las claves internas (`ECHOES_DATA`, `echoes-…`) y el nombre del repositorio no cambian, porque no se ven y cambiarlos rompería enlaces y preferencias guardadas.
+- PDF regenerado.
+- Comprobado: constelaciones de 2, 6 y 12 estrellas (con 1, 5 y 11 líneas) sin errores; el pie dice «REMOR D’ESTELS — EL QUE EL CEL NO OBLIDA».
+
+---
+
 ## 2026-12-15 (2) — Título nuevo: «Remor d’estels» (v6.11)
 
 - Ana pidió un título más original, en catalán y más poético. Tras varias rondas de propuestas eligió **«Remor d’estels»** («murmullo de estrellas») con el subtítulo **«el que el cel no oblida»**.

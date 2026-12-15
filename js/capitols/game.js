@@ -1,4 +1,4 @@
-/* 05 · Juega: ¿en qué año lo escuchaba? — ECHOES OF WHO I WAS (v2.3)
+/* 05 · Juega: ¿en qué año lo escuchaba? — Remor d’estels (v2.3)
    Seis rondas. Aparece una portada girando; quien visita elige un año. Los años correctos salen de los datos:
    el año en que el álbum estuvo entre mis más escuchados (spotify.albums) o su mes pico (spotify.wheel).
    Si un álbum fue importante en dos años, los dos valen. */

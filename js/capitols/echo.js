@@ -1,4 +1,4 @@
-/* Tu eco — ECHOES OF WHO I WAS (v1.4)
+/* Tu eco — Remor d’estels (v1.4)
    La web pasa el turno al visitante: elige el año en que empieza su archivo y responde a tres fragmentos.
    Con eso se dibuja su propio disco (canvas), que puede guardar como imagen o convertir en una cápsula
    del tiempo (.ics) para releer dentro de un año. Nada sale de su navegador: se guarda solo en su

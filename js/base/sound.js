@@ -1,4 +1,4 @@
-/* So de la web (v6.3) — ECHOES OF WHO I WAS
+/* So de la web (v6.3) — Remor d’estels
    Música ambient generada en directe amb Web Audio (no és cap cançó ni cap arxiu: són acords lents,
    notes soltes i aire, sintetitzats al navegador) i un «ding» celestial quan el cursor passa per una estrella.
    · Els navegadors no deixen sonar res fins que la persona toca la pàgina: el so s'activa al primer clic o tecla.

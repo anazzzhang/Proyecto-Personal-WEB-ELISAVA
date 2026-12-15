@@ -1333,5 +1333,4 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 
 /* ===================================================== v6.11 · títol nou: Remor d’estels + subtítol */
 .sky-title .sky-sub{display:block;font-size:.34em;line-height:1;margin-top:.35em}
-.ft-old{color:var(--muted)}
 @media(max-width:520px){.wordmark{font-size:13px;white-space:nowrap}}

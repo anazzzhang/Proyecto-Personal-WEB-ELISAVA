@@ -1,4 +1,4 @@
-/* Portadas de Spotify compartidas (tocadiscos, calendario, ruleta) — ECHOES OF WHO I WAS
+/* Portadas de Spotify compartidas (tocadiscos, calendario, ruleta) — Remor d’estels
    Se piden a Spotify (oEmbed) desde el navegador de quien visita y se guardan en su localStorage.
    No se suben al repositorio. Si Spotify no responde, se dibuja una etiqueta monocroma con iniciales. */
 (() => {

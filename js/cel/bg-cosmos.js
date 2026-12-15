@@ -1,4 +1,4 @@
-/* Fons de tota la web (v6.2) — ECHOES OF WHO I WAS
+/* Fons de tota la web (v6.2) — Remor d’estels
    Un cel fix darrere de tots els capítols perquè la web sigui un sol espai: estrelles de píxel,
    petites estrelles de caràcters dins de caselles (com la galàxia de la portada), núvols de pols
    de caselles i, de tant en tant, un estel fugaç de píxels.

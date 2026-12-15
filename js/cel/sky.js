@@ -1,4 +1,4 @@
-/* El cielo — portada de ECHOES OF WHO I WAS (v4.0)
+/* El cielo — portada de Remor d’estels (v4.0)
    Idea: la luz de una estrella tarda años en llegar; cuando la miramos, vemos su pasado.
    Cada estrella es una de las 60 canciones que más escuché (spotify.stars, datos agregados).
    · Posición: por año (2021 a la izquierda → 2026 a la derecha), estable para cada canción.
@@ -71,29 +71,41 @@
     if (year == null) return;
     const W = field.clientWidth, H = field.clientHeight;
     lines.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    // constelación: desde la primera canción del año, unir siempre con la estrella más cercana aún no unida
-    const pool = items.filter(it => it.s.year === year).sort((a, b) => b.s.hours - a.s.hours).slice(0, 12)
-      .map(it => ({ p: [it.x / 100 * W, it.y / 100 * H], f: it.s.first }));
-    if (!pool.length) return;
-    pool.sort((a, b) => a.f.localeCompare(b.f));
-    const pts = [pool.shift().p];
-    while (pool.length) {
-      const [lx, ly] = pts[pts.length - 1];
-      let bi = 0, bd = Infinity;
-      pool.forEach((q, i) => { const d = Math.hypot(q.p[0] - lx, q.p[1] - ly); if (d < bd) { bd = d; bi = i; } });
-      pts.push(pool.splice(bi, 1)[0].p);
-    }
+    // constelación: árbol de expansión mínimo (Prim) sobre las estrellas del año.
+    // El árbol mínimo euclídeo es un subgrafo de la triangulación de Delaunay: sus líneas nunca se cruzan.
+    const pts = items.filter(it => it.s.year === year).sort((a, b) => b.s.hours - a.s.hours).slice(0, 12)
+      .map(it => [it.x / 100 * W, it.y / 100 * H]);
+    const n = pts.length;
+    if (!n) return;
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
     area = [Math.min(...xs) - AREA_PAD, Math.min(...ys) - AREA_PAD, Math.max(...xs) + AREA_PAD, Math.max(...ys) + AREA_PAD];
-    if (pts.length < 2) return;
-    const pl = document.createElementNS(NS, 'polyline');
-    pl.setAttribute('points', pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '));
-    const len = pts.reduce((s, p, i) => i ? s + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0);
-    pl.style.strokeDasharray = len; pl.style.strokeDashoffset = len;
-    lines.appendChild(pl);
+    if (n < 2) return;
+    const inT = new Array(n).fill(false), best = new Array(n).fill(Infinity), par = new Array(n).fill(-1);
+    best[0] = 0;
+    const edges = [];                   // aristas en el orden en que crece la constelación
+    for (let k = 0; k < n; k++) {
+      let u = -1;
+      for (let i = 0; i < n; i++) if (!inT[i] && (u < 0 || best[i] < best[u])) u = i;
+      inT[u] = true;
+      if (par[u] >= 0) edges.push([par[u], u]);
+      for (let v = 0; v < n; v++) if (!inT[v]) {
+        const d = Math.hypot(pts[v][0] - pts[u][0], pts[v][1] - pts[u][1]);
+        if (d < best[v]) { best[v] = d; par[v] = u; }
+      }
+    }
+    // líneas: una por arista, encendidas en secuencia desde la estrella más escuchada
+    edges.forEach(([a, b], i) => {
+      const [p, q] = [pts[a], pts[b]];
+      const pl = document.createElementNS(NS, 'polyline');
+      pl.setAttribute('points', `${p[0].toFixed(1)},${p[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`);
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      pl.style.strokeDasharray = len; pl.style.strokeDashoffset = len;
+      pl.style.transitionDelay = (i * 0.12).toFixed(2) + 's';
+      lines.appendChild(pl);
+      requestAnimationFrame(() => { pl.style.strokeDashoffset = 0; });
+    });
     // nodos: pequeños círculos huecos, como en un mapa de estrellas bordado
     pts.forEach((p, i) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); c.setAttribute('r', i === 0 ? 4 : 2.4); c.style.animationDelay = (0.25 + i * 0.07).toFixed(2) + 's'; lines.appendChild(c); });
-    requestAnimationFrame(() => { pl.style.strokeDashoffset = 0; });
   }
 
   /* ------------------------------------------------ tarjeta al pasar por encima */

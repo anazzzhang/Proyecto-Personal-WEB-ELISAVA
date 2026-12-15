@@ -1,4 +1,4 @@
-/* Scroll con luz y tipografía — ECHOES OF WHO I WAS (v1.0)
+/* Scroll con luz y tipografía — Remor d’estels (v1.0)
    1. Titulares que se enfocan palabra a palabra al entrar (como un recuerdo que vuelve).
    2. Barrido de luz sobre la parte en cursiva de cada titular.
    3. Bandas tipográficas en movimiento: letras huecas que se rellenan bajo un foco; reaccionan a la velocidad.

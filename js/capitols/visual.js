@@ -1,4 +1,4 @@
-/* Capa visual — ECHOES OF WHO I WAS
+/* Capa visual — Remor d’estels
    · Archivo horizontal (02): artistas, noche y BTS, con portadas que entran escalonadas con el scroll.
    · Pregunta (01): se ilumina palabra a palabra; anillo de canciones olvidadas.
    · Ritme (03): los minutos del año se cuentan con el scroll.

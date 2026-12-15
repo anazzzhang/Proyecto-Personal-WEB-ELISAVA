@@ -1,7 +1,7 @@
 # Remor d’estels
 ## el que el cel no oblida
 
-Un autorretrat digital. Nombre de trabajo del proyecto hasta el 15.12.2026: *Echoes of who I was*.
+Un autorretrat digital.
 
 Proyecto web de Proyecto Personal — ELISAVA, desarrollado por Ana Zhang.
 
