@@ -1,3 +1,21 @@
+## 2026-12-16 (6) — La colección como estantería de lomos (v6.21)
+
+- Ana (con una referencia de lomos de libros de tipografías): «quiero que sea de discos».
+- **La colección ahora es una estantería:** los discos están de canto y solo se ven los lomos, apoyados sobre una línea (la balda).
+  - Son **12 discos, dos por año** (antes seis): los dos álbumes más escuchados de cada año, de 2021 a 2026.
+  - **El grosor de cada lomo es proporcional a las horas escuchadas** de ese disco (dato real). Debajo: «LA COL·LECCIÓ · 12 DISCOS» y «GRUIX DEL LLOM = HORES ESCOLTADES».
+  - En cada lomo: el título en vertical, el artista en pequeño y el año abajo (21…26).
+  - Para dar ritmo, los lomos alternan cuatro acabados (color de la portada, papel crema, negro, solo contorno) y tres letras (serif, serif cursiva, sans en mayúsculas); algunas alturas varían un poco.
+  - El título se ajusta de tamaño hasta caber entero, sin puntos suspensivos, en cualquier pantalla.
+  - El último disco queda inclinado, apoyado al final de la balda.
+- **Interacción igual que antes:** al pasar el cursor el lomo sube (se «saca» el disco); se pone en el plato pulsándolo o arrastrándolo; el hueco del que está en el plato queda como un contorno con «AL PLAT», que brilla con la música.
+- El título del bloque pasa a «04A · DOS DISCOS PER ANY».
+- Se eliminan los estilos de la cuadrícula de fundas (`depurar_css.py`).
+- README, CONTEXT y PDF actualizados.
+- Comprobado en escritorio (1440) y móvil (390): sin errores ni desbordamiento.
+
+---
+
 ## 2026-12-16 (5) — Tocadiscos de acrílico transparente y colección de fundas (v6.19–v6.20)
 
 - Ana: «más elegante; por translúcido me refiero a que se vea la mecánica del tocadiscos; y los discos, mejor que sean solo las cajas».

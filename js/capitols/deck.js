@@ -1,6 +1,6 @@
 /* Sala de escucha — tocadiscos vintage (v1.2) — Remor d’estels
-   - Un disco por año: el álbum que más escuché (data/echoes-data.js → spotify.albums).
-   - Caja de fundas con portada (covers.js). Saca un disco arrastrándolo al plato o pulsándolo.
+   - Dos discos por año: los álbumes que más escuché (data/echoes-data.js → spotify.albums).
+   - Estantería de lomos (v6.21): el grosor es proporcional a las horas. Saca un disco arrastrándolo al plato o pulsándolo.
    - Brazo en S: bájalo sobre el disco para reproducir, súbelo para parar. START/STOP hace lo mismo.
    - Estroboscopio: los puntos del borde parecen quietos a 33⅓ exactas; con el pitch, derivan.
    - Música real: reproductor oficial de Spotify (Embed iFrame API), canción más escuchada del disco.
@@ -22,8 +22,8 @@
   const nf1 = new Intl.NumberFormat('ca-ES', { maximumFractionDigits: 1 });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const seen = new Set();
-  const records = D.spotify.albums.filter(a => !seen.has(a.year) && seen.add(a.year));
+  // v6.21 · tots els discos de la col·lecció (dos per any), ordenats per any
+  const records = D.spotify.albums.slice();
   window.EchoesDeck = { records, load: i => load(i) };
 
   /* ---------------------------------------------------------- disco del plato */
@@ -32,20 +32,41 @@
   vinyl.innerHTML = '<span class="v-grooves"></span><span class="v-label"><span class="v-art"></span><b></b></span><span class="v-hole"></span>';
   const vArt = vinyl.querySelector('.v-art'), vYear = vinyl.querySelector('.v-label b');
 
-  /* ---------------------------------------------------------- caja de fundas */
+  /* ---------------------------------------------------------- prestatge de lloms (v6.21)
+     Cada disc és un llom dret al prestatge. El gruix és proporcional a les hores escoltades;
+     l’estil del llom alterna per donar-hi ritme; la mida del títol s’ajusta perquè hi càpiga sencer.
+     L’últim disc queda inclinat, recolzat al final del prestatge. */
+  const LOOKS = ['cover', 'paper', 'dark', 'line', 'cover', 'dark', 'paper', 'cover', 'line', 'dark', 'cover', 'paper'];
+  const FACES = ['serif', 'caps', 'italic', 'caps', 'serif', 'italic'];
   const sleeves = records.map((r, i) => {
     const s = document.createElement('button');
-    s.type = 'button'; s.className = 'sleeve'; s.dataset.i = i;
+    s.type = 'button';
+    s.className = `sleeve spine lk-${LOOKS[i % LOOKS.length]} fc-${FACES[i % FACES.length]}${i === records.length - 1 ? ' sp-lean' : ''}`;
+    s.dataset.i = i;
+    s.style.setProperty('--h', r.hours);
     s.setAttribute('role', 'listitem');
-    s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Posa’l al plat.`);
-    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-jacket"><span class="sl-cover"></span></span><span class="sl-meta"><span><b>${esc(r.album)}</b> ${esc(r.artist)}</span><u>${r.year}</u></span>`;
-    C && C.paint(s.querySelector('.sl-cover'), r);
+    s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}, ${nf1.format(r.hours)} hores. Posa’l al plat.`);
+    s.innerHTML = `<span class="sp-cover"></span><span class="sp-text"><b class="sp-title">${esc(r.album)}</b><span class="sp-artist">${esc(r.artist)}</span></span><u class="sp-year">${String(r.year).slice(2)}</u>`;
+    C && C.paint(s.querySelector('.sp-cover'), r, ' ');
     crate.appendChild(s);
     bindDrag(s, i);
     return s;
   });
 
-  /* v6.19 · la col·lecció són només les fundes dels discos (una graella de portades); vegeu .jackets al CSS */
+  // el títol es fa petit fins que hi cap sencer (sense punts suspensius), sigui quina sigui la mida de la pantalla
+  function fitSpines() {
+    sleeves.forEach(s => {
+      const t = s.querySelector('.sp-title'), a = s.querySelector('.sp-artist'), cs = getComputedStyle(s);
+      const room = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (a.offsetParent ? a.offsetHeight + 7 : 0);
+      let f = s.classList.contains('fc-caps') ? 15 : 21;
+      t.style.maxHeight = 'none'; t.style.flex = 'none'; t.style.fontSize = f + 'px';
+      while (f > 9 && t.offsetHeight > room) t.style.fontSize = (f -= .5) + 'px';
+      t.style.maxHeight = t.style.flex = '';
+    });
+  }
+  fitSpines();
+  if (document.fonts) { document.fonts.ready.then(fitSpines); document.fonts.addEventListener('loadingdone', fitSpines); }
+  if ('ResizeObserver' in window) { let w0 = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== w0) { w0 = w; fitSpines(); } }).observe(crate); }
 
   let current = -1;
   function load(i) {
@@ -93,12 +114,12 @@
       if (!down) return;
       if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) {
         moved = true;
-        const d = s.querySelector('.sl-disc').getBoundingClientRect();
+        const d = s.getBoundingClientRect();
         ghost = document.createElement('div');
         ghost.className = 'tt-ghost';
-        ghost.style.width = ghost.style.height = Math.max(d.width, 120) + 'px';
+        ghost.style.width = ghost.style.height = Math.max(d.height * .55, 120) + 'px';
         ghost.innerHTML = '<span class="v-grooves"></span><span class="v-label"><span class="v-art"></span></span>';
-        const art = s.querySelector('.sl-cover img'); if (art) ghost.querySelector('.v-art').appendChild(art.cloneNode());
+        const art = s.querySelector('.sp-cover img'); if (art) ghost.querySelector('.v-art').appendChild(art.cloneNode());
         document.body.appendChild(ghost);
         s.classList.add('lifting');
       }
@@ -314,5 +335,5 @@
   }
 
   // Estado inicial: el disco más reciente en el plato, parado.
-  load(records.length - 1);
+  load(records.findIndex(r => r.year === records[records.length - 1].year));   // el disc més escoltat de l’últim any
 })();

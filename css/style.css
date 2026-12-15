@@ -476,20 +476,10 @@ html:after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;o
 .crate{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,24px);margin-top:clamp(28px,4vw,56px);padding-top:clamp(30px,3vw,48px);padding-left:0}
 .crate.nudge{animation:nudge .5s}
 .sleeve{appearance:none;border:0;background:none;padding:0;color:inherit;font:inherit;position:relative;cursor:grab;text-align:left;touch-action:none;--lift:0}
-.sl-disc{position:absolute;left:8%;right:8%;top:-24%;aspect-ratio:1;border-radius:50%;background:#0b0b0b;transform:translateY(calc(var(--lift) * -18%));transition:transform .7s var(--ease-soft),opacity .5s;overflow:hidden}
-.sl-disc .v-grooves{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b0b 0 1.2px,#1d1d1d 1.2px 2.2px)}
-.sl-cover{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--soft);box-shadow:0 14px 28px rgba(0,0,0,.25);filter:grayscale(1) brightness(.85);transition:filter .7s var(--ease-soft),transform .7s var(--ease-soft)}
-.sl-meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font:9px var(--mono);letter-spacing:.12em;color:var(--muted)}
-.sl-meta b{color:var(--ink);font-weight:500}
-.sl-meta i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .sleeve:hover,.sleeve:focus-visible{--lift:1;outline:none}
-.sleeve:hover .sl-cover,.sleeve:focus-visible .sl-cover{filter:none;transform:translateY(-3px)}
-.sleeve:focus-visible .sl-cover{outline:1px solid var(--ink);outline-offset:4px}
+
 .sleeve.out{cursor:default}
-.sleeve.out .sl-disc{opacity:0}
-.sleeve.out .sl-cover{filter:grayscale(1) brightness(.6);transform:none}
-.sleeve.out .sl-meta b:after{content:none}
-.sleeve.lifting .sl-disc{opacity:0}
 
 @media(max-width:900px){
   .listen-grid{grid-template-columns:1fr}
@@ -760,7 +750,7 @@ html,body{overflow-x:clip}
    v2.4 — Todo sigue la forma del disco: fuera las esquinas
    =================================================================== */
 /* portadas como pequeños vinilos */
-.sl-cover,.v-art{border-radius:50%}
+.v-art{border-radius:50%}
 
 /* días de los 72.000 minutos: puntos */
 .wr-cells i{border-radius:50%}
@@ -1395,24 +1385,42 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 @media(max-width:800px){.tt-brand{font-size:15px!important}.tt-mech .m-lab{display:none}.listen .tt{margin-bottom:40px}.tt-plinth .deck-sound{bottom:-36px!important;right:0!important}}
 @media(prefers-reduced-motion:reduce){.is-playing .tt-mech .m-belt,.is-playing .tt-mech .m-pulley{animation:none}}
 
-/* ===================================================== v6.19 · la col·lecció: només les fundes
-   Sis portades quadrades (un disc per any), en una graella. La que és al plat queda com una funda buida. */
-.crate.jackets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin:0;padding:0}
-.jackets .sleeve{display:flex;flex-direction:column;gap:9px;cursor:grab;position:relative;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
-.jackets .sl-disc{display:none}
-.jackets .sl-jacket{position:relative;display:block;aspect-ratio:1;border-radius:2px;overflow:hidden;background:rgba(235,230,218,.05);
-  box-shadow:0 0 0 1px rgba(235,230,218,.14),0 14px 28px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .5s}
-.jackets .sl-cover{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important;transform:none!important;filter:grayscale(.35) brightness(.9);transition:filter .5s}
-.jackets .sl-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.jackets .sl-cover .cv-fallback{position:absolute;inset:0;display:grid;place-items:center;background:rgba(235,230,218,.06);color:var(--ink);font:400 clamp(18px,2vw,30px) var(--serif)}
-.jackets .sleeve:hover .sl-jacket,.jackets .sleeve:focus-visible .sl-jacket{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(235,230,218,.4),0 22px 40px rgba(0,0,0,.55)}
-.jackets .sleeve:hover .sl-cover,.jackets .sleeve:focus-visible .sl-cover{filter:none}
-.jackets .sl-meta{display:flex;flex-direction:column;gap:3px;background:none!important;box-shadow:none!important;height:auto!important;padding:0!important;margin:0;font:400 11px/1.3 var(--sans)}
-.jackets .sl-meta>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
-.jackets .sl-meta b{display:block;font:400 clamp(14px,1.1vw,17px)/1.2 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jackets .sl-meta u{text-decoration:none;font:500 9px var(--mono);letter-spacing:.14em;color:var(--muted)}
-.jackets .sleeve.out .sl-jacket{background:transparent;box-shadow:inset 0 0 0 1px rgba(235,230,218,.4),0 0 calc(var(--vu,0) * 30px) rgba(235,230,218,.25)}
-.jackets .sleeve.out .sl-cover{opacity:.12}
-.jackets .sleeve.out .sl-meta u:after{content:" · AL PLAT";color:var(--ink)}
-.jackets .sleeve.lifting .sl-jacket{opacity:.4}
-@media(max-width:900px){.crate.jackets{gap:18px 12px}}
+/* v6.21 · LA COL·LECCIÓ COM UN PRESTATGE DE LLOMS ---------------------------------------
+   Discos drets, de cantó. Gruix = hores escoltades (--h). Estils alterns: portada, paper, fosc, línia. */
+.shelf-wrap{margin:0}
+.crate.shelf{--sh:clamp(240px,25vw,350px);display:flex;align-items:flex-end;gap:3px;height:var(--sh);padding:0 34px 0 0;margin:0;border-bottom:1px solid rgba(235,230,218,.55);position:relative}
+.shelf .spine{appearance:none;flex:calc(var(--h) + 28) 1 0;min-width:22px;height:100%;position:relative;overflow:hidden;padding:12px 0 30px;border:0;border-radius:2px 2px 0 0;cursor:grab;touch-action:none;
+  display:flex;justify-content:center;color:var(--ink);background:#151515;font:inherit;text-align:left;
+  transform:translateY(var(--pull,0px));transition:transform .55s var(--ease-soft),box-shadow .55s var(--ease-soft),opacity .4s}
+.shelf .spine:nth-child(3n){height:96%}.shelf .spine:nth-child(4n+1){height:98.5%}
+.sp-text{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;gap:7px;max-height:100%;overflow:hidden;position:relative;z-index:1}
+.sp-title{font:400 21px/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%}
+.sp-artist{font:500 8.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:38%;flex:none}
+.sp-year{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);z-index:1;text-decoration:none;font:500 9px/1 var(--sans);letter-spacing:.06em}
+.fc-caps .sp-title{font:600 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.fc-italic .sp-title{font-style:italic}
+/* estils del llom */
+.sp-cover{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s}
+.sp-cover img{position:absolute;left:50%;top:50%;width:900%;height:auto;max-width:none;transform:translate(-50%,-50%);filter:blur(1px) saturate(.75)}
+.sp-cover.has-img{opacity:1}
+.sp-cover.has-img:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,8,8,.45),rgba(8,8,8,.7))}
+.shelf .spine.lk-cover{background:#202020}
+.shelf .spine.lk-paper{background:#e4dfd3;color:#0b0b0b}
+.shelf .spine.lk-paper .sp-cover,.shelf .spine.lk-dark .sp-cover,.shelf .spine.lk-line .sp-cover{display:none}
+.shelf .spine.lk-dark{background:#0e0e0e;box-shadow:inset 0 0 0 1px rgba(235,230,218,.16)}
+.shelf .spine.lk-line{background:transparent;box-shadow:inset 0 0 0 1px rgba(235,230,218,.6)}
+.shelf .spine.lk-line .sp-title{font-weight:400}
+.shelf .spine.sp-lean:not(.out){transform-origin:0 100%;transform:translateY(var(--pull,0px)) rotate(5deg)}
+/* treure un disc: el llom puja */
+.shelf .spine:hover,.shelf .spine:focus-visible{--pull:-16px;outline:none;box-shadow:0 18px 30px rgba(0,0,0,.6)}
+.shelf .spine.lk-dark:hover,.shelf .spine.lk-dark:focus-visible{box-shadow:inset 0 0 0 1px rgba(235,230,218,.5),0 18px 30px rgba(0,0,0,.6)}
+.shelf .spine:focus-visible{box-shadow:0 0 0 1px var(--ink),0 18px 30px rgba(0,0,0,.6)}
+.shelf .spine.lifting{opacity:.35}
+/* el que és al plat: el forat al prestatge */
+.shelf .spine.out{cursor:default;--pull:0px;background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(235,230,218,.35),0 0 calc(var(--vu,0) * 26px) rgba(235,230,218,.22)!important}
+.shelf .spine.out .sp-cover{display:none}
+.shelf .spine.out .sp-title,.shelf .spine.out .sp-artist{opacity:0}
+.shelf .spine.out:before{content:"AL PLAT";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;font:500 9px var(--sans);letter-spacing:.2em;color:var(--ink)}
+.shelf-note{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:9px 0 0;font:500 9px/1.4 var(--sans);letter-spacing:.14em;color:var(--ink)}
+@media(max-width:900px){.crate.shelf{--sh:280px;gap:2px;padding-right:24px}.shelf .spine{min-width:24px;padding-bottom:26px}.sp-artist{display:none}.shelf-note{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){.shelf .spine{transition:none}}
