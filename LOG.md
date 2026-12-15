@@ -1,3 +1,18 @@
+## 2026-12-15 (4) — Menos BTS, más artistas (v6.13)
+
+- Ana: «reduce la palabra BTS o que no aparezca tanto; reparte algunos artistas».
+- En el texto visible de la página, «BTS» aparecía 5 veces; ahora aparece 2 (en la lista de artistas más escuchados de 02 y como una fila más del panel «Tornar»).
+- **02 · Tornar:** antes era un panel solo de BTS (sus horas año a año). Ahora muestra los **8 artistas que volvieron a mi top 5 en más de un año**, con un punto por año (lleno si ese año estaban):
+  - BTS (6 años);
+  - ENHYPEN, TOMORROW X TOGETHER, SEVENTEEN, Jung Kook, Bad Bunny, Tate McRae y Daniel Caesar (2 años cada uno).
+  - Se calcula a partir de los datos, sin escribir nada a mano.
+- **06 · El retrat:**
+  - El rasgo «moltes llengües» compara el artista más escuchado del primer y del último año (ENHYPEN → Daniel Caesar), en lugar de listas en las que BTS salía dos veces.
+  - El rasgo «sempre torna als mateixos llocs» habla de los 8 artistas que vuelven y cierra con «Només un hi és els 6 anys», sin repetir el nombre.
+- Comprobado en escritorio y móvil sin errores.
+
+---
+
 ## 2026-12-15 (3) — Constelaciones sin cruces y fuera «Echoes of who I was» (v6.12)
 
 - Ana subió una versión nueva de `sky.js`, que se integra tal cual en `js/cel/sky.js`. Cambia cómo se dibuja la constelación de cada año:

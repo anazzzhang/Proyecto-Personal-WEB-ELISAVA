@@ -1,5 +1,5 @@
 /* Capa visual — Remor d’estels
-   · Archivo horizontal (02): artistas, noche y BTS, con portadas que entran escalonadas con el scroll.
+   · Archivo horizontal (02): artistas, noche y los artistas a los que vuelvo, con portadas que entran escalonadas con el scroll.
    · Pregunta (01): se ilumina palabra a palabra; anillo de canciones olvidadas.
    · Ritme (03): los minutos del año se cuentan con el scroll.
    Portadas: Spotify oEmbed desde el navegador de quien visita (covers.js). */
@@ -60,16 +60,18 @@
       it.innerHTML = `<b>${y.year}</b><span class="hs-dots">${'<i></i>'.repeat(Math.max(1, pct(y.nightShare)))}</span><em>${pct(y.nightShare)}</em>`;
       N.appendChild(it);
     });
-    // Volví: el artista que está en mi top 5 todos los años, y sus horas cada año
-    const always = ys[0].topArtists.map(a => a.name).filter(n => ys.every(y => y.topArtists.some(a => a.name === n)));
+    // Tornar (v6.13): els artistes que van tornar al meu top 5 en més d'un any. Un punt per any:
+    // ple si aquell any hi eren. Així es veu que no torno a un sol lloc, sinó a uns quants.
+    const back = {};
+    ys.forEach((y, yi) => y.topArtists.forEach(a => { (back[a.name] = back[a.name] || new Set()).add(yi); }));
+    const ret = Object.entries(back).filter(([, s]) => s.size > 1)
+      .sort((a, b) => b[1].size - a[1].size || Math.min(...a[1]) - Math.min(...b[1]));
     const bn = document.getElementById('hs-back-num'), B = document.getElementById('hs-backs');
-    if (always.length && B) {
-      const who = always[0];
-      bn.innerHTML = `a <b>${esc(who)}</b>, els ${ys.length} anys`;
-      const hs = ys.map(y => y.topArtists.find(a => a.name === who).hours), mx = Math.max(...hs);
-      ys.forEach((y, i) => {
-        const it = document.createElement('span'); it.className = 'hs-it hs-row'; it.style.setProperty('--k', i);
-        it.innerHTML = `<b>${y.year}</b><span class="hs-bar"><i style="width:${(hs[i] / mx * 100).toFixed(1)}%"></i></span><em>${nf.format(Math.round(hs[i]))} h</em>`;
+    if (ret.length && B) {
+      bn.innerHTML = `<b>${ret.length}</b> artistes que van tornar al meu top 5`;
+      ret.forEach(([name, s], i) => {
+        const it = document.createElement('span'); it.className = 'hs-it hs-row hs-ret'; it.style.setProperty('--k', i);
+        it.innerHTML = `<b>${esc(name)}</b><span class="hs-yrs">${ys.map((y, yi) => `<i class="${s.has(yi) ? 'on' : ''}" title="${y.year}"></i>`).join('')}</span><em>${s.size}</em>`;
         B.appendChild(it);
       });
     } else if (B) B.closest('.hs-panel').remove();

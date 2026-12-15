@@ -9,6 +9,8 @@
   const pct = x => Math.round(x * 100);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const first = sp.years[0], last = sp.years[sp.years.length - 1];
+  // artistes que tornen al top 5 en més d'un any (v6.13: el retrat ja no gira al voltant d'un sol nom)
+  const returning = (() => { const c = {}; sp.years.forEach(y => y.topArtists.forEach(a => { c[a.name] = (c[a.name] || 0) + 1; })); return Object.keys(c).filter(k => c[k] > 1).sort((a, b) => c[b] - c[a]); })();
   const always = first.topArtists.map(a => a.name).filter(n => sp.years.every(y => y.topArtists.some(a => a.name === n)));
   const byPlays = [...(sp.stars || [])].sort((a, b) => b.plays - a.plays);
   const gone = sp.forgotten || [];
@@ -18,12 +20,12 @@
   const traits = [
     {
       t: 'Algú que va passar d’una sola escena a moltes llengües.',
-      proof: `${nf.format(first.artists)} artistes diferents el ${first.year}; ${nf.format(last.artists)} el ${last.year}. El ${first.year} manaven ${esc(first.topArtists.slice(0, 2).map(a => a.name).join(' i '))}; el ${last.year}, ${esc(last.topArtists.slice(0, 3).map(a => a.name).join(', '))}.`,
+      proof: `${nf.format(first.artists)} artistes diferents el ${first.year}; ${nf.format(last.artists)} el ${last.year}. El ${first.year}, el més escoltat era ${esc(first.topArtists[0].name)}; el ${last.year}, ${esc(last.topArtists[0].name)}.`,
       read: 'El gust es va obrir. No vaig deixar d’estimar el d’abans, però va deixar de ser l’únic.',
     },
     always.length && {
       t: 'Algú que ho canvia gairebé tot, però sempre torna als mateixos llocs.',
-      proof: `${esc(always[0])} és l’únic artista que apareix al meu top 5 els ${sp.years.length} anys.`,
+      proof: `${returning.length} artistes han tornat al meu top 5 en més d’un any (${esc(returning.slice(1, 5).join(', '))}…). Només un hi és els ${sp.years.length} anys.`,
       read: 'El que és constant no és el que més sona, sinó el que no se’n va mai.',
     },
     {
