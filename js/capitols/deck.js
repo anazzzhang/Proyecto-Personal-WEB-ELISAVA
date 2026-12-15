@@ -50,10 +50,10 @@
   function layoutStack() {
     if (!crate.classList.contains('stack')) return;
     // v6.5: tots els vinils amb la mateixa inclinació i la barra just a sobre del seu disc: es llegeix com una pila
-    const n = sleeves.length, plinth = deck.querySelector('.tt-plinth'), A = 76, BAR = 24, GAP = 10;
+    const n = sleeves.length, plinth = deck.querySelector('.tt-plinth'), A = 66, BAR = 24, GAP = 12;   // v6.18: menys inclinats, es veuen millor
     const avail = innerWidth < 900 ? Math.min(760, innerWidth * 1.7) : Math.max(360, (plinth ? plinth.getBoundingClientRect().height : 600) * 1.18);
     const c = Math.cos(A * Math.PI / 180);
-    const W = Math.max(170, Math.min(crate.clientWidth * 0.92, innerWidth < 900 ? 300 : 420, (avail - n * (BAR + GAP)) / (n * c)));
+    const W = Math.max(150, Math.min(crate.clientWidth * 0.8, innerWidth < 900 ? 260 : 340, (avail - n * (BAR + GAP)) / (n * c)));
     crate.style.setProperty('--w', W.toFixed(0) + 'px');
     sleeves.forEach(s => {
       s.classList.remove('down');

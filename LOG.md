@@ -1,3 +1,20 @@
+## 2026-12-16 (4) — Tocadiscos translúcido y discos arreglados (v6.18)
+
+- Ana: «arregla los discos y el tocadiscos, hazlo translúcido, que siga la estética de la web».
+- **Tocadiscos de vidrio oscuro:** se mantienen las formas redondas y las patitas de la v6.17, pero:
+  - la carcasa es translúcida, con desenfoque (`backdrop-filter`): se ven el cielo y las estrellas a través;
+  - un borde fino de luz y una línea de brillo arriba;
+  - el plato es un anillo de vidrio y el brazo, una línea crema con un brillo suave;
+  - el START/STOP, el «33⅓», el pitch y «CRUIXIT» son de contorno; al pulsarlos se rellenan de crema.
+- **Discos de la colección:**
+  - menos inclinados (66° en lugar de 76°), así el vinilo y su etiqueta se ven mejor;
+  - las etiquetas a todo color;
+  - las barras de nombre son de vidrio, más anchas que el disco, para que quepan el título y el artista enteros, y al pasar el cursor se encienden.
+- **Corregido:** en el móvil la colección ensanchaba la página (columna de la rejilla sin `minmax(0, …)`); ya no hay desbordamiento. El botón «CRUIXIT» pasa debajo del tocadiscos para no tapar el brazo.
+- Comprobado en escritorio y móvil sin errores.
+
+---
+
 ## 2026-12-16 (3) — Tocadiscos más mono (v6.17)
 
 - Ana: «haz el tocadiscos más mono».
