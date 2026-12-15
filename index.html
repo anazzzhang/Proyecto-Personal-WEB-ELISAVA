@@ -14,24 +14,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=6.18">
-  <script src="./data/echoes-data.js?v=6.18" defer></script>
-  <script src="./js/base/script.js?v=6.18" defer></script>
-  <script src="./js/capitols/data-views.js?v=6.18" defer></script>
-  <script src="./js/base/covers.js?v=6.18" defer></script>
-  <script src="./js/capitols/deck.js?v=6.18" defer></script>
-  <script src="./js/base/ascii.js?v=6.18" defer></script>
-  <script src="./js/cel/sky.js?v=6.18" defer></script>
-  <script src="./js/cel/sky-cosmos.js?v=6.18" defer></script>
-  <script src="./data/wrapped-2026.js?v=6.18" defer></script>
-  <script src="./js/capitols/visual.js?v=6.18" defer></script>
-  <script src="./js/capitols/wrapped.js?v=6.18" defer></script>
-  <script src="./js/capitols/game.js?v=6.18" defer></script>
-  <script src="./js/capitols/portrait.js?v=6.18" defer></script>
-  <script src="./js/capitols/echo.js?v=6.18" defer></script>
-  <script src="./js/cel/bg-cosmos.js?v=6.18" defer></script>
-  <script src="./js/base/sound.js?v=6.18" defer></script>
-  <script src="./js/base/scroll.js?v=6.18" defer></script>
+  <link rel="stylesheet" href="./css/style.css?v=6.20">
+  <script src="./data/echoes-data.js?v=6.20" defer></script>
+  <script src="./js/base/script.js?v=6.20" defer></script>
+  <script src="./js/capitols/data-views.js?v=6.20" defer></script>
+  <script src="./js/base/covers.js?v=6.20" defer></script>
+  <script src="./js/capitols/deck.js?v=6.20" defer></script>
+  <script src="./js/base/ascii.js?v=6.20" defer></script>
+  <script src="./js/cel/sky.js?v=6.20" defer></script>
+  <script src="./js/cel/sky-cosmos.js?v=6.20" defer></script>
+  <script src="./data/wrapped-2026.js?v=6.20" defer></script>
+  <script src="./js/capitols/visual.js?v=6.20" defer></script>
+  <script src="./js/capitols/wrapped.js?v=6.20" defer></script>
+  <script src="./js/capitols/game.js?v=6.20" defer></script>
+  <script src="./js/capitols/portrait.js?v=6.20" defer></script>
+  <script src="./js/capitols/echo.js?v=6.20" defer></script>
+  <script src="./js/cel/bg-cosmos.js?v=6.20" defer></script>
+  <script src="./js/base/sound.js?v=6.20" defer></script>
+  <script src="./js/base/scroll.js?v=6.20" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Salta al contingut</a>
@@ -155,9 +155,19 @@
         <div class="listen-grid">
           <div class="tt" id="deck" aria-label="Tocadiscos: arrossega un disc al plat i baixa el braç perquè soni">
             <div class="tt-plinth">
-              <span class="tt-brand">remor<sup>✶</sup><i>model 33</i></span>
-              <span class="tt-sticker tt-st2" aria-hidden="true">33⅓</span>
+              <span class="tt-brand">remor<i>model 33 · acrílic</i></span>
               <span class="tt-feet" aria-hidden="true"><i></i><i></i></span>
+              <svg class="tt-mech" viewBox="0 0 142 100" aria-hidden="true">
+                <rect class="m-edge" x="2.2" y="2.2" width="137.6" height="95.6" rx="7"></rect>
+                <g class="m-screws"><circle cx="5.5" cy="5.5" r="1.1"></circle><circle cx="136.5" cy="5.5" r="1.1"></circle><circle cx="5.5" cy="94.5" r="1.1"></circle><circle cx="136.5" cy="94.5" r="1.1"></circle></g>
+                <g class="m-sub"><circle cx="51.6" cy="50" r="30"></circle><circle cx="51.6" cy="50" r="22"></circle><circle cx="51.6" cy="50" r="4"></circle>
+                  <path d="M51.6 28 V46 M51.6 54 V72 M29.6 50 H47.6 M55.6 50 H73.6"></path></g>
+                <path class="m-belt" d="M51.36 93.00 L87.98 93.20 A3.2 3.2 0 0 0 91.19 90.28 L94.43 53.81 A43 43 0 1 0 51.36 93.00"></path>
+                <g class="m-motor"><circle cx="88" cy="90" r="6.2"></circle><circle cx="88" cy="90" r="3.2"></circle><g class="m-pulley"><path d="M86.2 90 H89.8 M88 88.2 V91.8"></path></g></g>
+                <g class="m-pcb"><rect x="95.5" y="57" width="12" height="13" rx="1"></rect><rect x="98" y="60" width="4" height="3.4" rx=".4"></rect><rect x="103" y="60.6" width="2.6" height="2.2" rx=".3"></rect><path d="M97.4 66 H106 M97.4 67.8 H103"></path></g>
+                <path class="m-wire" d="M112 26 C112 40 106 44 104 57 M99 70 C98 78 93 81 91.6 84.6 M95.5 63.5 C70 63 30 96 18 90"></path>
+                <text class="m-lab" x="95.4" y="93.6">MOTOR</text><text class="m-lab" x="95.5" y="55.6">PCB</text>
+              </svg>
               <div class="tt-platter" id="platter">
                 <span class="tt-strobe" id="tt-strobe"></span>
                 <span class="tt-spin" id="tt-spin"><span class="tt-mat"></span></span>
@@ -174,7 +184,7 @@
                   <path class="arm-tube" d="M112 18 L112 62 C112 70 109 74 107 80"></path>
                   <rect class="arm-head" x="103.2" y="78.5" width="7.4" height="10" rx="3.2" transform="rotate(14 107 83)"></rect>
                   <line class="arm-finger" x1="109" y1="84" x2="113" y2="86"></line>
-                  <rect class="arm-weight" x="107.5" y="3.5" width="9" height="9" rx="4.5"></rect>
+                  <rect class="arm-weight" x="108.5" y="5" width="7" height="6" rx="2"></rect>
                   <circle class="arm-pivot" cx="112" cy="18" r="3.6"></circle>
                 </g>
               </svg>
@@ -184,7 +194,7 @@
             </div>
           </div>
           <div class="listen-side">
-            <div class="crate stack" id="crate" role="list" aria-label="La col·lecció: un disc per cada any"></div>
+            <div class="crate jackets" id="crate" role="list" aria-label="La col·lecció: un disc per cada any"></div>
             <p class="deck-now" id="deck-now" aria-live="polite"></p>
             <div class="deck-embed" id="deck-embed"><div id="deck-embed-slot"></div><p class="deck-embed-note">30 S SENSE INICIAR SESSIÓ A SPOTIFY</p></div>
           </div>

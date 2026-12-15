@@ -162,7 +162,7 @@ svg rect[tabindex]:focus{outline:none;stroke:var(--ink);stroke-width:1}
 .hero:after{display:none}
 
 .deck{position:absolute;right:3.5vw;top:50%;transform:translateY(-52%);width:min(29vw,500px);z-index:3;user-select:none;-webkit-user-select:none}
-.plinth{position:relative;aspect-ratio:1;border:1px solid var(--line);background:linear-gradient(145deg,var(--soft),transparent 70%);border-radius:6px}
+
 .platter{position:absolute;left:6%;top:14%;width:72%;aspect-ratio:1;border-radius:50%;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line),0 0 0 6px var(--bg),0 0 0 7px var(--line);transition:box-shadow .25s}
 .platter.drop-hint{box-shadow:inset 0 0 0 1px var(--ink),0 0 0 6px var(--bg),0 0 0 8px var(--ink)}
 
@@ -488,7 +488,7 @@ html:after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;o
 .sleeve.out{cursor:default}
 .sleeve.out .sl-disc{opacity:0}
 .sleeve.out .sl-cover{filter:grayscale(1) brightness(.6);transform:none}
-.sleeve.out .sl-meta b:after{content:" · EN EL PLATO";color:var(--muted)}
+.sleeve.out .sl-meta b:after{content:none}
 .sleeve.lifting .sl-disc{opacity:0}
 
 @media(max-width:900px){
@@ -1229,33 +1229,6 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 
 /* ===================================================== v6.3 · la col·lecció (substitueix el vúmetre) */
 
-.crate.stack{display:flex;flex-direction:column;align-items:center;gap:0;margin:0;padding:6px 0 0;--vu:0}
-.stack .sleeve{display:flex;flex-direction:column;width:var(--w);max-width:100%;cursor:grab;position:relative;transition:transform .5s var(--ease-soft,cubic-bezier(.2,.7,.1,1))}
-.stack .sleeve.down{flex-direction:column-reverse}
-.stack .sl-disc{display:none}
-.stack .sl-slab{position:relative;display:block;height:var(--h);overflow:visible}
-.stack .sl-cover{position:absolute;left:0;right:0;top:0;aspect-ratio:1;height:auto;border-radius:0!important;transform-origin:50% 0;
-  transform:perspective(900px) rotateX(var(--a));box-shadow:0 0 0 1px rgba(255,255,255,.06);filter:grayscale(.55) brightness(.82);
-  transition:transform .7s var(--ease-soft,cubic-bezier(.2,.7,.1,1)),filter .5s,opacity .5s}
-.stack .sleeve.down .sl-cover{top:auto;bottom:0;transform-origin:50% 100%}
-.stack .sl-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.stack .sl-cover .cv-fallback{position:absolute;inset:0;display:grid;place-items:center;background:#1c1c1a;color:var(--ink);font:400 clamp(18px,2vw,30px) var(--serif)}
-.stack .sl-cover .cv-fallback i{display:none}
-.stack .sl-meta{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;height:24px;padding:0 10px;
-  background:#e9e5da;color:#121211;font:400 11px/1 var(--sans);letter-spacing:0;box-shadow:0 1px 0 rgba(0,0,0,.25)}
-.stack .sl-meta > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stack .sl-meta b{font-weight:600;color:#121211}
-.stack .sl-meta u{white-space:nowrap;flex:none;text-decoration:none;font:500 9px var(--mono);letter-spacing:.08em;color:#55534d}
-.stack .sleeve:hover,.stack .sleeve:focus-visible{z-index:20!important}
-.stack .sleeve:hover .sl-cover,.stack .sleeve:focus-visible .sl-cover{filter:none;transform:perspective(900px) rotateX(calc(var(--a) * .55))}
-.stack .sleeve:focus-visible .sl-meta{outline:1px solid var(--ink);outline-offset:3px}
-.stack .sleeve.out .sl-cover{opacity:.18}
-.stack .sleeve.out .sl-meta{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.stack .sleeve.out .sl-meta b{color:var(--ink)}
-.stack .sleeve.out .sl-meta u{color:var(--ink)}
-.stack .sleeve.out .sl-meta u:after{content:" · AL PLAT"}
-.listen:has(.is-playing) .stack .sleeve.out .sl-meta{box-shadow:inset 0 0 0 1px var(--ink),0 0 calc(var(--vu) * 24px) rgba(235,230,218,.35)}
-.stack .sleeve.lifting .sl-cover{opacity:.35}
 @media(max-width:900px){.listen .tt{width:100%}}
 
 /* ===================================================== v6.3 · so: controls a la cantonada */
@@ -1284,46 +1257,19 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .snd-hint.on{opacity:1;transform:none}
 @media(max-width:1180px){.header-tools .edition{display:none}}
 @media(max-width:800px){.snd-vol{display:none}.snd{padding:4px 5px 4px 10px}.snd-play span{display:none}}
-.stack .sleeve.out .sl-meta b:after{content:none}
-@media(max-width:900px){.listen-grid{grid-template-columns:1fr}.listen .listen-side{display:flex;flex-direction:column}.crate.stack{padding-top:12px}}
-.crate.stack,.listen .listen-side{width:100%}
+
+@media(max-width:900px){.listen-grid{grid-template-columns:1fr}.listen .listen-side{display:flex;flex-direction:column}}
+.listen .listen-side{width:100%}
 
 /* ===================================================== v6.4 · la col·lecció: vinils (no portades planes) */
-.stack .sl-vinyl{position:absolute;left:0;right:0;top:0;aspect-ratio:1;border-radius:50%;transform-origin:50% 0;
-  transform:perspective(900px) rotateX(var(--a));background:#0c0c0b;
-  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.5);transition:transform .7s var(--ease-soft,cubic-bezier(.2,.7,.1,1)),opacity .5s}
-.stack .sleeve.down .sl-vinyl{top:auto;bottom:0;transform-origin:50% 100%}
-.stack .sl-spin{position:absolute;inset:0;border-radius:50%;animation:slSpin 6s linear infinite;animation-play-state:paused}
-.stack .sl-spin .v-grooves{position:absolute;inset:2.5%;border-radius:50%;
-  background:repeating-radial-gradient(circle,#0b0b0a 0 1.1px,#1b1b19 1.1px 2.1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+
 /* l'etiqueta del centre és la portada, en rodó */
-.stack .sl-vinyl .sl-cover{position:absolute!important;left:32%;top:32%;right:auto;width:36%;height:36%;aspect-ratio:auto;transform:none!important;
-  border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 2px #0b0b0a,0 0 0 3px rgba(255,255,255,.12);filter:grayscale(.5) brightness(.85)}
-.stack .sl-vinyl .sl-cover .cv-fallback{font-size:clamp(10px,1vw,14px);background:#d9d5ca;color:#121211}
-.stack .sl-hole{position:absolute;left:50%;top:50%;width:3%;aspect-ratio:1;border-radius:50%;background:#0b0b0a;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
-.stack .sl-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
-  background:conic-gradient(from 30deg,transparent 0 9%,rgba(255,255,255,.16) 13%,transparent 19% 51%,rgba(255,255,255,.1) 56%,transparent 62%)}
-.stack .sleeve:hover .sl-vinyl,.stack .sleeve:focus-visible .sl-vinyl{transform:perspective(900px) rotateX(calc(var(--a) * .5))}
-.stack .sleeve:hover .sl-spin,.stack .sleeve:focus-visible .sl-spin{animation-play-state:running}
-.stack .sleeve:hover .sl-vinyl .sl-cover,.stack .sleeve:focus-visible .sl-vinyl .sl-cover{filter:none}
-@keyframes slSpin{to{transform:rotate(360deg)}}
+
 /* el disc que és al plat deixa un forat a la pila */
-.stack .sleeve.out .sl-vinyl{background:transparent;box-shadow:none;outline:1px dashed rgba(235,230,218,.3);outline-offset:-1px}
-.stack .sleeve.out .sl-spin,.stack .sleeve.out .sl-sheen{opacity:0}
-.stack .sleeve.out .sl-cover{opacity:1}
-.stack .sleeve.lifting .sl-vinyl{opacity:.35}
-@media(prefers-reduced-motion:reduce){.stack .sl-spin{animation:none}}
 
 /* ===================================================== v6.5 · col·lecció més neta */
-.crate.stack{gap:10px;padding-top:0}
-.stack .sleeve{flex-direction:column}
-.stack .sl-meta{width:100%}
+
 .listen .deck-now{min-height:0}
-.stack .sleeve.out .sl-vinyl{outline:none;background:radial-gradient(closest-side,transparent 96%,rgba(235,230,218,.28) 97% 100%,transparent 100%)}
-.stack .sl-vinyl{transform:perspective(1800px) rotateX(var(--a))}
-.stack .sleeve:hover .sl-vinyl,.stack .sleeve:focus-visible .sl-vinyl{transform:perspective(1800px) rotateX(calc(var(--a) * .6))}
-.stack .sleeve.out:hover .sl-vinyl{transform:perspective(1800px) rotateX(var(--a))}
-.stack .sl-vinyl{left:5%;right:5%}
 
 /* ===================================================== v6.8 · capçalera màgica (script.js) */
 .site-header{transition:transform .45s cubic-bezier(.2,.7,.1,1),background .35s,border-color .35s}
@@ -1389,72 +1335,84 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .wm-album span:last-child{grid-column:10/-1;text-align:right;font-size:12px;color:var(--muted)}
 @media(max-width:900px){.wm-album .micro-label,.wm-album em,.wm-album span:last-child{grid-column:1/-1;text-align:left}.wm-album em{margin:8px 0 6px}}
 
-/* ===================================================== v6.17–v6.18 · tocadiscos mono i translúcid
-   Formes toves i rodones (v6.17) però de vidre fosc, com la resta de la web (v6.18): el cel es veu a través,
-   línies crema fines, botons de contorn. Quan sona, es balanceja una mica i el llum fa pampallugues. */
-.tt-plinth{border-radius:clamp(26px,3.4vw,52px)!important;
-  background:linear-gradient(160deg,rgba(235,230,218,.10),rgba(235,230,218,.03) 55%,rgba(235,230,218,.06))!important;
-  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(235,230,218,.20),0 30px 80px rgba(0,0,0,.55)!important;
-  color:var(--ink);transform-origin:50% 100%}
-.is-playing .tt-plinth{animation:ttBop 1.9s ease-in-out infinite}
-@keyframes ttBop{0%,100%{transform:rotate(0)}25%{transform:rotate(-.35deg) translateY(-1px)}75%{transform:rotate(.35deg) translateY(-1px)}}
-/* potes */
-.tt-feet{position:absolute;left:0;right:0;bottom:-9px;height:12px;pointer-events:none}
-.tt-feet i{position:absolute;bottom:0;width:9%;height:10px;border-radius:0 0 999px 999px;background:rgba(235,230,218,.10);box-shadow:inset 0 -1px 0 rgba(235,230,218,.25),inset 1px 0 0 rgba(235,230,218,.12),inset -1px 0 0 rgba(235,230,218,.12)}
-.tt-feet i:first-child{left:9%}.tt-feet i:last-child{right:9%}
+/* ===================================================== v6.19 · tocadiscos d'acrílic transparent
+   La carcassa és de metacrilat: es veu la mecànica de dins (subplat, corretja, motor, placa, cables, cargols),
+   dibuixada amb línies crema molt fines. Quan sona, la corretja corre i la politja del motor gira. */
+.tt-plinth{border-radius:clamp(18px,2.2vw,32px)!important;background:linear-gradient(160deg,rgba(235,230,218,.07),rgba(235,230,218,.015) 45%,rgba(235,230,218,.04))!important;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(235,230,218,.26),inset 0 0 40px rgba(235,230,218,.04),0 40px 90px rgba(0,0,0,.6)!important;color:var(--ink)}
+.tt-mech{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.tt-mech *{fill:none;stroke:rgba(235,230,218,.34);stroke-width:.35;vector-effect:non-scaling-stroke}
+.tt-mech .m-edge{stroke:rgba(235,230,218,.14)}
+.tt-mech .m-screws circle{stroke:rgba(235,230,218,.5)}
+.tt-mech .m-sub *{stroke:rgba(235,230,218,.22);stroke-dasharray:2 2}
+.tt-mech .m-belt{stroke:rgba(235,230,218,.55);stroke-width:.7;stroke-dasharray:3 1.6}
+.is-playing .tt-mech .m-belt{animation:mBelt .5s linear infinite}
+@keyframes mBelt{to{stroke-dashoffset:-9.2}}
+.tt-mech .m-motor circle:first-child{stroke:rgba(235,230,218,.5)}
+.tt-mech .m-pulley{transform-box:fill-box;transform-origin:center}
+.tt-mech .m-pulley path{stroke:var(--ink);stroke-width:.6}
+.is-playing .tt-mech .m-pulley{animation:mSpin .35s linear infinite}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+.tt-mech .m-pcb rect:first-child{stroke:rgba(235,230,218,.45)}
+.tt-mech .m-pcb rect:not(:first-child){fill:rgba(235,230,218,.18);stroke:none}
+.tt-mech .m-wire{stroke:rgba(235,230,218,.28);stroke-dasharray:none}
+.tt-mech .m-lab{fill:rgba(235,230,218,.45);stroke:none;font:500 2.1px var(--mono);letter-spacing:.3px}
+.tt-platter,.arm-layer,.tt-brand,.tt-start,.tt-lamp,.tt-pitch,.tt-plinth .deck-sound{z-index:2}
+.tt-feet{display:none}
 /* marca */
-.tt-brand{left:5%!important;top:6%!important;font:italic 400 clamp(18px,2vw,30px)/1 var(--serif)!important;letter-spacing:0!important;color:var(--ink)!important}
-.tt-brand sup{font-size:.45em;margin-left:2px;vertical-align:.9em;font-style:normal}
-.tt-brand i{font:500 7px var(--mono)!important;letter-spacing:.18em!important;margin-top:6px!important;color:var(--muted)!important;text-transform:uppercase}
-/* adhesiu */
-.tt-sticker{position:absolute;display:grid;place-items:center;border-radius:50%;pointer-events:none;font-family:var(--serif)}
-.tt-st2{right:6%;top:14%;width:clamp(30px,3vw,46px);aspect-ratio:1;border:1px solid rgba(235,230,218,.5);color:var(--ink);font:italic 400 clamp(10px,1vw,15px) var(--serif);transform:rotate(9deg)}
-.is-playing .tt-brand sup{display:inline-block;animation:ttTwinkle 2.4s ease-in-out infinite}
-@keyframes ttTwinkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(25deg) scale(1.3)}}
-/* plat: anell de vidre */
-.tt-platter{background:radial-gradient(circle,rgba(0,0,0,.35) 0 63%,rgba(235,230,218,.30) 64%,rgba(235,230,218,.06) 66% 70%,rgba(235,230,218,.28) 70.6%,transparent 71.2%)!important;
-  box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
-.tt-spindle{background:var(--ink)!important;width:2.4%!important}
-/* braç: línia crema, rodó */
-.arm-tube{stroke:var(--ink)!important;stroke-width:2.4!important;filter:drop-shadow(0 0 4px rgba(235,230,218,.25))!important}
-.arm:hover .arm-tube,.arm:focus-visible .arm-tube{stroke:#fff!important;stroke-width:2.9!important}
-.arm-head{fill:rgba(13,13,12,.6)!important;stroke:var(--ink)!important;stroke-width:1!important}
-.arm-finger{stroke:var(--ink)!important;stroke-width:1.2!important}
-.arm-weight{fill:var(--ink)!important;stroke:none!important}
-.arm-pivot{fill:var(--bg)!important;stroke:var(--ink)!important;stroke-width:1.1!important}
-.arm-base{fill:rgba(235,230,218,.06)!important;stroke:rgba(235,230,218,.35)!important;stroke-width:.7!important}
-.arm-base2{fill:none!important;stroke:rgba(235,230,218,.25)!important;stroke-width:.6!important}
-.arm-rest,.arm-cue{fill:rgba(235,230,218,.08)!important;stroke:rgba(235,230,218,.5)!important;stroke-width:.6!important}
-/* botó rodó de contorn */
-.tt-start{width:clamp(46px,5.6vw,72px)!important;aspect-ratio:1!important;border-radius:50%!important;margin-left:6%!important;bottom:7%!important;
-  background:rgba(235,230,218,.05)!important;color:var(--ink)!important;font:600 7px/1.25 var(--mono)!important;
-  box-shadow:inset 0 0 0 1px rgba(235,230,218,.55),0 6px 16px rgba(0,0,0,.35)!important}
-.tt-start:hover{background:rgba(235,230,218,.12)!important}
-.tt-start:active,.tt-start[aria-pressed="true"]{transform:translateY(2px)!important;background:var(--ink)!important;color:var(--bg)!important;box-shadow:0 0 24px rgba(235,230,218,.35)!important}
+.tt-brand{left:5%!important;top:6%!important;font:italic 400 clamp(16px,1.7vw,26px)/1 var(--serif)!important;letter-spacing:0!important;color:var(--ink)!important}
+.tt-brand i{font:500 6.5px var(--mono)!important;letter-spacing:.2em!important;margin-top:6px!important;color:var(--muted)!important;text-transform:uppercase}
+/* plat de vidre: es veu el subplat a través */
+.tt-platter{background:radial-gradient(circle,rgba(235,230,218,.03) 0 63%,rgba(235,230,218,.32) 63.6%,rgba(235,230,218,.05) 65% 69.6%,rgba(235,230,218,.3) 70.2%,transparent 71%)!important;box-shadow:0 18px 40px rgba(0,0,0,.4)!important}
+.tt-spindle{background:var(--ink)!important;width:2%!important}
+/* braç: línia fina, elegant */
+.arm-tube{stroke:var(--ink)!important;stroke-width:1.6!important;filter:none!important}
+.arm:hover .arm-tube,.arm:focus-visible .arm-tube{stroke:#fff!important;stroke-width:2.1!important}
+.arm-head{fill:rgba(13,13,12,.4)!important;stroke:var(--ink)!important;stroke-width:.7!important}
+.arm-finger{stroke:var(--ink)!important;stroke-width:.9!important}
+.arm-weight{fill:none!important;stroke:var(--ink)!important;stroke-width:.8!important}
+.arm-pivot{fill:var(--bg)!important;stroke:var(--ink)!important;stroke-width:.8!important}
+.arm-base{fill:rgba(235,230,218,.04)!important;stroke:rgba(235,230,218,.4)!important;stroke-width:.5!important}
+.arm-base2{fill:none!important;stroke:rgba(235,230,218,.25)!important;stroke-width:.4!important}
+.arm-rest,.arm-cue{fill:none!important;stroke:rgba(235,230,218,.5)!important;stroke-width:.5!important}
+/* controls de contorn */
+.tt-start{width:clamp(40px,4.6vw,60px)!important;aspect-ratio:1!important;border-radius:50%!important;margin-left:6%!important;bottom:7%!important;
+  background:transparent!important;color:var(--ink)!important;font:500 6.5px/1.3 var(--mono)!important;box-shadow:inset 0 0 0 1px rgba(235,230,218,.5)!important}
+.tt-start:hover{background:rgba(235,230,218,.08)!important}
+.tt-start:active,.tt-start[aria-pressed="true"]{transform:none!important;background:var(--ink)!important;color:var(--bg)!important;box-shadow:0 0 22px rgba(235,230,218,.3)!important}
 .tt-start[aria-pressed="true"] span:last-child{color:var(--bg)!important;text-shadow:none!important}
-/* llum */
-.tt-lamp{width:clamp(9px,.9vw,13px)!important;aspect-ratio:1!important;border-radius:50%!important;left:5.5%!important;bottom:10%!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(235,230,218,.5)!important}
-.is-playing .tt-lamp{background:#fff6df!important;box-shadow:0 0 10px 4px rgba(255,236,190,.8),0 0 30px 10px rgba(255,236,190,.3)!important;animation:ttBlink 1.9s ease-in-out infinite}
-@keyframes ttBlink{50%{opacity:.55}}
-/* pitch */
+.tt-lamp{width:7px!important;aspect-ratio:1!important;border-radius:50%!important;left:5.5%!important;bottom:10%!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(235,230,218,.5)!important}
+.is-playing .tt-lamp{background:#fff6df!important;box-shadow:0 0 8px 3px rgba(255,236,190,.7)!important}
 .tt-pitch{color:var(--muted)!important}
-.tt-pitch input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:8px;border-radius:999px;background:rgba(235,230,218,.12);box-shadow:inset 0 0 0 1px rgba(235,230,218,.25)}
-.tt-pitch input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 10px rgba(235,230,218,.4);cursor:ns-resize}
-.tt-pitch input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:0}
+.tt-pitch input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:2px;border-radius:2px;background:rgba(235,230,218,.35)}
+.tt-pitch input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:6px;border-radius:3px;background:var(--ink);cursor:ns-resize}
+.tt-pitch input::-moz-range-thumb{width:14px;height:6px;border-radius:3px;background:var(--ink);border:0}
 .tt-pitch b{color:var(--ink)!important}
-.tt-plinth .deck-sound{border-radius:999px!important;border:1px solid rgba(235,230,218,.5)!important;color:var(--ink)!important;padding:5px 10px!important;font-size:7px!important;background:transparent!important}
+.tt-plinth .deck-sound{border-radius:999px!important;border:1px solid rgba(235,230,218,.45)!important;color:var(--ink)!important;padding:4px 9px!important;font-size:6.5px!important;background:transparent!important}
 .tt-plinth .deck-sound[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}
-@media(max-width:800px){.tt-st2{display:none}.tt-brand{font-size:16px!important}.tt-feet{bottom:-7px;height:9px}.tt-feet i{height:8px}}
-@media(prefers-reduced-motion:reduce){.is-playing .tt-plinth,.is-playing .tt-brand sup,.is-playing .tt-lamp{animation:none}}
-/* v6.18 · discos de la col·lecció: més llegibles, etiqueta a tot color i vora de llum */
-.stack .sl-vinyl{box-shadow:0 0 0 1px rgba(235,230,218,.16),0 14px 30px rgba(0,0,0,.55)!important}
-.stack .sl-vinyl .sl-cover{filter:none!important}
-.stack .sl-meta{background:rgba(235,230,218,.08)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(235,230,218,.22)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.stack .sl-meta b{color:var(--ink)!important}.stack .sl-meta u{color:var(--muted)!important}
-.stack .sleeve:hover .sl-meta{background:var(--ink)!important;color:var(--bg)!important}
-.stack .sleeve:hover .sl-meta b{color:var(--bg)!important}.stack .sleeve:hover .sl-meta u{color:var(--bg)!important}
-.stack .sleeve{width:min(100%,380px)!important}
-.stack .sl-vinyl{left:calc(50% - var(--w) / 2)!important;right:auto!important;width:var(--w)}
-@media(max-width:800px){.listen .tt{margin-bottom:40px}.tt-plinth .deck-sound{bottom:-38px!important;right:0!important}}
 @media(max-width:900px){.listen-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:800px){.tt-brand{font-size:15px!important}.tt-mech .m-lab{display:none}.listen .tt{margin-bottom:40px}.tt-plinth .deck-sound{bottom:-36px!important;right:0!important}}
+@media(prefers-reduced-motion:reduce){.is-playing .tt-mech .m-belt,.is-playing .tt-mech .m-pulley{animation:none}}
+
+/* ===================================================== v6.19 · la col·lecció: només les fundes
+   Sis portades quadrades (un disc per any), en una graella. La que és al plat queda com una funda buida. */
+.crate.jackets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin:0;padding:0}
+.jackets .sleeve{display:flex;flex-direction:column;gap:9px;cursor:grab;position:relative;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.jackets .sl-disc{display:none}
+.jackets .sl-jacket{position:relative;display:block;aspect-ratio:1;border-radius:2px;overflow:hidden;background:rgba(235,230,218,.05);
+  box-shadow:0 0 0 1px rgba(235,230,218,.14),0 14px 28px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .5s}
+.jackets .sl-cover{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important;transform:none!important;filter:grayscale(.35) brightness(.9);transition:filter .5s}
+.jackets .sl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.jackets .sl-cover .cv-fallback{position:absolute;inset:0;display:grid;place-items:center;background:rgba(235,230,218,.06);color:var(--ink);font:400 clamp(18px,2vw,30px) var(--serif)}
+.jackets .sleeve:hover .sl-jacket,.jackets .sleeve:focus-visible .sl-jacket{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(235,230,218,.4),0 22px 40px rgba(0,0,0,.55)}
+.jackets .sleeve:hover .sl-cover,.jackets .sleeve:focus-visible .sl-cover{filter:none}
+.jackets .sl-meta{display:flex;flex-direction:column;gap:3px;background:none!important;box-shadow:none!important;height:auto!important;padding:0!important;margin:0;font:400 11px/1.3 var(--sans)}
+.jackets .sl-meta>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.jackets .sl-meta b{display:block;font:400 clamp(14px,1.1vw,17px)/1.2 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jackets .sl-meta u{text-decoration:none;font:500 9px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.jackets .sleeve.out .sl-jacket{background:transparent;box-shadow:inset 0 0 0 1px rgba(235,230,218,.4),0 0 calc(var(--vu,0) * 30px) rgba(235,230,218,.25)}
+.jackets .sleeve.out .sl-cover{opacity:.12}
+.jackets .sleeve.out .sl-meta u:after{content:" · AL PLAT";color:var(--ink)}
+.jackets .sleeve.lifting .sl-jacket{opacity:.4}
+@media(max-width:900px){.crate.jackets{gap:18px 12px}}

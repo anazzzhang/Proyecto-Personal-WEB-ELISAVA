@@ -1,3 +1,23 @@
+## 2026-12-16 (5) — Tocadiscos de acrílico transparente y colección de fundas (v6.19–v6.20)
+
+- Ana: «más elegante; por translúcido me refiero a que se vea la mecánica del tocadiscos; y los discos, mejor que sean solo las cajas».
+- **Tocadiscos de metacrilato** (sustituye el vidrio oscuro y lo «mono» de la v6.17–6.18):
+  - Una capa SVG dentro de la carcasa dibuja la mecánica que se ve a través: borde interior del acrílico, cuatro tornillos, subplato con radios (debajo del plato), correa alrededor del plato, motor con polea, placa (PCB) con chips y pistas, y cables del brazo a la placa y de la placa al motor y al START. Rótulos pequeños «PCB» y «MOTOR».
+  - Líneas crema muy finas; el plato es un anillo de vidrio.
+  - El brazo vuelve a ser una línea fina; el contrapeso es una cápsula pequeña.
+  - Fuera las patitas, el adhesivo «33⅓» y el balanceo.
+  - **Mientras suena,** la correa corre y la polea del motor gira.
+- **La colección son solo las fundas:** una cuadrícula de 3 × 2 portadas cuadradas, sin vinilos ni perspectiva.
+  - Debajo de cada una: título (en serif), artista y año.
+  - Al pasar el cursor, la funda sube y recupera el color.
+  - La que está en el plato queda como una funda vacía (contorno) con «AL PLAT», que brilla con la música.
+  - Se elimina el código de la pila en perspectiva (`layoutStack`) y sus estilos (53 reglas, con `depurar_css.py`).
+- **Corregido:** quedaba una regla antigua que añadía «· EN EL PLATO» (en castellano) al título del disco que suena.
+- README, CONTEXT y PDF actualizados («colección de fundas»).
+- Comprobado en escritorio y móvil sin errores ni desbordamiento.
+
+---
+
 ## 2026-12-16 (4) — Tocadiscos translúcido y discos arreglados (v6.18)
 
 - Ana: «arregla los discos y el tocadiscos, hazlo translúcido, que siga la estética de la web».

@@ -31,7 +31,7 @@ La web es una historia que alterna scroll vertical y horizontal, hecha solo con 
 | 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra dentro de un anillo de canciones olvidadas que se borran. |
 | 02 | L’arxiu | → horizontal | Cuatro paneles: «Cinc anys dins dels meus auriculars», Escoltar, De nit, Tornar. |
 | 03 | El ritme | ↓ fijo | 72.898 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. 03B: el resto del Wrapped (top 2 %, cifras, top 5 de artistas y canciones, el disco del año, un momento por año). |
-| 04 | El que va canviar | ↓ | 04A: tocadiscos con música real y la colección de vinilos (uno por año). 04B: canciones que se quedaron atrás. |
+| 04 | El que va canviar | ↓ | 04A: tocadiscos de acrílico transparente (se ve la mecánica) con música real y la colección de fundas (una por año). 04B: canciones que se quedaron atrás. |
 | 05 | Joc | — | «En quin any l’escoltava?»: 6 rondas con discos. |
 | 06 | El retrat | ↓ | «El que l’arxiu veu de mi»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
 | 07 | I tu | ↓ | El visitante responde, genera su disco descargable y una cápsula del tiempo (.ics). |
@@ -57,7 +57,7 @@ js/
   capitols/                  un archivo por capítulo
     visual.js                pregunta (01), archivo horizontal (02) y contador del ritmo (03)
     data-views.js            días del Wrapped (03) y canciones olvidadas (04B)
-    deck.js                  tocadiscos y colección de vinilos (04A), con Spotify Embed
+    deck.js                  tocadiscos y colección de fundas (04A), con Spotify Embed
     game.js                  juego «En quin any l’escoltava?» (05)
     portrait.js              el retrato (06)
     wrapped.js               «El meu Wrapped» (03B)

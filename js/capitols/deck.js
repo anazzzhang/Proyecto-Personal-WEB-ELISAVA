@@ -38,31 +38,14 @@
     s.type = 'button'; s.className = 'sleeve'; s.dataset.i = i;
     s.setAttribute('role', 'listitem');
     s.setAttribute('aria-label', `${r.year}: «${r.album}», de ${r.artist}. Posa’l al plat.`);
-    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-slab"><span class="sl-vinyl"><span class="sl-spin"><span class="v-grooves"></span><span class="sl-cover"></span><span class="sl-hole"></span></span><span class="sl-sheen"></span></span></span><span class="sl-meta"><span><b>${esc(r.album)}</b> ${esc(r.artist)}</span><u>${r.year}</u></span>`;
+    s.innerHTML = `<span class="sl-disc"><span class="v-grooves"></span></span><span class="sl-jacket"><span class="sl-cover"></span></span><span class="sl-meta"><span><b>${esc(r.album)}</b> ${esc(r.artist)}</span><u>${r.year}</u></span>`;
     C && C.paint(s.querySelector('.sl-cover'), r);
     crate.appendChild(s);
     bindDrag(s, i);
     return s;
   });
 
-  /* ---------------------------------------------------------- v6.3 · la col·lecció: discos apilats en perspectiva.
-     Els de dalt pengen cap avall i els de baix s'aixequen, com si els miressis des del mig de la pila. */
-  function layoutStack() {
-    if (!crate.classList.contains('stack')) return;
-    // v6.5: tots els vinils amb la mateixa inclinació i la barra just a sobre del seu disc: es llegeix com una pila
-    const n = sleeves.length, plinth = deck.querySelector('.tt-plinth'), A = 66, BAR = 24, GAP = 12;   // v6.18: menys inclinats, es veuen millor
-    const avail = innerWidth < 900 ? Math.min(760, innerWidth * 1.7) : Math.max(360, (plinth ? plinth.getBoundingClientRect().height : 600) * 1.18);
-    const c = Math.cos(A * Math.PI / 180);
-    const W = Math.max(150, Math.min(crate.clientWidth * 0.8, innerWidth < 900 ? 260 : 340, (avail - n * (BAR + GAP)) / (n * c)));
-    crate.style.setProperty('--w', W.toFixed(0) + 'px');
-    sleeves.forEach(s => {
-      s.classList.remove('down');
-      s.style.setProperty('--a', A + 'deg');
-      s.style.setProperty('--h', (c * W).toFixed(1) + 'px');
-      s.style.zIndex = '';
-    });
-  }
-  layoutStack(); addEventListener('resize', layoutStack); setTimeout(layoutStack, 400);
+  /* v6.19 · la col·lecció són només les fundes dels discos (una graella de portades); vegeu .jackets al CSS */
 
   let current = -1;
   function load(i) {
@@ -215,7 +198,7 @@
     if (vuT <= 0) { vuT = .08 + Math.random() * .12; vu = playing ? .45 + Math.random() * .5 : 0; }
     vuCur += (vu - vuCur) * Math.min(1, dt * (playing ? 9 : 3));
     // v6.3: la col·lecció «respira» amb la música: el disc que sona brilla
-    if (crate) crate.style.setProperty('--vu', vuCur.toFixed(3));
+    if (crate) crate.style.setProperty('--vu', vuCur.toFixed(3));   // fa brillar la funda buida del disc que sona
     // Disco gigante de la portada
     requestAnimationFrame(tick);
   })(last);
