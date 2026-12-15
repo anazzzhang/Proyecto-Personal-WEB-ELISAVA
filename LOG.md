@@ -1,3 +1,18 @@
+## 2026-12-16 (3) — Tocadiscos más mono (v6.17)
+
+- Ana: «haz el tocadiscos más mono».
+- Carcasa crema cálida, esquinas muy redondeadas y relieve suave (luz arriba, sombra abajo), con dos **patitas** debajo.
+- La marca pasa a «remor✶» en Instrument Serif cursiva, con «model 33» pequeño debajo.
+- Un adhesivo redondo «33⅓» un poco torcido.
+- Plato con borde crema. El brazo es más grueso, con las puntas redondas, el contrapeso redondo y la cápsula redondeada.
+- El START/STOP es un botón redondo «de caramelo» que se hunde al pulsarlo.
+- La luz es un punto redondo que brilla cálido y parpadea mientras suena.
+- El pitch es un carril redondo con una perla, y «CRUIXIT» un botón píldora.
+- **Mientras suena,** el tocadiscos se balancea un poco y la ✶ de la marca gira. Con «reducir movimiento» no se anima nada.
+- Comprobado en escritorio y móvil sin errores.
+
+---
+
 ## 2026-12-16 (2) — Fuera el «jo musical» y repositorio limpio (v6.16)
 
 - Ana pidió quitar «edat d’escolta», «estat sonor», «lloc d’escolta» y «gènere» de 03B. Del bloque «El meu jo musical» solo queda **el disc de l’any**, como una línea propia: *SO CLOSE TO WHAT??? (deluxe)* · Tate McRae · 2.441 minuts. Los cuatro datos también salen de `data/wrapped-2026.js`.
