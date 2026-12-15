@@ -93,19 +93,33 @@
         if (d < best[v]) { best[v] = d; par[v] = u; }
       }
     }
-    // líneas: una por arista, encendidas en secuencia desde la estrella más escuchada
-    edges.forEach(([a, b], i) => {
+    // orden en anchura (BFS) desde la estrella más escuchada: primero sus vecinas, luego las siguientes
+    const adj = pts.map(() => []);
+    edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+    const bfs = [], seen = [true, ...new Array(n - 1).fill(false)], queue = [0];
+    for (let h = 0; h < queue.length; h++) for (const v of adj[queue[h]]) if (!seen[v]) {
+      seen[v] = true; queue.push(v); bfs.push([queue[h], v]);
+    }
+    // crecimiento en árbol: arranca en la raíz (la estrella más escuchada) y, nivel a nivel,
+    // todas las líneas de un mismo nivel crecen a la vez, con la misma duración (LEVEL), desde su padre.
+    // Cada nivel se enciende al terminar de crecer las líneas que lo alcanzan.
+    const LEVEL = 0.3, depth = new Array(n).fill(0);
+    bfs.forEach(([a, b]) => { depth[b] = depth[a] + 1; });
+    const levelT = d => 0.25 + d * LEVEL;           // hora en que se enciende el nivel d
+    // líneas: la arista que llega al nivel d empieza a crecer cuando se enciende el nivel d-1
+    // y dura exactamente un nivel, así que todo el árbol avanza en el mismo compás
+    bfs.forEach(([a, b]) => {
       const [p, q] = [pts[a], pts[b]];
       const pl = document.createElementNS(NS, 'polyline');
       pl.setAttribute('points', `${p[0].toFixed(1)},${p[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`);
       const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
       pl.style.strokeDasharray = len; pl.style.strokeDashoffset = len;
-      pl.style.transitionDelay = (i * 0.12).toFixed(2) + 's';
+      pl.style.transition = `stroke-dashoffset ${LEVEL}s ease-out ${levelT(depth[b] - 1).toFixed(2)}s`;
       lines.appendChild(pl);
       requestAnimationFrame(() => { pl.style.strokeDashoffset = 0; });
     });
-    // nodos: pequeños círculos huecos, como en un mapa de estrellas bordado
-    pts.forEach((p, i) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); c.setAttribute('r', i === 0 ? 4 : 2.4); c.style.animationDelay = (0.25 + i * 0.07).toFixed(2) + 's'; lines.appendChild(c); });
+    // nodos: pequeños círculos huecos; los de un mismo nivel aparecen a la vez
+    pts.forEach((p, i) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); c.setAttribute('r', i === 0 ? 4 : 2.4); c.style.animationDelay = levelT(depth[i]).toFixed(2) + 's'; lines.appendChild(c); });
   }
 
   /* ------------------------------------------------ tarjeta al pasar por encima */

@@ -1,3 +1,11 @@
+## 2026-12-15 (5) — Constelaciones que crecen como un árbol (v6.14)
+
+- Ana subió otra versión de `sky.js`. Se integra en `js/cel/sky.js` cambiando solo el comentario de cabecera, que aún decía «ECHOES OF WHO I WAS».
+- Cambia la animación de la constelación: el árbol (Prim, sin cruces) se recorre en anchura desde la estrella más escuchada. **Nivel a nivel**, todas las líneas de un mismo nivel crecen a la vez desde su estrella madre, durante 0,3 s cada nivel. Los círculos de cada nivel se encienden cuando llegan sus líneas. El árbol crece al mismo compás, como una rama.
+- Comprobado: a media animación las líneas están a medio dibujar y al acabar quedan completas en constelaciones de 1 a 11 líneas. Sin errores.
+
+---
+
 ## 2026-12-15 (4) — Menos BTS, más artistas (v6.13)
 
 - Ana: «reduce la palabra BTS o que no aparezca tanto; reparte algunos artistas».
