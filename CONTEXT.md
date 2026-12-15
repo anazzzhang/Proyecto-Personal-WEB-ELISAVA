@@ -24,28 +24,26 @@ La web recorre esos fragmentos para observar cómo cambian los gustos, los inter
 El tono buscado es introspectivo, personal, nostálgico y crítico, sin convertir la web en una simple recopilación de estadísticas.
 
 ## Material de investigación personal
-- **Spotify:** historial musical y evolución de las escuchas.
-- **Pinterest:** tableros, pins y búsquedas como archivo indirecto de intereses y referencias.
-- **Instagram:** contenidos y señales de la selección algorítmica.
-
-En sesiones anteriores se mencionaron métricas concretas de Pinterest. No publicarlas hasta volver a comprobar su exactitud, contexto y procedencia, y confirmar que la autora quiere compartirlas. Aplicar el mismo criterio a cualquier dato personal de las plataformas.
+- **Spotify (único material de la web desde la v4, 2026-12-14):** historial ampliado de escuchas (27.08.2021–22.10.2026), registro técnico (daylists) y los «72.000 minutos» de Spotify Wrapped 2026, aportados por la autora.
+- **Pinterest e Instagram:** se exploraron hasta la v3.2 y se descartaron en la v4 para centrar la historia en la música. Sus datos ya no se generan ni se publican.
 
 ## Preguntas y ejes de investigación
 - ¿Cómo cambian nuestros gustos y nuestra identidad con el tiempo?
 - ¿Qué recuerdan las plataformas que nosotros ya hemos olvidado?
-- ¿Hasta qué punto Pinterest funciona como una memoria visual indirecta?
-- ¿Cómo influye el algoritmo en lo que vemos y en la imagen que construimos de nosotros mismos?
-- ¿Qué ocurre cuando una plataforma conserva solo una parte de nuestra historia?
+- ¿Qué dice de mí lo que escucho, cuándo lo escucho y lo que dejo de escuchar?
+- ¿Cómo me nombra el algoritmo (daylists) y coincide con quien soy?
 
-## Estructura narrativa actual (v3.2, 2026-12-09)
-Tras varias iteraciones (siete scrolls provisionales → cuatro momentos del documento maestro → capítulos por plataforma → capítulos por temas), la web se organiza como una historia en siete capítulos:
-1. **La pregunta**: ¿y si las plataformas recordaran versiones de mí que yo ya he olvidado?
-2. **El archivo**: tres sitios donde dejé rastro (Spotify, Pinterest, Instagram), en scroll horizontal.
-3. **El ritmo**: cuánto tiempo les di este año.
-4. **Lo que cambió**: un año, tres huellas; tocadiscos; canciones olvidadas.
-5. **Juega**: ¿en qué año lo escuchaba?
-6. **El retrato**: lo que el archivo ve de mí y lo que no sabe.
-7. **Y tú**: el visitante reflexiona sobre su propio archivo.
+## Estructura narrativa actual (v6.10, 2026-12-14)
+La web está en catalán, es siempre de noche y alterna scroll vertical y horizontal:
+- **Portada · el cielo:** 60 estrellas = las 60 canciones más escuchadas (la luz de una estrella como metáfora del pasado); galaxia de letras que se aparta del cursor; «ding» al pasar por una estrella.
+1. **La pregunta:** «I si les plataformes recordessin versions de mi que jo ja he oblidat?», con un anillo de canciones olvidadas.
+2. **L’arxiu:** scroll horizontal (escoltar, de nit, tornar).
+3. **El ritme:** 72.000 minutos del Wrapped 2026.
+4. **El que va canviar:** tocadiscos con música real y colección de vinilos (uno por año); canciones que se quedaron atrás.
+5. **Joc:** «En quin any l’escoltava?».
+6. **El retrat:** lo que el archivo ve de mí y lo que no sabe.
+7. **I tu:** el visitante responde y se lleva su disco.
+En toda la web: cielo de fondo, música ambiente generada en el navegador con controles de sonido, cabecera que se esconde al bajar.
 
 Las fichas de cada cambio están en `documentacion/fichas-de-scroll.md`; el detalle, en `LOG.md`.
 
@@ -63,22 +61,24 @@ Cada scroll sigue un ciclo documentado:
 
 En cada vuelta se registra qué se quería comprobar, qué se modificó, qué evidencia existe y qué decisión se tomó. No se marcan como realizadas pruebas que aún no se han hecho.
 
-## Requisitos exactos de la entrega (actualizados 2026-11-25)
+## Requisitos exactos de la entrega (actualizados 2026-12-15)
 1. Carpeta del proyecto en GitHub con SOUL.md, CONTEXT.md, INSTRUCTIONS.md y LOG.md actualizado.
 2. Fichas de loop: una por cada scroll trabajado, mínimo dos; cada ficha debe indicar quién decide y quién verifica el resultado.
 3. Web publicada en GitHub Pages y funcionando.
-4. Entrega final: PDF con enlace a la web y al repositorio.
+4. **Miércoles 16.12.2026:** presentación del proyecto a la clase (5 minutos) y entrega online.
+5. **Entrega online:** PDF con el enlace final al repositorio y a la web operativa, que responda a cuatro preguntas: qué papel ha tenido la IA en el proyecto, cómo se ha trabajado, qué mejoraría de la web y qué mejoraría de la clase.
 
 La documentación debe distinguir entre trabajo conceptual, prototipo, implementación y validación. Dos fichas pueden documentar trabajo conceptual ya realizado, pero no se deben presentar como pruebas de diseño o test de usuario si no existen esas evidencias.
 
-## Estado actual (2026-12-14)
-- **Decisión v4 (2026-12-14):** la web usa solo Spotify; se descartan Pinterest e Instagram. Portada nueva: cielo nocturno en el que cada estrella es una canción (la luz de las estrellas como metáfora del pasado).
+## Estado actual (2026-12-15)
+- **Implementado y publicado:** v6.10 en GitHub Pages (https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/). Comprobado con Playwright en escritorio (1440 y 1280 px) y móvil (390 px): sin errores de JavaScript, capturas antes/después de cada limpieza. La reproducción de Spotify la confirmó la autora en su navegador (v0.8.1).
+- **Confirmado:** concepto, estructura, solo Spotify, catalán, estética nocturna y monocroma con Instrument Serif/Sans, retícula de 12 columnas.
+- **Entrega:** borrador del PDF final en `documentacion/entrega/` (respuestas redactadas a partir del LOG para que la autora las revise y las haga suyas).
+- **Pendiente:** test con usuarios externos; prueba en un móvil real; revisión por la autora de los textos de «La meva lectura» del retrato y de las frases de narradora; decisión sobre «encara no eres» (es correcto en catalán; hay una alternativa propuesta).
 
-### Estado a 2026-12-09
-- **Confirmado:** título, concepto, estructura en siete capítulos, dirección visual (monocroma, formas de disco, tipografía grande, scroll que cuenta una historia) y datos reales agregados de las tres plataformas.
-- **Implementado y publicado:** v3.2 en GitHub Pages. Probado en escritorio (1440 y 1024 px, claro y oscuro) y móvil (390 px) con Playwright; reproducción de Spotify confirmada por la autora en su navegador.
-- **Pendiente:** test con usuarios externos; prueba en un móvil real; PDF final; datos de Instagram de 2021 a 2026 (la autora ha pedido una descarga nueva que cubre ese periodo; falta incorporarla); revisión por la autora de los textos de «Mi lectura» del retrato y de las frases de narradora.
-- **Fuentes de datos:** exportaciones de Spotify (historial ampliado, 27.08.2021–22.10.2026), Pinterest e Instagram (me gusta y guardados de 2025–2026; vistas de dos semanas de septiembre de 2026); «72.000 minutos» de Spotify Wrapped 2026, aportado por la autora.
+### Historial de estado
+- **2026-12-14 · v4:** la web usa solo Spotify; se descartan Pinterest e Instagram. Portada nueva: cielo nocturno.
+- **2026-12-09 · v3.2:** siete capítulos con datos de Spotify, Pinterest e Instagram; probada en escritorio y móvil con Playwright.
 
 ## Criterios de evaluación del proceso
 - **Trazabilidad:** que se entienda la evolución.

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Echoes of who I was — Entrega final · Ana Zhang</title>
+<style>
+  @page { size: A4; margin: 20mm 20mm 18mm; }
+  :root { --ink:#141412; --muted:#6c6a64; --line:#d8d5cc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 400 10.6pt/1.5 Inter, sans-serif; color: var(--ink); }
+  h1, h2, h3 { font-family: Cardo, 'Crimson Text', serif; font-weight: 400; margin: 0; }
+  em { font-family: Cardo, serif; font-style: italic; }
+  .k { font: 500 7.6pt/1.2 'Liberation Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  p { margin: 0 0 7pt; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* portada */
+  .cover { height: 257mm; display: flex; flex-direction: column; }
+  .cover-top { display: flex; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 6pt; }
+  .cover h1 { font-size: 58pt; line-height: .92; letter-spacing: -.01em; margin: 34mm 0 8mm; }
+  .cover h1 em { display: block; }
+  .cover .lead { font-size: 12.5pt; line-height: 1.45; max-width: 128mm; color: #333; }
+  .links { margin-top: auto; border-top: 1px solid var(--ink); }
+  .links .row { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; padding: 9pt 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .links .row b { font: 400 13pt/1.3 Cardo, serif; }
+  .links .row a { font-size: 10.4pt; }
+
+  /* web */
+  h2 { font-size: 26pt; line-height: 1.05; margin: 4pt 0 10pt; }
+  h2 em { font-size: 1em; }
+  .shot { width: 100%; display: block; border-radius: 3pt; margin: 4pt 0 4pt; }
+  .cap { font-size: 8.4pt; color: var(--muted); margin-bottom: 10pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; line-height: 1.35; }
+  td { padding: 4.5pt 6pt 4.5pt 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { width: 22mm; font: 500 7.8pt 'Liberation Mono', monospace; letter-spacing: .06em; color: var(--muted); padding-top: 6pt; }
+  td b { font-weight: 600; }
+  .files { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 4pt; }
+  .files div { padding: 6pt 0; border-bottom: 1px solid var(--line); font-size: 9.2pt; }
+  .files a { font: 500 8.6pt 'Liberation Mono', monospace; }
+
+  /* respuestas */
+  .q { margin: 0 0 12pt; break-inside: auto; }
+  .q h3 { font-size: 17pt; line-height: 1.15; margin: 3pt 0 6pt; }
+  .q h3 + p, .q p { text-align: left; }
+  .q ul { margin: 2pt 0 8pt; padding-left: 13pt; }
+  .q li { margin-bottom: 3pt; }
+  .num { font: 400 17pt/1 Cardo, serif; color: var(--muted); display: inline-block; width: 9mm; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); margin: 6pt 0 10pt; }
+  .facts div { padding: 7pt 0; }
+  .facts b { display: block; font: 400 22pt/1 Cardo, serif; }
+  .facts span { font-size: 8pt; color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; margin: 6pt 0 10pt; }
+  .steps div { border-top: 1px solid var(--ink); padding-top: 5pt; font-size: 8.6pt; line-height: 1.35; }
+  .steps b { display: block; font: 500 7.6pt 'Liberation Mono', monospace; letter-spacing: .08em; margin-bottom: 3pt; }
+  .foot { margin-top: 10pt; padding-top: 6pt; border-top: 1px solid var(--line); font-size: 8.2pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada y enlaces -->
+<section class="page cover">
+  <div class="cover-top"><span class="k">Proyecto Personal — WEB · Elisava</span><span class="k">Entrega final · 16.12.2026</span></div>
+  <h1>Echoes<em>of who I was</em></h1>
+  <p class="lead">Un autorretrato digital hecho con cinco años de mi historial de Spotify. Cada estrella del cielo es una canción que escuché: la luz de una estrella tarda años en llegar y, cuando la miras, ves su pasado.</p>
+  <p class="k" style="margin-top:8pt">Ana Zhang · Diseño gráfico</p>
+  <div class="links">
+    <div class="row"><b>Web</b><a href="https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/">anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA</a></div>
+    <div class="row"><b>Repositorio</b><a href="https://github.com/anazzzhang/Proyecto-Personal-WEB-ELISAVA">github.com/anazzzhang/Proyecto-Personal-WEB-ELISAVA</a></div>
+    <div class="row"><b>Documentos</b><span>
+      <a href="https://github.com/anazzzhang/Proyecto-Personal-WEB-ELISAVA/blob/main/SOUL.md">SOUL.md</a> ·
+      <a href="https://github.com/anazzzhang/Proyecto-Personal-WEB-ELISAVA/blob/main/CONTEXT.md">CONTEXT.md</a> ·
+      <a href="https://github.com/anazzzhang/Proyecto-Personal-WEB-ELISAVA/blob/main/INSTRUCTIONS.md">INSTRUCTIONS.md</a> ·
+      <a href="https://github.com/anazzzhang/Proyecto-Personal-WEB-ELISAVA/blob/main/LOG.md">LOG.md</a></span></div>
+  </div>
+</section>
+
+<!-- 2 · La web -->
+<section class="page">
+  <p class="k">La web</p>
+  <h2>Una historia en siete capítulos, <em>de noche.</em></h2>
+  <img class="shot" src="img/estrella.jpg" alt="Portada: el cielo, con la tarjeta de una estrella y la constelación de su año">
+  <p class="cap">Portada. Al pasar el cursor por una estrella aparecen su canción, sus horas y el tiempo que su «luz» ha tardado en llegar; se dibuja la constelación de su año. Entre las estrellas flota una galaxia hecha de letras.</p>
+  <table>
+    <tr><td>Portada</td><td><b>El cielo.</b> 60 estrellas, las 60 canciones que más escuché, colocadas por año. Su forma dice si aún suena, si sonaba de madrugada, si ya no suena o si es nueva.</td></tr>
+    <tr><td>01</td><td><b>La pregunta.</b> «I si les plataformes recordessin versions de mi que jo ja he oblidat?», rodeada de canciones olvidadas que se borran con el scroll.</td></tr>
+    <tr><td>02</td><td><b>L’arxiu.</b> Scroll horizontal: escuchar, de noche, volver.</td></tr>
+    <tr><td>03</td><td><b>El ritme.</b> Los 72.000 minutos de mi Wrapped 2026, contados con el scroll.</td></tr>
+    <tr><td>04</td><td><b>El que va canviar.</b> Un tocadiscos con música real de Spotify y una colección de vinilos, uno por año; las canciones que se quedaron atrás.</td></tr>
+    <tr><td>05</td><td><b>Joc.</b> «En quin any l’escoltava?»</td></tr>
+    <tr><td>06</td><td><b>El retrat.</b> Lo que el archivo ve de mí, con la prueba y mi lectura, y lo que no sabe.</td></tr>
+    <tr><td>07</td><td><b>I tu.</b> Quien visita la web responde unas preguntas y se lleva su propio disco.</td></tr>
+  </table>
+  <p class="foot">En catalán. HTML, CSS y JavaScript sin librerías, publicada en GitHub Pages. Solo se publican cifras agregadas; las exportaciones en bruto nunca se suben al repositorio. Música ambiente generada en el navegador, con controles de sonido.</p>
+</section>
+
+<!-- 3 · Preguntas 1 y 2 -->
+<section class="page">
+  <p class="k">Preguntas</p>
+  <div class="q">
+    <h3><span class="num">1</span>¿Qué papel ha tenido la IA en mi proyecto?</h3>
+    <p>He trabajado con Claude como colaborador técnico. Ha hecho de programadora y de asistente de documentación; las decisiones de concepto y de diseño han sido mías.</p>
+    <ul>
+      <li><b>Código:</b> ha escrito el HTML, el CSS y el JavaScript a partir de lo que yo le pedía con palabras, capturas y referencias (imágenes de Pinterest, el especimen de Instrument Serif, láminas de estrellas, una pila de vinilos, un koi hecho de letras).</li>
+      <li><b>Datos:</b> ha escrito el script que convierte mis exportaciones de Spotify en cifras agregadas, sin datos sensibles.</li>
+      <li><b>Textos y documentación:</b> ha traducido la web al catalán, ha propuesto borradores que yo he revisado y ha mantenido el LOG y las fichas de cada cambio.</li>
+      <li><b>Comprobación:</b> antes de publicar, probaba cada versión en escritorio y en móvil y me enseñaba capturas.</li>
+    </ul>
+    <p>Lo que no ha hecho es decidir. La pregunta, el concepto del cielo y qué se queda o se va los he decidido yo. Descarté Pinterest e Instagram para centrarme en la música, y rechacé propuestas que no me convencían (los recuerdos flotantes, los peces) para volver atrás o probar otra cosa. También he tenido que revisar lo que proponía: no siempre acertaba con lo que yo imaginaba ni con los matices del catalán.</p>
+  </div>
+  <div class="q">
+    <h3><span class="num">2</span>¿Cómo he trabajado?</h3>
+    <p>Con un método que se puede repetir: SOUL, CONTEXT e INSTRUCTIONS fijan las reglas desde el primer día; cada cambio queda en el LOG con fecha y versión, y en una ficha que dice quién decide y quién comprueba.</p>
+    <div class="facts">
+      <div><b>147</b><span>commits</span></div>
+      <div><b>65</b><span>entradas en el LOG</span></div>
+      <div><b>40</b><span>fichas de cambios</span></div>
+      <div><b>v0.5 → v6.10</b><span>4 nov – 15 dic</span></div>
+    </div>
+    <p><b>El loop de cada cambio:</b> le explicaba a la IA qué quería (con capturas o referencias), la IA lo hacía y lo probaba, lo publicaba en GitHub Pages, yo lo miraba en mi navegador y decidía si se quedaba, se ajustaba o se descartaba.</p>
+    <div class="steps">
+      <div><b>NOVIEMBRE</b>Documentación, boceto en Figma y primera web editorial con Spotify, Pinterest e Instagram.</div>
+      <div><b>FINALES NOV.</b>Datos reales, gráficos interactivos y un tocadiscos que reproduce música de Spotify.</div>
+      <div><b>9 DIC.</b>Menos texto y menos gráficos: el scroll vertical y horizontal cuenta la historia; aparece el juego.</div>
+      <div><b>14 DIC.</b>El giro: solo Spotify, el cielo nocturno, el catalán, Instrument Serif y una retícula de 12 columnas.</div>
+      <div><b>15 DIC.</b>Sonido, colección de vinilos y limpieza: menos repeticiones, de 473 a 299 KB y carpetas ordenadas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Preguntas 3 y 4 -->
+<section class="page">
+  <div class="q">
+    <h3><span class="num">3</span>¿Qué mejoraría de mi web?</h3>
+    <ul>
+      <li><b>Probarla con personas.</b> Todavía no la ha probado nadie de fuera: me falta ver si se entiende el recorrido, el cielo y el juego sin que yo lo explique.</li>
+      <li><b>Probarla en un móvil real.</b> Las pruebas de móvil se han hecho en el ordenador simulando una pantalla de móvil; hay varias animaciones a la vez y quiero comprobar que va fluida.</li>
+      <li><b>Accesibilidad.</b> El «ding» de las estrellas y algunas tarjetas dependen del cursor; me gustaría que todo se pudiera descubrir también con el teclado o con el dedo, y revisar el contraste de los textos más tenues.</li>
+      <li><b>Depender menos de Spotify.</b> Las portadas y la música se cargan desde Spotify: sin conexión o sin sesión, la experiencia pierde parte de la gracia (30 s por canción).</li>
+      <li><b>Mi voz en los textos.</b> Revisar con calma las frases de la narradora y «La meva lectura» del retrato para que suenen del todo a mí.</li>
+      <li><b>Decidir antes la dirección visual.</b> Al final cambié mucho de estética en poco tiempo; con la dirección clara antes habría podido profundizar más en cada capítulo.</li>
+    </ul>
+  </div>
+  <img class="shot" src="img/pregunta.jpg" alt="Capítulo 01: la pregunta rodeada de un anillo de canciones olvidadas">
+  <p class="cap">01 · La pregunta. Los títulos de las canciones que dejé de escuchar se van convirtiendo en puntos a medida que la pregunta se ilumina.</p>
+  <div class="q">
+    <h3><span class="num">4</span>¿Qué mejoraría de la clase?</h3>
+    <ul>
+      <li><b>Sesiones de prueba entre compañeros</b> a mitad del proyecto, para que cada web la pruebe alguien que no la ha hecho.</li>
+      <li><b>Hablar más de cómo usar la IA:</b> qué le pedimos, cómo revisamos lo que hace y cómo se demuestra la autoría.</li>
+      <li><b>Más ejemplos de documentación de proceso</b> (fichas, LOG) al principio, para saber qué nivel de detalle se espera.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

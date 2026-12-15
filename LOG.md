@@ -1,3 +1,21 @@
+## 2026-12-15 — Entrega final: PDF y CONTEXT al día
+
+- Enunciado de la entrega (compartido por Ana):
+  - Presentación a la clase el miércoles 16 (5 minutos) y entrega online.
+  - PDF con el enlace final al repositorio y la web operativa.
+  - Archivos LOG, CONTEXT, SOUL e INSTRUCTIONS.
+  - Respuestas a cuatro preguntas: papel de la IA, cómo se ha trabajado, qué mejoraría de la web y qué mejoraría de la clase.
+- `documentacion/entrega/`:
+  - `Echoes-entrega-final-Ana-Zhang.pdf` (4 páginas A4): portada con los enlaces a la web, al repositorio y a los cuatro documentos; la web en siete capítulos, con dos capturas; las cuatro respuestas.
+  - El HTML del que sale el PDF (`entrega-final.html`) y las capturas (`img/`).
+- **Respuestas:** borrador en primera persona escrito a partir del LOG (147 commits, 65 entradas, 40 fichas, v0.5 → v6.10). Las cifras y hechos están comprobados en el repositorio. Las opiniones (sobre todo la pregunta 4, sobre la clase) son propuestas para que Ana las revise y las haga suyas.
+- `CONTEXT.md` al día:
+  - Material solo de Spotify y estructura v6.10.
+  - Requisitos de la entrega del 16.12.
+  - Estado y pendientes: test con usuarios, móvil real, revisión de textos y decisión sobre «encara no eres».
+
+---
+
 ## 2026-12-14 (20) — Estrellas bien repartidas (v6.10)
 
 - Ana: algunas estrellas estaban demasiado juntas y costaba abrirlas.
