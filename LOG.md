@@ -1,3 +1,13 @@
+## 2026-12-16 (8) — Fuera textos que sobraban (v6.23)
+
+- Ana: «quita “recorregut”, “un autorretrat digital”, “spotify 2021-2026”, “elisava 2026”».
+- Fuera la etiqueta «RECORREGUT» del índice lateral (se quedan los números 01–07, que siguen llevando a cada capítulo).
+- Fuera «UN AUTORRETRAT DIGITAL · SPOTIFY 2021—2026» encima del título de la portada.
+- Fuera «ELISAVA · 2026» de la cabecera (sigue en el pie de página).
+- Estilos que ya no se usan eliminados con `depurar_css.py`.
+
+---
+
 ## 2026-12-16 (7) — Retícula, alineación, interlineado y texto de 12 px como mínimo (v6.22)
 
 - Ana: «alinea el tocadiscos con los discos de arriba a abajo; para toda la web, una retícula buena, textos bien interlineados y alineados; tamaño mínimo 12 pt». Se confirmó con ella que «12» quiere decir **12 px** en pantalla (12 pt serían 16 px).
