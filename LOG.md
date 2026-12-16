@@ -1,3 +1,12 @@
+## 2026-12-16 (10) — Lomos blancos, negros y grises que se iluminan (v6.25)
+
+- Ana: «que los discos sean blancos, negros, grises, y se iluminen cuando pase el cursor por encima».
+- Los 12 lomos alternan solo tres tonos: blanco roto, negro y gris (fuera el color de las portadas y los lomos de contorno).
+- **Al pasar el cursor** (o con el teclado), el lomo sube como antes y además se ilumina: el blanco se vuelve blanco puro con un halo, el gris se aclara con un borde de luz y el negro se enciende con un filo blanco y un resplandor suave.
+- Comprobado en escritorio y móvil, sin errores.
+
+---
+
 ## 2026-12-16 (9) — Tocadiscos sin texto y con más mecánica a la vista (v6.24)
 
 - Ana: «elimina el texto del tocadiscos y añade más mecanismo en la translucidez».

@@ -34,9 +34,9 @@
 
   /* ---------------------------------------------------------- prestatge de lloms (v6.21)
      Cada disc és un llom dret al prestatge. El gruix és proporcional a les hores escoltades;
-     l’estil del llom alterna per donar-hi ritme; la mida del títol s’ajusta perquè hi càpiga sencer.
+     l’estil del llom alterna blanc, negre i gris; s’il·lumina en passar-hi el cursor; la mida del títol s’ajusta perquè hi càpiga sencer.
      L’últim disc queda inclinat, recolzat al final del prestatge. */
-  const LOOKS = ['cover', 'paper', 'dark', 'line', 'cover', 'dark', 'paper', 'cover', 'line', 'dark', 'cover', 'paper'];
+  const LOOKS = ['dark', 'paper', 'grey', 'dark', 'grey', 'paper', 'dark', 'grey', 'paper', 'dark', 'grey', 'paper'];   // v6.25: només blanc, negre i gris
   const FACES = ['serif', 'caps', 'italic', 'caps', 'serif', 'italic'];
   const sleeves = records.map((r, i) => {
     const s = document.createElement('button');
