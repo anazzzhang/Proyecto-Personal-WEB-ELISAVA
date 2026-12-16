@@ -1,3 +1,25 @@
+## 2026-12-16 (7) — Retícula, alineación, interlineado y texto de 12 px como mínimo (v6.22)
+
+- Ana: «alinea el tocadiscos con los discos de arriba a abajo; para toda la web, una retícula buena, textos bien interlineados y alineados; tamaño mínimo 12 pt». Se confirmó con ella que «12» quiere decir **12 px** en pantalla (12 pt serían 16 px).
+- **Tamaño mínimo de 12 px:** todos los tamaños de letra por debajo de 12 px (83 reglas: etiquetas, menú, años, notas, rótulos del tocadiscos, lomos) pasan a 12 px. Comprobado con un script que recorre todos los textos visibles: ninguno mide menos de 12 px en 390, 1024 y 1440.
+  - Excepción documentada: los rótulos «PCB» y «MOTOR» del dibujo del tocadiscos están en unidades del SVG; miden 12 px reales o más a partir de 1200 px de ancho y por debajo se ocultan.
+  - En los lomos, el título se reduce como mucho hasta 12 px; si aun así no cabe, se corta con puntos suspensivos.
+- **Interlineado:** los textos de 12–16 px que no tenían interlineado ahora tienen 1,45; los títulos que se parten en dos líneas en listas (Wrapped, canciones olvidadas, artistas) tienen 1,3. Comprobado con un script que mide las líneas reales.
+- **04A alineado:** el tocadiscos ocupa las columnas 1–7 y la colección las 8–12. El lado derecho tiene la misma altura que el tocadiscos: la estantería empieza a la altura de su borde superior y la última línea de texto acaba en su borde inferior (comprobado en 1280, 1440 y 1920).
+- **Retícula en toda la web** (márgenes `--m` y separación `--g` comunes, 12 columnas):
+  - Las listas (canciones olvidadas, «El retrat», «Els anys d’abans») ponen el número en la columna 1 y el texto desde la columna 2.
+  - Las dos listas del Wrapped empiezan en las columnas 1 y 7.
+  - La nota de privacidad empieza en la columna 3, como los encabezados de datos.
+  - «No som un arxiu tancat» empieza en la columna 7.
+  - El pie de página va en tres columnas de la retícula (1, 5 y 10).
+  - La pregunta grande del inicio ocupa exactamente las columnas 3–10.
+  - Los encabezados de bloque alinean la etiqueta y la indicación por la línea base.
+  - Comprobado con un script que mide el borde de cada título, etiqueta y párrafo contra las columnas (1280, 1440, 1920).
+- Móvil: los encabezados de bloque se apilan en lugar de partirse en dos columnas estrechas; «CRUIXIT» vuelve debajo del tocadiscos; START/STOP más grande.
+- Sin errores ni desbordamiento horizontal en 390, 1024, 1280 y 1440.
+
+---
+
 ## 2026-12-16 (6) — La colección como estantería de lomos (v6.21)
 
 - Ana (con una referencia de lomos de libros de tipografías): «quiero que sea de discos».

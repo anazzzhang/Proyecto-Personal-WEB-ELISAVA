@@ -60,13 +60,13 @@
       const room = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (a.offsetParent ? a.offsetHeight + 7 : 0);
       let f = s.classList.contains('fc-caps') ? 15 : 21;
       t.style.maxHeight = 'none'; t.style.flex = 'none'; t.style.fontSize = f + 'px';
-      while (f > 9 && t.offsetHeight > room) t.style.fontSize = (f -= .5) + 'px';
+      while (f > 12 && t.offsetHeight > room) t.style.fontSize = (f -= .5) + 'px';
       t.style.maxHeight = t.style.flex = '';
     });
   }
   fitSpines();
   if (document.fonts) { document.fonts.ready.then(fitSpines); document.fonts.addEventListener('loadingdone', fitSpines); }
-  if ('ResizeObserver' in window) { let w0 = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== w0) { w0 = w; fitSpines(); } }).observe(crate); }
+  if ('ResizeObserver' in window) { let k0 = ''; new ResizeObserver(([e]) => { const k = Math.round(e.contentRect.width) + 'x' + Math.round(e.contentRect.height); if (k !== k0) { k0 = k; fitSpines(); } }).observe(crate); }
 
   let current = -1;
   function load(i) {

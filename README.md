@@ -13,7 +13,7 @@ La propuesta explora cómo los rastros que dejamos en plataformas digitales part
 
 **Publicada** en GitHub Pages: https://anazzzhang.github.io/Proyecto-Personal-WEB-ELISAVA/
 
-La web es una historia que alterna scroll vertical y horizontal, hecha solo con datos reales y agregados de Spotify (desde la v4 se descartan Pinterest e Instagram). La portada es un cielo nocturno: cada estrella es una canción y entre ellas flota una galaxia hecha de letras. Desde la v5 la web está en catalán, es minimalista (Instrument Serif/Sans, siempre de noche) y sigue una retícula de 12 columnas (añade `?grid` a la URL para verla). Desde la v6 tiene un cielo de fondo en toda la página, música ambiente generada en el navegador y un «ding» en las estrellas. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
+La web es una historia que alterna scroll vertical y horizontal, hecha solo con datos reales y agregados de Spotify (desde la v4 se descartan Pinterest e Instagram). La portada es un cielo nocturno: cada estrella es una canción y entre ellas flota una galaxia hecha de letras. Desde la v5 la web está en catalán, es minimalista (Instrument Serif/Sans, siempre de noche) y sigue una retícula de 12 columnas (añade `?grid` a la URL para verla); ningún texto mide menos de 12 px. Desde la v6 tiene un cielo de fondo en toda la página, música ambiente generada en el navegador y un «ding» en las estrellas. El detalle de cada cambio está en `LOG.md` y en `documentacion/fichas-de-scroll.md`.
 
 ## Checklist de entrega
 
