@@ -402,8 +402,7 @@ html:after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;o
   repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,rgba(255,255,255,.04) 1px 3px),
   linear-gradient(180deg,#d6d6d2,#b9b9b4);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 30px 60px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.18);user-select:none;-webkit-user-select:none;color:#1b1b1b}
 [data-theme="dark"] .tt-plinth{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 0 rgba(0,0,0,.3) inset,0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05)}
-.tt-brand{position:absolute;left:4%;top:5%;font:800 clamp(12px,1vw,14px)/1 var(--display);letter-spacing:-.04em;color:#202020}
-.tt-brand i{display:block;font:12px/1.45 var(--mono);font-style:normal;letter-spacing:.2em;margin-top:5px;color:#555}
+
 .tt-platter{position:absolute;left:6%;top:7%;width:60.6%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,#9a9a96 0 62%,#d9d9d5 63%,#a6a6a2 67%,#e4e4e0 70%,#8f8f8b 71%);
   box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25);transition:box-shadow .5s}
@@ -491,7 +490,7 @@ html:after{content:"";position:fixed;inset:-50%;z-index:70;pointer-events:none;o
   
   .crate{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:46px}
   .listen-side{grid-template-columns:1fr}
-  .tt-brand i,.tt-pitch span{display:none}
+  .tt-pitch span{display:none}
   .tt-plinth .deck-sound{font-size:12px;padding:3px 5px}
 }
 @media(prefers-reduced-motion:reduce){.tt-record.drop{animation:none}.arm{transition:none}}
@@ -1347,13 +1346,12 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .tt-mech .m-pcb rect:first-child{stroke:rgba(235,230,218,.45)}
 .tt-mech .m-pcb rect:not(:first-child){fill:rgba(235,230,218,.18);stroke:none}
 .tt-mech .m-wire{stroke:rgba(235,230,218,.28);stroke-dasharray:none}
-.tt-mech .m-lab{fill:var(--ink);stroke:none;font:500 2.7px var(--sans);letter-spacing:.2px} /* unitats del viewBox: ≥12 px reals a partir de 1200 px; per sota s’amaga */
-@media(max-width:1199px){.tt-mech .m-lab{display:none}}
-.tt-platter,.arm-layer,.tt-brand,.tt-start,.tt-lamp,.tt-pitch,.tt-plinth .deck-sound{z-index:2}
+ /* unitats del viewBox: ≥12 px reals a partir de 1200 px; per sota s’amaga */
+
+.tt-platter,.arm-layer,.tt-start,.tt-lamp,.tt-pitch,.tt-plinth .deck-sound{z-index:2}
 .tt-feet{display:none}
 /* marca */
-.tt-brand{left:5%!important;top:6%!important;font:italic 400 clamp(16px,1.7vw,26px)/1 var(--serif)!important;letter-spacing:0!important;color:var(--ink)!important}
-.tt-brand i{font:500 12px/1.45 var(--mono)!important;letter-spacing:.2em!important;margin-top:6px!important;color:var(--muted)!important;text-transform:uppercase}
+
 /* plat de vidre: es veu el subplat a través */
 .tt-platter{background:radial-gradient(circle,rgba(235,230,218,.03) 0 63%,rgba(235,230,218,.32) 63.6%,rgba(235,230,218,.05) 65% 69.6%,rgba(235,230,218,.3) 70.2%,transparent 71%)!important;box-shadow:0 18px 40px rgba(0,0,0,.4)!important}
 .tt-spindle{background:var(--ink)!important;width:2%!important}
@@ -1383,7 +1381,7 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 .tt-plinth .deck-sound{border-radius:999px!important;border:1px solid rgba(235,230,218,.45)!important;color:var(--ink)!important;padding:4px 9px!important;font-size:12px!important;background:transparent!important}
 .tt-plinth .deck-sound[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}
 @media(max-width:900px){.listen-grid{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:800px){.tt-brand{font-size:15px!important}.tt-mech .m-lab{display:none}.listen .tt{margin-bottom:40px}.tt-plinth .deck-sound{bottom:-36px!important;right:0!important}}
+@media(max-width:800px){.listen .tt{margin-bottom:40px}.tt-plinth .deck-sound{bottom:-36px!important;right:0!important}}
 @media(prefers-reduced-motion:reduce){.is-playing .tt-mech .m-belt,.is-playing .tt-mech .m-pulley{animation:none}}
 
 /* v6.21 · LA COL·LECCIÓ COM UN PRESTATGE DE LLOMS ---------------------------------------
@@ -1442,7 +1440,7 @@ em.sweep,.sweep{background:none!important;-webkit-background-clip:border-box!imp
 }
 .chart-head,.forgotten-head{align-items:baseline!important}
 .chart-head>*,.forgotten-head>*{margin-top:0!important;margin-bottom:0!important}
-.tt-brand i{letter-spacing:.06em!important;font-family:var(--sans)!important;white-space:nowrap}
+
 .tt-plinth .deck-sound{left:auto!important;right:4%!important;bottom:4.5%!important}
 
 /* ===================================================== v6.22 · retícula i alineacions
@@ -1477,6 +1475,37 @@ body{line-height:1.5}
 }
 @media(max-width:800px){
   .tt-plinth .deck-sound{bottom:-40px!important;right:0!important}
-  .tt-start{width:56px!important}
+  .tt-start{width:40px!important}
+  .listen .tt{margin-bottom:0!important}
   .section-top,.chart-head,.forgotten-head{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
 }
+
+/* ===================================================== v6.24 · tocadiscos sense text, més mecànica a la vista */
+.tt-start svg{width:46%;height:46%;display:block}
+.tt-start svg *{fill:currentColor;stroke:none}
+.tt-start .ic-stop,.tt-start[aria-pressed="true"] .ic-play{display:none}
+.tt-start[aria-pressed="true"] .ic-stop{display:block}
+.tt-pitch b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.deck-foot{display:flex;justify-content:space-between;align-items:baseline;gap:var(--g)}
+.deck-foot .deck-now{flex:1;min-width:0}
+.listen-side .deck-sound{position:static!important;flex:none;border-radius:999px;border:1px solid rgba(235,230,218,.45);color:var(--ink);background:transparent;padding:4px 10px;font:500 12px/1.45 var(--mono);letter-spacing:.12em;cursor:pointer}
+.listen-side .deck-sound[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tt-mech .m-ribs path{stroke:rgba(235,230,218,.12);stroke-dasharray:1 2}
+.tt-mech .m-bearing>circle{stroke:rgba(235,230,218,.3)}
+.tt-mech .m-balls circle{fill:rgba(235,230,218,.35);stroke:none}
+.tt-mech .m-balls,.tt-mech .m-g1,.tt-mech .m-g2{transform-box:fill-box;transform-origin:center}
+.tt-mech .m-springs path,.tt-mech .m-antiskate{stroke:rgba(235,230,218,.4)}
+.tt-mech .m-psu rect{stroke:rgba(235,230,218,.45)}
+.tt-mech .m-psu path,.tt-mech .m-sink path{stroke:rgba(235,230,218,.3)}
+.tt-mech .m-gears path{stroke:rgba(235,230,218,.5)}
+.tt-mech .m-sensor rect{fill:rgba(235,230,218,.12)}
+.tt-mech .m-led{fill:rgba(235,230,218,.25);stroke:none;transition:fill .4s}
+.tt-mech .m-wire2{stroke:rgba(235,230,218,.24)}
+.is-playing .tt-mech .m-balls{animation:mSpin 3s linear infinite}
+.is-playing .tt-mech .m-g1{animation:mSpin 2.4s linear infinite}
+.is-playing .tt-mech .m-g2{animation:mSpin 1.6s linear infinite reverse}
+.is-playing .tt-mech .m-led{fill:var(--ink);filter:drop-shadow(0 0 2px rgba(235,230,218,.9));animation:mLed 1.8s ease-in-out infinite}
+@keyframes mLed{50%{opacity:.45}}
+@media(max-width:800px){.deck-foot{flex-direction:column;align-items:flex-start;gap:10px}}
+@media(prefers-reduced-motion:reduce){.is-playing .tt-mech .m-balls,.is-playing .tt-mech .m-g1,.is-playing .tt-mech .m-g2,.is-playing .tt-mech .m-led{animation:none}}
+.tt-record .v-label b{display:none}

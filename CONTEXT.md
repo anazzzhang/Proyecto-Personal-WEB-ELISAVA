@@ -39,7 +39,7 @@ La web está en catalán, es siempre de noche y alterna scroll vertical y horizo
 1. **La pregunta:** «I si les plataformes recordessin versions de mi que jo ja he oblidat?», con un anillo de canciones olvidadas.
 2. **L’arxiu:** scroll horizontal (escoltar, de nit, tornar).
 3. **El ritme:** 72.898 minutos del Wrapped 2026 y «El meu Wrapped» (top 5, el disco del año, un momento por año).
-4. **El que va canviar:** tocadiscos de acrílico transparente (se ve la mecánica) con música real y una estantería con los lomos de los 12 discos (dos por año; el grosor de cada lomo son las horas escuchadas); canciones que se quedaron atrás.
+4. **El que va canviar:** tocadiscos de acrílico transparente, sin texto, con la mecánica a la vista (motor, correa, engranajes, placa, muelles) con música real y una estantería con los lomos de los 12 discos (dos por año; el grosor de cada lomo son las horas escuchadas); canciones que se quedaron atrás.
 5. **Joc:** «En quin any l’escoltava?».
 6. **El retrat:** lo que el archivo ve de mí y lo que no sabe.
 7. **I tu:** el visitante responde y se lleva su disco.

@@ -17,7 +17,7 @@
   const $ = id => document.getElementById(id);
   const platter = $('platter'), spin = $('tt-spin'), strobe = $('tt-strobe'), crate = $('crate');
   const arm = $('tonearm'), armSvg = arm.ownerSVGElement, now = $('deck-now');
-  const startBtn = $('tt-start'), pitch = $('tt-pitch'), pitchV = $('tt-pitch-v'), soundBtn = $('deck-sound');
+  const startBtn = $('tt-start'), pitch = $('tt-pitch'), pitchV = $('tt-pitch-v'), soundBtn = $('deck-sound');   // v6.24: el tocadiscos ja no porta text; el botó del cruixit és a la columna de la dreta
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nf1 = new Intl.NumberFormat('ca-ES', { maximumFractionDigits: 1 });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -76,7 +76,7 @@
     sleeves.forEach((s, k) => s.classList.toggle('out', k === i));
     const r = records[i];
     vYear.textContent = r.year;
-    if (C) C.paint(vArt, r, `<span class="v-fallback">${esc(r.album)}</span>`);
+    if (C) C.paint(vArt, r, ' ');   // sense text al plat: si no hi ha portada, l’etiqueta queda llisa
     if (!vinyl.isConnected) spin.appendChild(vinyl);
     vinyl.classList.remove('drop'); void vinyl.offsetWidth; vinyl.classList.add('drop');
     deck.classList.add('has-disc');

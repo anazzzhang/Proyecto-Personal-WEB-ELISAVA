@@ -1,3 +1,23 @@
+## 2026-12-16 (9) — Tocadiscos sin texto y con más mecánica a la vista (v6.24)
+
+- Ana: «elimina el texto del tocadiscos y añade más mecanismo en la translucidez».
+- **Fuera todo el texto del tocadiscos:** «remor», «model 33 · acrílic», los rótulos «PCB» y «MOTOR», «PITCH», el valor del pitch, el año y el título de la etiqueta del disco.
+  - START/STOP pasa a ser un icono (▶ / ■), con su descripción para lectores de pantalla.
+  - El valor del pitch sigue existiendo para lectores de pantalla, pero no se ve.
+  - Si no carga la portada, la etiqueta del disco queda lisa.
+  - El botón «CRUIXIT · ON/OFF» sale del tocadiscos y pasa a la columna de la derecha, junto a la línea de lo que suena.
+- **Más mecánica visible a través del acrílico** (SVG, líneas finas):
+  - rodamiento de bolas bajo el eje del plato;
+  - tren de dos engranajes junto al plato y un sensor de velocidad;
+  - transformador de alimentación y dos conectores RCA en el borde trasero;
+  - condensadores y disipador junto a la placa, con un LED;
+  - muelles de suspensión en las esquinas y el muelle antiskating junto al brazo;
+  - refuerzos del chasis y más cables.
+  - **Mientras suena:** giran los engranajes (en sentidos opuestos) y el rodamiento, y el LED se enciende y parpadea (además de la correa y la polea). Sin animación si el sistema pide movimiento reducido.
+- Comprobado en escritorio y móvil: ningún texto visible dentro del tocadiscos, sin errores ni desbordamiento.
+
+---
+
 ## 2026-12-16 (8) — Fuera textos que sobraban (v6.23)
 
 - Ana: «quita “recorregut”, “un autorretrat digital”, “spotify 2021-2026”, “elisava 2026”».

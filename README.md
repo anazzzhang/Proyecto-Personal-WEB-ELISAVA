@@ -31,7 +31,7 @@ La web es una historia que alterna scroll vertical y horizontal, hecha solo con 
 | 01 | La pregunta | ↓ fijo | La pregunta se ilumina palabra a palabra dentro de un anillo de canciones olvidadas que se borran. |
 | 02 | L’arxiu | → horizontal | Cuatro paneles: «Cinc anys dins dels meus auriculars», Escoltar, De nit, Tornar. |
 | 03 | El ritme | ↓ fijo | 72.898 minutos (Spotify Wrapped 2026) contados con el scroll; días como puntos. 03B: el resto del Wrapped (top 2 %, cifras, top 5 de artistas y canciones, el disco del año, un momento por año). |
-| 04 | El que va canviar | ↓ | 04A: tocadiscos de acrílico transparente (se ve la mecánica) con música real y una estantería con los lomos de los 12 discos (dos por año; el grosor de cada lomo son las horas escuchadas). 04B: canciones que se quedaron atrás. |
+| 04 | El que va canviar | ↓ | 04A: tocadiscos de acrílico transparente, sin texto, con la mecánica a la vista (motor, correa, engranajes, placa, muelles) con música real y una estantería con los lomos de los 12 discos (dos por año; el grosor de cada lomo son las horas escuchadas). 04B: canciones que se quedaron atrás. |
 | 05 | Joc | — | «En quin any l’escoltava?»: 6 rondas con discos. |
 | 06 | El retrat | ↓ | «El que l’arxiu veu de mi»: seis rasgos con prueba y lectura; lo que el archivo no sabe. |
 | 07 | I tu | ↓ | El visitante responde, genera su disco descargable y una cápsula del tiempo (.ics). |
