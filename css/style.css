@@ -619,7 +619,7 @@ html,body{overflow-x:clip}
 .pt-btn{width:100%;appearance:none;background:none;border:0;color:var(--ink);text-align:left;padding:24px 0;cursor:pointer;font:inherit}
 .pt-n{font:500 12px/1.45 var(--mono);letter-spacing:.14em;color:var(--muted)}
 .pt-t{font:600 clamp(20px,2.2vw,32px)/1.15 var(--display);letter-spacing:-.04em;transition:transform .6s var(--ease-soft)}
-.pt-btn:hover .pt-t,.pt-btn[aria-expanded="true"] .pt-t{transform:translateX(8px)}
+.pt-btn .pt-t{transform:none!important}
 
 .pt-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease-soft)}
 .pt-more>div{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4vw;padding-left:60px;padding-right:232px}
@@ -1520,3 +1520,6 @@ body{line-height:1.5}
 .shelf .spine.lk-paper:not(.out):hover,.shelf .spine.lk-paper:not(.out):focus-visible{background:#fff;box-shadow:0 0 0 1px #fff,0 0 28px rgba(255,255,255,.55),0 0 70px rgba(255,255,255,.2)}
 .shelf .spine.lk-grey:not(.out):hover,.shelf .spine.lk-grey:not(.out):focus-visible{background:#7a7a77;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 26px rgba(255,255,255,.4),0 0 64px rgba(255,255,255,.15)}
 .shelf .spine.lk-dark:not(.out):hover,.shelf .spine.lk-dark:not(.out):focus-visible{background:#1c1c1c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(255,255,255,.35),0 0 60px rgba(255,255,255,.12)}
+/* v6.26 · El retrat: número i títol a la mateixa línia base; el títol ja no es desplaça en obrir-lo */
+.pt-btn{align-items:baseline!important}
+.pt-btn:hover .pt-t,.pt-btn:focus-visible .pt-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}

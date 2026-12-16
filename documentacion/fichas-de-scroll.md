@@ -344,3 +344,4 @@ Añadir una línea cada vez que se complete una vuelta de trabajo. Mantener los 
 | 2026-12-16 | Portada y cabecera | Fuera «RECORREGUT», «UN AUTORRETRAT DIGITAL · SPOTIFY 2021—2026» y «ELISAVA · 2026» | Petición de la autora; commit v6.23 | Probado en escritorio y móvil |
 | 2026-12-16 | 04A | Tocadiscos sin texto (iconos ▶/■, CRUIXIT a la columna derecha) y más mecánica visible: rodamiento, engranajes, transformador, RCA, condensadores, disipador, LED, muelles | Petición de la autora; commit v6.24 | Probado en escritorio y móvil |
 | 2026-12-16 | 04A | Lomos solo en blanco, negro y gris; se iluminan al pasar el cursor | Petición de la autora; commit v6.25 | Probado en escritorio y móvil |
+| 2026-12-16 | 06 El retrat | El título ya no se desplaza; título, prueba y texto alineados en la columna 2; número alineado por la línea base | Petición de la autora; commit v6.26 | Medido en 1440 y 390 |

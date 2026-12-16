@@ -1,3 +1,12 @@
+## 2026-12-16 (11) — «El retrat»: texto alineado (v6.26)
+
+- Ana (captura de 06 · El retrat): «el texto que esté bien alineado».
+- Causa: el título del rasgo abierto se desplazaba 8 px a la derecha (efecto al pasar el cursor y al abrirlo), así que quedaba descuadrado respecto a «LA PROVA» y al texto de debajo.
+- Ahora el título no se mueve: título, «LA PROVA» y texto empiezan exactamente en la columna 2 (194 px a 1440; también en móvil). Al pasar el cursor, el título se subraya en lugar de desplazarse.
+- El número (01, 02, 03) se alinea con el título por la línea base.
+
+---
+
 ## 2026-12-16 (10) — Lomos blancos, negros y grises que se iluminan (v6.25)
 
 - Ana: «que los discos sean blancos, negros, grises, y se iluminen cuando pase el cursor por encima».
