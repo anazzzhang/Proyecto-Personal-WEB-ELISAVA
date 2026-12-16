@@ -65,5 +65,5 @@
   });
 
   const sum = document.getElementById('pt-sum-text');
-  if (sum) sum.textContent = 'Algú que va començar escoltant una sola escena i ha acabat escoltant el món; que escolta de nit i repeteix les cançons fins a gastar-les. Algú que ho canvia gairebé tot, però sempre torna als mateixos llocs. És un retrat possible, no l’únic: està fet del que vaig escoltar, no del que vaig sentir.';
+  if (sum) sum.textContent = 'Un retrat possible, no l’únic: fet del que vaig escoltar, no del que vaig sentir.';
 })();

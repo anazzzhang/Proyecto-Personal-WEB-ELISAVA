@@ -1,3 +1,16 @@
+## 2026-12-16 (12) — Menos frases (v6.27)
+
+- Ana: «quita de la web algunas frases para reducir un poco el contenido».
+- Se eliminan o acortan las frases secundarias (notas técnicas, aclaraciones y textos que repetían lo que ya se ve):
+  - **03A:** la nota «Spotify Wrapped 2026. La meva exportació (fins al…) suma 1.144 h d’aquell any» queda en «Spotify Wrapped 2026.».
+  - **03B:** fuera la nota final «Dades del meu Spotify Wrapped 2026, copiades de les captures…», «Reproduccions ponderades.» y «Vegades que les vaig escoltar.». Se mantiene «Tate McRae: estic al 0,1 % dels seus fans».
+  - **04B:** la lista de canciones que se quedaron atrás pasa de 10 a 5.
+  - **06 · Un retrat possible:** el párrafo resumen, que repetía los rasgos de arriba, queda en una frase: «Un retrat possible, no l’únic: fet del que vaig escoltar, no del que vaig sentir.»
+- Se mantienen la nota de privacidad, las frases de la narradora, los rasgos del retrato y las instrucciones para pedir los datos.
+- Sin errores; la retícula sigue cuadrada.
+
+---
+
 ## 2026-12-16 (11) — «El retrat»: texto alineado (v6.26)
 
 - Ana (captura de 06 · El retrat): «el texto que esté bien alineado».

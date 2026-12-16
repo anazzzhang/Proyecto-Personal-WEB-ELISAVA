@@ -345,3 +345,4 @@ Añadir una línea cada vez que se complete una vuelta de trabajo. Mantener los 
 | 2026-12-16 | 04A | Tocadiscos sin texto (iconos ▶/■, CRUIXIT a la columna derecha) y más mecánica visible: rodamiento, engranajes, transformador, RCA, condensadores, disipador, LED, muelles | Petición de la autora; commit v6.24 | Probado en escritorio y móvil |
 | 2026-12-16 | 04A | Lomos solo en blanco, negro y gris; se iluminan al pasar el cursor | Petición de la autora; commit v6.25 | Probado en escritorio y móvil |
 | 2026-12-16 | 06 El retrat | El título ya no se desplaza; título, prueba y texto alineados en la columna 2; número alineado por la línea base | Petición de la autora; commit v6.26 | Medido en 1440 y 390 |
+| 2026-12-16 | 03A, 03B, 04B, 06 | Menos texto: notas técnicas acortadas o fuera, 5 canciones olvidadas en vez de 10, resumen del retrato en una frase | Petición de la autora; commit v6.27 | Probado en escritorio y móvil |

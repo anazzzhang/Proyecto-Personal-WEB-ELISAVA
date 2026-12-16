@@ -20,14 +20,13 @@
       <div><b data-n="${C.playlists}">0</b><span>playlists</span></div>
     </div>
     <div class="wm-ranks">
-      <div><p class="micro-label">ELS MEUS 5 ARTISTES</p><ol class="wm-rank">${rank(W.topArtists, x => x.streams, maxA)}</ol><p class="wm-foot">Reproduccions ponderades. Tate McRae: estic al ${nf.format(W.topArtistFan)} % dels seus fans.</p></div>
-      <div><p class="micro-label">LES MEVES 5 CANÇONS</p><ol class="wm-rank">${rank(W.topSongs, x => x.plays, maxS, x => x.artist)}</ol><p class="wm-foot">Vegades que les vaig escoltar.</p></div>
+      <div><p class="micro-label">ELS MEUS 5 ARTISTES</p><ol class="wm-rank">${rank(W.topArtists, x => x.streams, maxA)}</ol><p class="wm-foot">Tate McRae: estic al ${nf.format(W.topArtistFan)} % dels seus fans.</p></div>
+      <div><p class="micro-label">LES MEVES 5 CANÇONS</p><ol class="wm-rank">${rank(W.topSongs, x => x.plays, maxS, x => x.artist)}</ol></div>
     </div>
     <p class="wm-album"><span class="micro-label">EL DISC DE L’ANY</span><em>${esc(W.topAlbum.name)}</em><span>${esc(W.topAlbum.artist)} · ${nf.format(W.topAlbum.minutes)} minuts</span></p>
     <div class="wm-moments"><p class="micro-label">I ELS ANYS D’ABANS</p>
       ${W.moments.map((m, i) => `<p style="--k:${i}"><b>${m.year}</b><span>${esc(m.text)}</span></p>`).join('')}
-    </div>
-    <p class="data-note">Dades del meu Spotify Wrapped 2026, copiades de les captures de l’app. Les playlists amb noms personals no es mostren.</p>`;
+    </div>`;
 
   // les xifres compten quan entren a la pantalla
   const nums = [...box.querySelectorAll('[data-n]')];
