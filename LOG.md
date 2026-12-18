@@ -1,3 +1,21 @@
+## 2026-12-19 — Datos de Spotify actualizados hasta el 17.12.2026 (v6.28)
+
+- Ana sube una exportación nueva del historial ampliado de Spotify, más larga que la anterior.
+- **Nueva exportación:** 77.320 registros (antes 73.067), del 27.08.2021 al **17.12.2026** (antes terminaba el 22.10.2026).
+- `data/echoes-data.js` regenerado con `herramientas/procesar_datos.py`. El registro técnico (daylists) no ha cambiado.
+- **Lo que cambia en la web (todo se calcula solo a partir de los datos):**
+  - total: 3.177 h → **3.379 h**;
+  - 2026: 1.144 h → **1.347 h**; 24.986 → 29.238 reproducciones; 1.353 → 1.560 artistas;
+  - top 5 de 2026: Daniel Caesar (100,3 h), Tate McRae, **Bad Bunny pasa delante de BTS**, BTS, Malcolm Todd;
+  - discos de 2026: SO CLOSE TO WHAT??? (deluxe) 48,0 h y DeBÍ TiRAR MáS FOToS 31,0 h (el grosor de sus lomos se actualiza);
+  - escucha de madrugada en 2026: 30 → **29** de cada 100 canciones;
+  - BTS sigue siendo el único artista en el top 5 los seis años, así que el texto del retrato sigue siendo cierto.
+- No hay cifras escritas a mano en la web que dependan de esta exportación; el bloque del Wrapped (03B) usa sus propios datos y no cambia.
+- CONTEXT actualizado con el nuevo rango de fechas.
+- Comprobado en escritorio y móvil: sin errores, ningún texto por debajo de 12 px, sin desbordamiento.
+
+---
+
 ## 2026-12-16 (12) — Menos frases (v6.27)
 
 - Ana: «quita de la web algunas frases para reducir un poco el contenido».

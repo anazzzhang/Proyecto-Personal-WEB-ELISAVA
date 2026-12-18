@@ -24,7 +24,7 @@ La web recorre esos fragmentos para observar cómo cambian los gustos, los inter
 El tono buscado es introspectivo, personal, nostálgico y crítico, sin convertir la web en una simple recopilación de estadísticas.
 
 ## Material de investigación personal
-- **Spotify (único material de la web desde la v4, 2026-12-14):** historial ampliado de escuchas (27.08.2021–22.10.2026), registro técnico (daylists) y el Spotify Wrapped 2026 de la autora (72.898 minutos, top 5, el disco del año y un momento por año), copiado de sus capturas del 16.12.2026; antes solo se usaba la cifra redondeada «72.000 minutos».
+- **Spotify (único material de la web desde la v4, 2026-12-14):** historial ampliado de escuchas (27.08.2021–17.12.2026; actualizado el 19.12.2026), registro técnico (daylists) y el Spotify Wrapped 2026 de la autora (72.898 minutos, top 5, el disco del año y un momento por año), copiado de sus capturas del 16.12.2026; antes solo se usaba la cifra redondeada «72.000 minutos».
 - **Pinterest e Instagram:** se exploraron hasta la v3.2 y se descartaron en la v4 para centrar la historia en la música. Sus datos ya no se generan ni se publican.
 
 ## Preguntas y ejes de investigación
